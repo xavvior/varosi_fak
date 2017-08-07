@@ -19,7 +19,8 @@ Database::Connect(DB_HOST, DB_NAME, DB_USER, DB_PASS);
 if(isset($_GET["action"])){
     print $_GET["action"];
 }else{
-    $msg = "Action paraméter megadása kötelező";
-    print json_encode($msg);
+    $data["error"]["code"] = 422;
+    $data["error"]["message"] = "Hiányzó paraméter az URL-ből: action";
+    print json_encode($data);
 }
 ?>
