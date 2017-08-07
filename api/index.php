@@ -16,13 +16,10 @@ spl_autoload_register(function ($class) {
         include_once('beans/' . $class . '.php');
 });
 Database::Connect(DB_HOST, DB_NAME, DB_USER, DB_PASS);
-print "<pre>";
-print "REQUEST:<br>";
-var_dump($_REQUEST);
-print "<br>POST:<br>";
-var_dump($_POST);
-print "<br>GET:<br>";
-var_dump($_GET);
-
-
+if(isset($_GET["action"])){
+    print $_GET["action"];
+}else{
+    $msg = "Action paraméter megadása kötelező";
+    print json_encode($msg);
+}
 ?>
