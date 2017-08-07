@@ -6,7 +6,7 @@ class Login extends BaseModule
     }
     public function entryPoint()
     {
-        $neptun = strtolower(@$_POST["neptun"]);
+        $neptun = strtoupper(@$_POST["neptun"]);
         $szektorutca = explode("/", @$_POST["szektorutca"]);
         $felev = @$_POST["felev"];
         if(empty($neptun)){
@@ -32,14 +32,14 @@ class Login extends BaseModule
         }
 
         $kdata = array($neptun, $szektorutca[0], $szektorutca[1], $felev);
-        $kapcsolat = Database::select("SELECT * FROM users_utcak WHERE neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $kdata);
+        $kapcsolat = Database::select("SELECT * FROM users_utcak WHERE UPPER(neptun_kod)=UPPER(?) AND szektor_id=? AND utca_id=? AND felev=?", $kdata);
         if(count($kapcsolat)==0) {
             $data["code"] = 0;
             $data["modal"]["title"] = "Sikertelen belépés!";
             $data["modal"]["text"] = $neptun.$szektorutca[0].$szektorutca[1].$felev."A belépés nem sikerült, mert ezekkel az adatokkal (félév, utca, neptun kód) nincs bejegyezve az alkalmazás használatára. Amennyiben biztos, hogy helyesek az adatok, vegye fel a kapcsolatot a Kurzus oktatóival.";
             print json_encode($data, JSON_PRETTY_PRINT);
         }else{
-            $udata = Database::select("SELECT * FROM users WHERE neptun=?", array($neptun))[0];
+            $udata = Database::select("SELECT * FROM users WHERE UPPER(neptun)=UPPER(?)", array($neptun))[0];
             $data["neptun"] = $neptun;
             $data["szektor"] = $szektorutca[0];
             $data["utca"] = $szektorutca[1];
