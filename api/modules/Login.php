@@ -9,10 +9,38 @@ class Login extends BaseModule
         $neptun = @$_POST["neptun"];
         $szektorutca = explode("/", @$_POST["szektorutca"]);
         $felev = @$_POST["felev"];
+        if(empty($neptun)){
+            $data["code"] = 0;
+            $data["modal"]["title"] = "Hiányzó adat";
+            $data["modal"]["text"] = "A Neptun kód megadása kötelező! Kérlek pótold a hiányosságokat!";
+            print json_encode($data, JSON_PRETTY_PRINT);
+            return;
+        }
+        if(empty($szektorutca)){
+            $data["code"] = 0;
+            $data["modal"]["title"] = "Hiányzó adat";
+            $data["modal"]["text"] = "Az utca név megadása kötelező! Kérlek pótold a hiányosságokat!";
+            print json_encode($data, JSON_PRETTY_PRINT);
+            return;
+        }
+        if(empty($felev)){
+            $data["code"] = 0;
+            $data["modal"]["title"] = "Hiányzó adat";
+            $data["modal"]["text"] = "A kezelni kívánt félév megadása kötelező! Kérlek pótold a hiányosságokat!";
+            print json_encode($data, JSON_PRETTY_PRINT);
+            return;
+        }
 
-        $data["code"] = 0;
-        $data["message"] = "Hibás felhasználói név vagy jelszó";
-        print json_encode($data, JSON_PRETTY_PRINT);
+        $user = Database::select("SELECT * FROM users WHERE neptun=? AND permission=0", array($neptun));
+        if(count($user)==0) {
+            $data["code"] = 0;
+            $data["modal"]["title"] = "Nincs találat!";
+            $data["modal"]["text"] = "A bejelentkezés nem sikerült, mert nincs ilyen Neptun kód a rendszerben!";
+        }else{
+            $data["code"] = 0;
+            $data["modal"]["title"] = "Van találat!";
+            $data["modal"]["text"] = "Utcanév: ".$szektorutca;
+        }
 
         return;
     }
