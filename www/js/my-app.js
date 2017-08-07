@@ -52,12 +52,24 @@ function onDeviceReady() {
     }
 }
 
-function loadPage(page){
-    mainView.router.loadPage(page+'.html');
-    if (eval("typeof " + page) === 'function') {
-        eval(page+"()");
-    }
-}
+myApp.onPageInit('login', function (page) {
+    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function( data ) {
+        var items = [];
+        $.each( data, function( key, val ) {
+            items.push( "<option value='"+val.szektor_kod+"/"+val.utca_kod+"'>"+val.utca_nev+"</option>" );
+        });
+        $( "#szektorutca" ).html(items.join(""));
+    });
+
+    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function( data ) {
+        var items = [];
+        $.each( data, function( key, val ) {
+            items.push( "<option value='"+val.szektor_kod+"/"+val.utca_kod+"'>"+val.utca_nev+"</option>" );
+        });
+        $( "#szektorutca" ).html(items.join(""));
+    });
+
+});
 
 function loaded(){
     loadingTextLabel.html("Adatbázis betöltése");
@@ -70,7 +82,7 @@ function loaded(){
     if(authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null){
         console.log("Van adat");
     }else{
-        loadPage("login");
+        mainView.router.loadPage('login.html');
     }
     $("#logo_close").on("click", function(){
         back(true);
