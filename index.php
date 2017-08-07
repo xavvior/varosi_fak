@@ -1,0 +1,1 @@
+Kérlek használd a <a href="https://irinyi.cloud/varosi_fak/api">API</a> címét!
