@@ -74,6 +74,7 @@ myApp.onPageBeforeInit('login', function(page){
 });
 myApp.onPageInit('login', function (page) {
     $("#loginForm").submit(function(event) {
+        $('#loginButton').attr('disabled','disabled');
         event.preventDefault();
         var data = $("#loginForm").serialize();
         var $form = $( this ),
@@ -82,6 +83,7 @@ myApp.onPageInit('login', function (page) {
 
         posting.done(function( data ) {
             if(data.code==0){
+                $('#loginButton').removeAttr('disabled');
                 myApp.alert(data.modal.text, data.modal.title);
             }else{
                 console.log("Siker");
