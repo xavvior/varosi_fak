@@ -6,7 +6,7 @@ class Idoszakok extends BaseModule
     }
     public function entryPoint()
     {
-        $list = Database::select("SELECT * FROM felev ORDER BY active DESC, felev DESC");
+        $list = Database::select("SELECT * FROM felevek ORDER BY active DESC, felev DESC");
         print json_encode($list, JSON_PRETTY_PRINT);
         return;
     }
