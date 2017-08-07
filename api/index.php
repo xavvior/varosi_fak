@@ -16,7 +16,8 @@ spl_autoload_register(function ($class) {
         include_once('beans/' . $class . '.php');
 });
 Database::Connect(DB_HOST, DB_NAME, DB_USER, DB_PASS);
-print "<br>REQUEST:<br>";
+print "<pre>";
+print "REQUEST:<br>";
 var_dump($_REQUEST);
 print "<br>POST:<br>";
 var_dump($_POST);
