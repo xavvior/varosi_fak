@@ -31,21 +31,16 @@ class Login extends BaseModule
             return;
         }
 
-        $user = Database::select("SELECT * FROM users WHERE neptun=? AND permission=0", array($neptun));
-        if(count($user)==0) {
+        $kdata = array($neptun, $szektorutca[0], $szektorutca[1], $felev);
+        $kapcsolat = Database::select("SELECT * FROM users_utcak WHERE neptun=? AND szektor_id=? AND utca_id=? AND felev=?", $kdata);
+        if(count($kapcsolat)==0) {
             $data["code"] = 0;
-            $data["modal"]["title"] = "Nincs találat!";
-            $data["modal"]["text"] = "A bejelentkezés nem sikerült, mert nincs ilyen Neptun kód a rendszerben!";
+            $data["modal"]["title"] = "Sikertelen belépés!";
+            $data["modal"]["text"] = "A belépés nem sikerült, mert ezekkel az adatokkal (félév, utca, neptun kód) nincs bejegyezve. Amennyiben biztos, hogy helyesek az adatok, vegye fel a kapcsolatot a Kurzus oktatóival.";
             print json_encode($data, JSON_PRETTY_PRINT);
-            return;
         }else{
-            $data["code"] = 0;
-            $data["modal"]["title"] = "Van találat!";
-            $data["modal"]["text"] = "Utca azonosító: ".$szektorutca[0]." - ".$szektorutca[1];
-            print json_encode($data, JSON_PRETTY_PRINT);
-            return;
-        }
 
+        }
         return;
     }
 }
