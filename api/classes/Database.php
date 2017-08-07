@@ -11,7 +11,7 @@ class Database
             return true;
         }catch (Exception $e){
             $data["error"]["code"] = 403;
-            $data["error"]["message"] = $e;
+            $data["error"]["message"] = printf($e);
             print json_encode($data, JSON_PRETTY_PRINT);
             die;
         }
