@@ -18,10 +18,17 @@ spl_autoload_register(function ($class) {
 });
 Database::Connect(DB_HOST, DB_NAME, DB_USER, DB_PASS);
 if(isset($_GET["action"])){
-    print $_GET["action"];
+    if(is_file("modules/".ucfirst($_GET["action"]).".php")){
+        $className = ucfirst($_GET["action"]);
+        new $className();
+        return;
+    }else{
+        $data["error"]["code"] = 404;
+        $data["error"]["message"] = "A keresett modul nem található (".$_GET["action"].")";
+    }
 }else{
     $data["error"]["code"] = 422;
-    $data["error"]["message"] = "Hiányzó paraméter az URL-ből: action";
-    print json_encode($data, JSON_PRETTY_PRINT);
+    $data["error"]["message"] = "Hiányzó paraméter az URL-ből (action)";
 }
+print json_encode($data, JSON_PRETTY_PRINT);
 ?>
