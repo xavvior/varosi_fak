@@ -4,6 +4,7 @@ var db;
 var loadingTextLabel = $("#loadingText");
 
 var authenticate = {
+    auth_token: null,
     neptun: null,
     szektor: null,
     utca: null,
@@ -87,6 +88,7 @@ myApp.onPageInit('login', function (page) {
                 $('#loginButton').removeAttr('disabled');
                 myApp.alert(data.modal.text, data.modal.title);
             }else{
+                window.localStorage.setItem("auth_token", data.auth_token);
                 window.localStorage.setItem("neptun", data.neptun);
                 window.localStorage.setItem("szektor", data.szektor);
                 window.localStorage.setItem("utca", data.utca);
@@ -106,10 +108,41 @@ myApp.onPageInit('login', function (page) {
 myApp.onPageBeforeInit('adategyeztetes', function(page){
     $("input[name='neptunkod']").val(authenticate.neptun);
 });
+myApp.onPageInit('adategyeztetes', function (page) {
+    $("#adategyeztetoForm").submit(function(event) {
+        $('#adategyeztetoButton').attr('disabled','disabled');
+        event.preventDefault();
+        var data = $("#adategyeztetoForm").serialize();
+        var $form = $( this ),
+            url = $form.attr( 'action' );
+        var posting = $.post( url, data );
+
+        posting.done(function( data ) {
+            if(data.code==0){
+                $('#loginButton').removeAttr('disabled');
+                myApp.alert(data.modal.text, data.modal.title);
+            }else{
+                window.localStorage.setItem("auth_token", data.auth_token);
+                window.localStorage.setItem("neptun", data.neptun);
+                window.localStorage.setItem("szektor", data.szektor);
+                window.localStorage.setItem("utca", data.utca);
+                window.localStorage.setItem("felev", data.felev);
+                loadAuthentication();
+                if(data.code==1) {
+                    console.log("Siker");
+                }else if(data.code==2){
+                    myApp.alert(data.modal.text, data.modal.title);
+                    mainView.router.loadPage('adategyeztetes.html');
+                }
+            }
+        });
+    });
+});
 
 
 
 function logout(){
+    window.localStorage.removeItem("auth_token");
     window.localStorage.removeItem("neptun");
     window.localStorage.removeItem("szektor");
     window.localStorage.removeItem("utca");
@@ -118,6 +151,7 @@ function logout(){
 }
 
 function loadAuthentication(){
+    authenticate.auth_token = window.localStorage.getItem("auth_token");
     authenticate.neptun = window.localStorage.getItem("neptun");
     authenticate.szektor = window.localStorage.getItem("szektor");
     authenticate.utca = window.localStorage.getItem("utca");
@@ -130,23 +164,27 @@ function loaded(){
     loadingTextLabel.html("Felhasználó adatainak betöltése");
 
     loadAuthentication();
-    if(authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
-        console.log("Van adat");
-        var checking = $.post( "https://irinyi.cloud/varosi_fak/api/?action=Login",
+    if(authenticate.auth_token != null && authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
+        var checking = $.post( "https://irinyi.cloud/varosi_fak/api/?action=CheckIn",
             {
+                auth_token: authenticate.auth_token,
                 neptun: authenticate.neptun,
                 szektorutca: authenticate.szektor+"/"+authenticate.utca,
                 felev: authenticate.felev
             }
             );
+        console.log("Post");
         checking.done(function( data ) {
+            console.log(data);
             if(data.code==0){
+                console.log("Logout");
                 logout();
                 mainView.router.loadPage('login.html');
             }else{
                 if(data.code==1) {
                     console.log("Siker");
                 }else if(data.code==2){
+                    console.log("Adategyeztetes");
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
                 }
