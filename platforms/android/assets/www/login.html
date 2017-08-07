@@ -1,0 +1,73 @@
+<div class="views">
+    <div class="pages navbar-fixed toolbar-fixed">
+        <div data-page="index" class="page">
+            <div class="navbar">
+                <div class="navbar-inner">
+                    <div class="left"></div>
+                    <div class="center">Városi Fák - Bejelentkezés</div>
+                    <div class="right">
+                        <!-- <a href="#" class="link icon-only open-panel"> <i class="icon icon-bars"></i></a>-->
+                    </div>
+                </div>
+            </div>
+            <div class="page-content">
+                <div class="content-block-title">Azonosítás szükséges</div>
+                <div class="content-block">
+                    A továbblépéshez azonosítanod kell magad, hogy tudjuk jogosult vagy-e valóban az adott utcát kezelni.
+                </div>
+                <div class="list-block">
+                    <ul>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">Neptun kód</div>
+                                    <div class="item-input">
+                                        <input type="text" name="neptun" placeholder="Írd be a Neptun kódod"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <a href="#" class="item-link smart-select" data-searchbar="true"
+                               data-searchbar-placeholder="Írja be az utca nevét"
+                               data-page-title="Keresse meg, melyik utcát kapta" data-back-text="Vissza">
+                                <select name="szektorutca">
+                                    <option value="20/001" selected>Bakay Nándor utca</option>
+                                    <option value="20/002">Boros József utca</option>
+                                    <option value="20/003">Csemegi utca</option>
+                                    <option value="20/004">Czerzy Mihály utca</option>
+                                </select>
+                                <div class="item-content">
+                                    <div class="item-inner">
+                                        <div class="item-title">Szektor/utca kód</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" class="item-link smart-select" data-page-title="Melyik fél adatbázisába szeretnél belépni?" data-back-text="Vissza">
+                                <select name="felev">
+                                    <option value="2017-2018/1" selected>2017-2018/1 (aktív)</option>
+                                    <option value="2017-2018/2">2016-2017/2 (archívum)</option>
+                                </select>
+                                <div class="item-content">
+                                    <div class="item-inner">
+                                        <div class="item-title">Félév</div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="content-block">
+                    <div class="row">
+                        <div class="col-100">
+                            <input type="submit" value="Bejelentkezés" class="button button-big button-fill color-green"/>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
