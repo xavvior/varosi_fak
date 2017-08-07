@@ -40,10 +40,17 @@ class Login extends BaseModule
             print json_encode($data, JSON_PRETTY_PRINT);
         }else{
             $udata = Database::select("SELECT * FROM users WHERE UPPER(neptun)=UPPER(?)", array($neptun))[0];
+
+            $cat = time();
+
             $data["neptun"] = $neptun;
             $data["szektor"] = $szektorutca[0];
             $data["utca"] = $szektorutca[1];
             $data["felev"] = $felev;
+
+            $data["auth_token"] = sha1($data["neptun"].$data["szektor"].$data["utca"].$data["felev"].$cat);
+            Database::run("INSERT INTO `authentication` (`auth_token`, `neptun_kod`, `szektor_id`, `utca_id`, `felev`, `created_at`) VALUES ('".$data["auth_token"]."', '".$neptun."', '".$szektorutca[0]."', '".$szektorutca[1]."', '".$felev."', '".$cat."')");
+
             if(empty($udata["nev"]) || empty($udata["email"])){
                 $data["code"] = 2;
                 $data["modal"]["title"] = "Kedves Hallgató!";
