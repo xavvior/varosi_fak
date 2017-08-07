@@ -21,6 +21,6 @@ if(isset($_GET["action"])){
 }else{
     $data["error"]["code"] = 422;
     $data["error"]["message"] = "Hiányzó paraméter az URL-ből: action";
-    print json_encode($data);
+    print json_encode($data, JSON_PRETTY_PRINT);
 }
 ?>
