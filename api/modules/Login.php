@@ -6,6 +6,9 @@ class Login extends BaseModule
     }
     public function entryPoint()
     {
-
+        $data["post"]=$_POST;
+        $data["request"]=$_REQUEST;
+        print json_encode($data, JSON_PRETTY_PRINT);
+        return;
     }
 }

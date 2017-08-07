@@ -52,6 +52,30 @@ function onDeviceReady() {
     }
 }
 
+
+myApp.onPageBeforeInit('login', function(page){
+    console.log("Init történt");
+    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function( data ) {
+        var items = [];
+        $.each( data, function( key, val ) {
+            items.push( "<option value='"+val.szektor_kod+"/"+val.utca_kod+"'>"+val.utca_nev+"</option>" );
+        });
+        $( "#szektorutca" ).html(items.join(""));
+        $( "#szektorutca").prop('disabled', false);
+    });
+
+    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=Idoszakok", function( data ) {
+        var items = [];
+        $.each( data, function( key, val ) {
+            items.push("<option value='" + val.felev + "' selected>" + val.felev + "</option>");
+        });
+        $( "#felev" ).html(items.join(""));
+        $( "#felev").prop('disabled', false);
+    });
+});
+myApp.onPageAfterAnimation('login', function (page) {
+});
+
 function loaded(){
     loadingTextLabel.html("Adatbázis betöltése");
     db = window.openDatabase("varosifak", "1.0", "Varosi Fak", 2*1024*1024);

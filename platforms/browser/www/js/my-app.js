@@ -52,14 +52,28 @@ function onDeviceReady() {
     }
 }
 
-myApp.onPageInit('login', function (page) {
+
+myApp.onPageBeforeInit('login', function(page){
+    console.log("Init történt");
     $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function( data ) {
         var items = [];
+        items.push("<option selected disabled>Kérlek válassz</option>");
         $.each( data, function( key, val ) {
             items.push( "<option value='"+val.szektor_kod+"/"+val.utca_kod+"'>"+val.utca_nev+"</option>" );
         });
         $( "#szektorutca" ).html(items.join(""));
     });
+
+    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=Idoszakok", function( data ) {
+        var items = [];
+        items.push("<option selected disabled>Kérlek válassz</option>");
+        $.each( data, function( key, val ) {
+            items.push("<option value='" + val.felev + "'>" + val.felev + "</option>");
+        });
+        $( "#felev" ).html(items.join(""));
+    });
+});
+myApp.onPageAfterAnimation('login', function (page) {
 });
 
 function loaded(){
