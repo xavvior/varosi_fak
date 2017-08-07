@@ -1,7 +1,7 @@
 <?php
 class Database
 {
-    public static $db = array();
+    public static $db = null;
     public static function Connect($host, $dbname, $username, $password)
     {
         try {
