@@ -12,16 +12,19 @@ class CheckIn extends BaseModule
         $felev = @$_POST["felev"];
         if(empty($neptun)){
             $data["code"] = 0;
+            $data["message"] = "Neptun";
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }
         if(empty(@$szektorutca[0]) || empty(@$szektorutca[1])){
             $data["code"] = 0;
+            $data["message"] = "Szekutca";
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }
         if(empty($felev)){
             $data["code"] = 0;
+            $data["message"] = "Felev";
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }
@@ -30,6 +33,7 @@ class CheckIn extends BaseModule
         $atokencheck = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $adata);
         if(count($atokencheck)==0){
             $data["code"] = 0;
+            $data["message"] = "Auth";
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }else{
