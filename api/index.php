@@ -18,8 +18,8 @@ spl_autoload_register(function ($class) {
 });
 Database::Connect(DB_HOST, DB_NAME, DB_USER, DB_PASS);
 if(isset($_GET["action"])){
-    if(is_file("modules/".ucfirst($_GET["action"]).".php")){
-        $className = ucfirst($_GET["action"]);
+    $className = ucfirst($_GET["action"]);
+    if(is_file("modules/".$className.".php")){
         new $className();
         return;
     }else{
