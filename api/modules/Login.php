@@ -6,9 +6,14 @@ class Login extends BaseModule
     }
     public function entryPoint()
     {
-        $data["post"]=$_POST;
-        $data["request"]=$_REQUEST;
+        $neptun = $_POST["neptun"];
+        $szektorutca = explode("/", $_POST["szektorutca"]);
+        $felev = $_POST["felev"];
+
+        $data["error"]["code"] = 403;
+        $data["error"]["message"] = "Hibás felhasználói név vagy jelszó";
         print json_encode($data, JSON_PRETTY_PRINT);
+
         return;
     }
 }

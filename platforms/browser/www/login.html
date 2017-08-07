@@ -15,53 +15,55 @@
                 <div class="content-block">
                     A továbblépéshez azonosítanod kell magad, hogy tudjuk jogosult vagy-e valóban az adott utcát kezelni.
                 </div>
-                <div class="list-block">
-                    <ul>
-                        <li>
-                            <div class="item-content">
-                                <div class="item-inner">
-                                    <div class="item-title label">Neptun kód</div>
-                                    <div class="item-input">
-                                        <input type="text" name="neptun" placeholder="Írd be a Neptun kódod"/>
+                <form id="loginForm" action="https://irinyi.cloud/varosi_fak/api/?action=Login" method="post">
+                    <div class="list-block">
+                        <ul>
+                            <li>
+                                <div class="item-content">
+                                    <div class="item-inner">
+                                        <div class="item-title label">Neptun kód</div>
+                                        <div class="item-input">
+                                            <input type="text" name="neptun" placeholder="Írd be a Neptun kódod"/>
+                                        </div>
                                     </div>
                                 </div>
+                            </li>
+                            <li>
+                                <a href="#" class="item-link smart-select" data-searchbar="true"
+                                   data-searchbar-placeholder="Írja be az utca nevét"
+                                   data-page-title="Keresse meg, melyik utcát kapta" data-back-text="Vissza">
+                                    <select name="szektorutca" id="szektorutca">
+                                        <option>Kérlek válassz</option>
+                                    </select>
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title">Szektor/utca kód</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#" class="item-link smart-select" data-page-title="Melyik fél adatbázisába szeretnél belépni?" data-back-text="Vissza">
+                                    <select name="felev" id="felev">
+                                        <option>Kérlek válassz</option>
+                                    </select>
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title">Időszak</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="content-block">
+                        <div class="row">
+                            <div class="col-100">
+                                <input type="submit" value="Bejelentkezés" class="button button-big button-fill color-green"/>
                             </div>
-                        </li>
-                        <li>
-                            <a href="#" class="item-link smart-select" data-searchbar="true"
-                               data-searchbar-placeholder="Írja be az utca nevét"
-                               data-page-title="Keresse meg, melyik utcát kapta" data-back-text="Vissza">
-                                <select name="szektorutca" id="szektorutca">
-                                    <option>Kérlek válassz</option>
-                                </select>
-                                <div class="item-content">
-                                    <div class="item-inner">
-                                        <div class="item-title">Szektor/utca kód</div>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#" class="item-link smart-select" data-page-title="Melyik fél adatbázisába szeretnél belépni?" data-back-text="Vissza">
-                                <select name="felev" id="felev">
-                                    <option>Kérlek válassz</option>
-                                </select>
-                                <div class="item-content">
-                                    <div class="item-inner">
-                                        <div class="item-title">Időszak</div>
-                                    </div>
-                                </div>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                <div class="content-block">
-                    <div class="row">
-                        <div class="col-100">
-                            <button class="button button-big button-fill color-green">Bejelentkezés</button>
                         </div>
                     </div>
-                </div>
+                </form>
 
             </div>
         </div>
