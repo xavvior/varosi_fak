@@ -16,7 +16,7 @@ class Login extends BaseModule
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }
-        if(empty($szektorutca)){
+        if(empty(@$szektorutca[0]) || empty(@$szektorutca[1])){
             $data["code"] = 0;
             $data["modal"]["title"] = "Hiányzó adat";
             $data["modal"]["text"] = "Az utca név megadása kötelező! Kérlek pótold a hiányosságokat!";
@@ -41,7 +41,7 @@ class Login extends BaseModule
         }else{
             $data["code"] = 0;
             $data["modal"]["title"] = "Van találat!";
-            $data["modal"]["text"] = "Utcanév: ".$szektorutca;
+            $data["modal"]["text"] = "Utca azonosító: ".$szektorutca[0]." - ".$szektorutca[1];
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }
