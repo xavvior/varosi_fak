@@ -10,7 +10,7 @@ class Database
             Database::$db = $db;
             return true;
         }catch (Exception $e){
-            $data["error"]["code"] = $e->getCode();
+            $data["error"]["code"] = 403;
             $data["error"]["message"] = $e->getMessage();
             print json_encode($data, JSON_PRETTY_PRINT);
             die;
