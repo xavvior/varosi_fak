@@ -52,6 +52,13 @@ function onDeviceReady() {
     }
 }
 
+function loadPage(page){
+    mainView.router.loadPage(page+'.html');
+    if (eval("typeof " + page) === 'function') {
+        eval(page+"()");
+    }
+}
+
 function loaded(){
     loadingTextLabel.html("Adatbázis betöltése");
     db = window.openDatabase("varosifak", "1.0", "Varosi Fak", 2*1024*1024);
@@ -63,7 +70,7 @@ function loaded(){
     if(authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null){
         console.log("Van adat");
     }else{
-        mainView.router.loadPage('login.html');
+        loadPage("login");
     }
     $("#logo_close").on("click", function(){
         back(true);
