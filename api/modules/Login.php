@@ -32,7 +32,7 @@ class Login extends BaseModule
         }
 
         $kdata = array($neptun, $szektorutca[0], $szektorutca[1], $felev);
-        $kapcsolat = Database::select("SELECT * FROM users_utcak WHERE neptun=? AND szektor_id=? AND utca_id=? AND felev=?", $kdata);
+        $kapcsolat = Database::select("SELECT * FROM users_utcak WHERE neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $kdata);
         if(count($kapcsolat)==0) {
             $data["code"] = 0;
             $data["modal"]["title"] = "Sikertelen belépés!";
