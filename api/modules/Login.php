@@ -47,7 +47,7 @@ class Login extends BaseModule
             if(empty($udata["nev"]) || empty($udata["email"])){
                 $data["code"] = 2;
                 $data["modal"]["title"] = "Kedves Hallgató!";
-                $data["modal"]["text"] = "Az alkalmazás használatához kérjük adja meg a valódi nevét és egy olyan e-mail címet, amit használ. Fontos, hogy azt a nevet használja, ami a Neptunba is szerepel!";
+                $data["modal"]["text"] = "Az alkalmazás használatához adategyeztetés szükséges, mivel most lépett be először a rendszerbe!";
                 print json_encode($data, JSON_PRETTY_PRINT);
             }else{
                 $data["code"] = 1;

@@ -103,6 +103,12 @@ myApp.onPageInit('login', function (page) {
     });
 });
 
+myApp.onPageBeforeInit('adategyeztetes', function(page){
+    $("input[name='neptunkod']").val(authenticate.neptun);
+});
+
+
+
 function logout(){
     window.localStorage.removeItem("neptun");
     window.localStorage.removeItem("szektor");
