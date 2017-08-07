@@ -103,6 +103,14 @@ myApp.onPageInit('login', function (page) {
     });
 });
 
+function logout(){
+    window.localStorage.removeItem("neptun");
+    window.localStorage.removeItem("szektor");
+    window.localStorage.removeItem("utca");
+    window.localStorage.removeItem("felev");
+    loadAuthentication();
+}
+
 function loadAuthentication(){
     authenticate.neptun = window.localStorage.getItem("neptun");
     authenticate.szektor = window.localStorage.getItem("szektor");
@@ -118,6 +126,26 @@ function loaded(){
     loadAuthentication();
     if(authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
         console.log("Van adat");
+        var checking = $.post( "https://irinyi.cloud/varosi_fak/api/?action=Login",
+            {
+                neptun: authenticate.neptun,
+                szektorutca: authenticate.szektor+"/"+authenticate.utca,
+                felev: authenticate.felev
+            }
+            );
+        checking.done(function( data ) {
+            if(data.code==0){
+                logout();
+                mainView.router.loadPage('login.html');
+            }else{
+                if(data.code==1) {
+                    console.log("Siker");
+                }else if(data.code==2){
+                    myApp.alert(data.modal.text, data.modal.title);
+                    mainView.router.loadPage('adategyeztetes.html');
+                }
+            }
+        });
     }else{
         mainView.router.loadPage('login.html');
     }
