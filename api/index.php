@@ -1,4 +1,5 @@
 <?php
+header('Content-Type: application/json');
 include "config.php";
 foreach($_GET AS $key => $value)
     $_GET[$key] = @addslashes(@htmlspecialchars($value));
