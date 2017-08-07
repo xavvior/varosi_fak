@@ -10,8 +10,8 @@ class Login extends BaseModule
         $szektorutca = explode("/", @$_POST["szektorutca"]);
         $felev = @$_POST["felev"];
 
-        $data["error"]["code"] = 403;
-        $data["error"]["message"] = "Hibás felhasználói név vagy jelszó";
+        $data["code"] = 0;
+        $data["message"] = "Hibás felhasználói név vagy jelszó";
         print json_encode($data, JSON_PRETTY_PRINT);
 
         return;

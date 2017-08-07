@@ -54,7 +54,6 @@ function onDeviceReady() {
 
 
 myApp.onPageBeforeInit('login', function(page){
-    console.log("Init történik");
     $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function( data ) {
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
@@ -74,9 +73,7 @@ myApp.onPageBeforeInit('login', function(page){
     });
 });
 myApp.onPageInit('login', function (page) {
-    console.log("Init történt")
     $("#loginForm").submit(function(event) {
-        console.log("Form küldése");
         event.preventDefault();
         var data = $("#loginForm").serialize();
         var $form = $( this ),
@@ -84,8 +81,11 @@ myApp.onPageInit('login', function (page) {
         var posting = $.post( url, data );
 
         posting.done(function( data ) {
-            alert('success');
-            console.log(data);
+            if(data.code==0){
+                myApp.alert('Az általad megadott felhasználói adatok hibásak. Kérlek ellenőrizd, hogy mindent jól adtál-e meg.', 'Hibás adatok!');
+            }else{
+                console.log("Siker");
+            }
         });
     });
 });
