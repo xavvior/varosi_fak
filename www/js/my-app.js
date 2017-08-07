@@ -6,7 +6,8 @@ var loadingTextLabel = $("#loadingText");
 var authenticate = {
     neptun: null,
     szektor: null,
-    utca: null
+    utca: null,
+    felev: null
 };
 
 var mainView = myApp.addView('.view-main', {
@@ -86,21 +87,36 @@ myApp.onPageInit('login', function (page) {
                 $('#loginButton').removeAttr('disabled');
                 myApp.alert(data.modal.text, data.modal.title);
             }else{
-                console.log("Siker");
+                window.localStorage.setItem("neptun", data.neptun);
+                window.localStorage.setItem("szektor", data.szektor);
+                window.localStorage.setItem("utca", data.utca);
+                window.localStorage.setItem("felev", data.felev);
+                loadAuthentication();
+                if(data.code==1) {
+                    console.log("Siker");
+                }else if(data.code==2){
+                    myApp.alert(data.modal.text, data.modal.title);
+                    mainView.router.loadPage('adategyeztetes.html');
+                }
             }
         });
     });
 });
+
+function loadAuthentication(){
+    authenticate.neptun = window.localStorage.getItem("neptun");
+    authenticate.szektor = window.localStorage.getItem("szektor");
+    authenticate.utca = window.localStorage.getItem("utca");
+    authenticate.felev = window.localStorage.getItem("felev");
+}
 
 function loaded(){
     loadingTextLabel.html("Adatbázis betöltése");
     db = window.openDatabase("varosifak", "1.0", "Varosi Fak", 2*1024*1024);
     loadingTextLabel.html("Felhasználó adatainak betöltése");
 
-    authenticate.neptun = window.localStorage.getItem("neptun");
-    authenticate.szektor = window.localStorage.getItem("szektor");
-    authenticate.utca = window.localStorage.getItem("utca");
-    if(authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null){
+    loadAuthentication();
+    if(authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
         console.log("Van adat");
     }else{
         mainView.router.loadPage('login.html');

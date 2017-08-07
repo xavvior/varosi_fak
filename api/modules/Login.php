@@ -6,7 +6,7 @@ class Login extends BaseModule
     }
     public function entryPoint()
     {
-        $neptun = @$_POST["neptun"];
+        $neptun = strtolower(@$_POST["neptun"]);
         $szektorutca = explode("/", @$_POST["szektorutca"]);
         $felev = @$_POST["felev"];
         if(empty($neptun)){
@@ -39,7 +39,22 @@ class Login extends BaseModule
             $data["modal"]["text"] = "A belépés nem sikerült, mert ezekkel az adatokkal (félév, utca, neptun kód) nincs bejegyezve az alkalmazás használatára. Amennyiben biztos, hogy helyesek az adatok, vegye fel a kapcsolatot a Kurzus oktatóival.";
             print json_encode($data, JSON_PRETTY_PRINT);
         }else{
-
+            $udata = Database::select("SELECT * FROM users WHERE neptun=?", array($neptun))[0];
+            $data["neptun"] = $neptun;
+            $data["szektor"] = $szektorutca[0];
+            $data["utca"] = $szektorutca[1];
+            $data["felev"] = $felev;
+            if(empty($udata["nev"]) || empty($udata["email"])){
+                $data["code"] = 2;
+                $data["modal"]["title"] = "Kedves Hallgató!";
+                $data["modal"]["text"] = "Az alkalmazás használatához kérjük adja meg a valódi nevét és egy olyan e-mail címet, amit használ. Fontos, hogy azt a nevet használja, ami a Neptunba is szerepel!";
+                print json_encode($data, JSON_PRETTY_PRINT);
+            }else{
+                $data["code"] = 1;
+                $data["modal"]["title"] = "Köszöntjük";
+                $data["modal"]["text"] = "";
+                print json_encode($data, JSON_PRETTY_PRINT);
+            }
         }
         return;
     }
