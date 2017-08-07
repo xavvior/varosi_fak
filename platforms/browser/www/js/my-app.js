@@ -82,7 +82,7 @@ myApp.onPageInit('login', function (page) {
 
         posting.done(function( data ) {
             if(data.code==0){
-                myApp.alert('Az általad megadott felhasználói adatok hibásak. Kérlek ellenőrizd, hogy mindent jól adtál-e meg.', 'Hibás adatok!');
+                myApp.alert(data.modal.text, data.modal.title);
             }else{
                 console.log("Siker");
             }

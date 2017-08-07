@@ -36,10 +36,14 @@ class Login extends BaseModule
             $data["code"] = 0;
             $data["modal"]["title"] = "Nincs találat!";
             $data["modal"]["text"] = "A bejelentkezés nem sikerült, mert nincs ilyen Neptun kód a rendszerben!";
+            print json_encode($data, JSON_PRETTY_PRINT);
+            return;
         }else{
             $data["code"] = 0;
             $data["modal"]["title"] = "Van találat!";
             $data["modal"]["text"] = "Utcanév: ".$szektorutca;
+            print json_encode($data, JSON_PRETTY_PRINT);
+            return;
         }
 
         return;
