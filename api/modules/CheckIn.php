@@ -12,19 +12,22 @@ class CheckIn extends BaseModule
         $felev = @$_POST["felev"];
         if(empty($neptun)){
             $data["code"] = 0;
-            $data["message"] = "Neptun";
+            $data["modal"]["title"] = "Automatikus kijelentkeztetés...";
+            $data["modal"]["text"] = "Hibásan tárolt authentikációs adatokat találtunk, ezért a fiókod biztonsága érdekében kijelentkeztetünk. Jelentkezz be újra!";
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }
         if(empty(@$szektorutca[0]) || empty(@$szektorutca[1])){
             $data["code"] = 0;
-            $data["message"] = "Szekutca";
+            $data["modal"]["title"] = "Automatikus kijelentkeztetés...";
+            $data["modal"]["text"] = "Hibásan tárolt authentikációs adatokat találtunk, ezért a fiókod biztonsága érdekében kijelentkeztetünk. Jelentkezz be újra!";
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }
         if(empty($felev)){
             $data["code"] = 0;
-            $data["message"] = "Felev";
+            $data["modal"]["title"] = "Automatikus kijelentkeztetés...";
+            $data["modal"]["text"] = "Hibásan tárolt authentikációs adatokat találtunk, ezért a fiókod biztonsága érdekében kijelentkeztetünk. Jelentkezz be újra!";
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }
@@ -33,7 +36,8 @@ class CheckIn extends BaseModule
         $atokencheck = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $adata);
         if(count($atokencheck)==0){
             $data["code"] = 0;
-            $data["message"] = "Auth";
+            $data["modal"]["title"] = "Automatikus kijelentkeztetés...";
+            $data["modal"]["text"] = "A munkamenet nem található, ezért kijelentkeztetünk. Jelentkezz be újra!";
             print json_encode($data, JSON_PRETTY_PRINT);
             return;
         }else{
