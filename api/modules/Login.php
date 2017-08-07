@@ -36,7 +36,7 @@ class Login extends BaseModule
         if(count($kapcsolat)==0) {
             $data["code"] = 0;
             $data["modal"]["title"] = "Sikertelen belépés!";
-            $data["modal"]["text"] = "A belépés nem sikerült, mert ezekkel az adatokkal (félév, utca, neptun kód) nincs bejegyezve. Amennyiben biztos, hogy helyesek az adatok, vegye fel a kapcsolatot a Kurzus oktatóival.";
+            $data["modal"]["text"] = "A belépés nem sikerült, mert ezekkel az adatokkal (félév, utca, neptun kód) nincs bejegyezve az alkalmazás használatára. Amennyiben biztos, hogy helyesek az adatok, vegye fel a kapcsolatot a Kurzus oktatóival.";
             print json_encode($data, JSON_PRETTY_PRINT);
         }else{
 
