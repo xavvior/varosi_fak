@@ -8,11 +8,12 @@ class Database
             $db = @new PDO('mysql:host=' . $host . ';dbname=' . $dbname, $username, $password,
                 array(PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES 'utf8'"));
             Database::$db = $db;
-            print "Csatlakozva";
             return true;
         }catch (Exception $e){
-            print $e;
-            return false;
+            $data["error"]["code"] = 403;
+            $data["error"]["message"] = $e;
+            print json_encode($data, JSON_PRETTY_PRINT);
+            die;
         }
     }
     public static function select($query, $additionalInfo=null){
