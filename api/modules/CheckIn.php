@@ -52,7 +52,7 @@ class CheckIn extends BaseModule
             if(empty($udata["nev"]) || empty($udata["email"])){
                 $data["code"] = 2;
                 $data["modal"]["title"] = "Kedves Hallgató!";
-                $data["modal"]["text"] = "Az alkalmazás használatához adategyeztetés szükséges, mivel most lépett be először a rendszerbe!";
+                $data["modal"]["text"] = "Az alkalmazás használatához további adategyeztetés szükséges, mivel a rendszerben hiányos adataink vannak Önről!";
                 print json_encode($data, JSON_PRETTY_PRINT);
             }else{
                 $data["code"] = 1;

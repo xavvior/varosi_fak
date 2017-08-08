@@ -105,6 +105,10 @@ myApp.onPageInit('login', function (page) {
     });
 });
 
+myApp.onPageBeforeAnimation('loadingScreen', function(page){
+    console.log("Run");
+});
+
 myApp.onPageBeforeInit('adategyeztetes', function(page){
     $("input[name='neptunkod']").val(authenticate.neptun);
 });

@@ -105,6 +105,10 @@ myApp.onPageInit('login', function (page) {
     });
 });
 
+myApp.onPageBeforeAnimation('loadingScreen', function(page){
+    back(true);
+});
+
 myApp.onPageBeforeInit('adategyeztetes', function(page){
     $("input[name='neptunkod']").val(authenticate.neptun);
 });
@@ -115,7 +119,7 @@ myApp.onPageInit('adategyeztetes', function (page) {
         var data = $("#adategyeztetoForm").serialize();
         var $form = $( this ),
             url = $form.attr( 'action' );
-        var posting = $.post( url, data );
+        var posting = $.post( url+"&token="+authenticate.auth_token, data );
 
         posting.done(function( data ) {
             if(data.code==0){
@@ -173,18 +177,14 @@ function loaded(){
                 felev: authenticate.felev
             }
             );
-        console.log("Post");
         checking.done(function( data ) {
-            console.log(data);
             if(data.code==0){
-                console.log("Logout");
                 logout();
                 mainView.router.loadPage('login.html');
             }else{
                 if(data.code==1) {
                     console.log("Siker");
                 }else if(data.code==2){
-                    console.log("Adategyeztetes");
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
                 }
@@ -193,11 +193,6 @@ function loaded(){
     }else{
         mainView.router.loadPage('login.html');
     }
-    $("#logo_close").on("click", function(){
-        back(true);
-    });
-    $("#logo_close").html("<img src=\"img/logo_close.png\"/>");
-    loadingTextLabel.html("Az alkalmazás bezárásához kattints a piros X-re");
 }
 
 // Export selectors engine
