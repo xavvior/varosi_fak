@@ -1,1 +1,3 @@
-Kérlek használd a <a href="https://irinyi.cloud/varosi_fak/api">API</a> címét!
+<?php
+header("Location: webapp/index.php");
+?>

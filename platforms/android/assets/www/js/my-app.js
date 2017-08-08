@@ -95,7 +95,7 @@ myApp.onPageInit('login', function (page) {
                 window.localStorage.setItem("felev", data.felev);
                 loadAuthentication();
                 if(data.code==1) {
-                    console.log("Siker");
+                    mainView.router.loadPage('logged.html');
                 }else if(data.code==2){
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
@@ -110,7 +110,7 @@ myApp.onPageBeforeAnimation('loadingScreen', function(page){
 });
 
 myApp.onPageBeforeInit('adategyeztetes', function(page){
-    $("input[name='neptunkod']").val(authenticate.neptun);
+    $("input[name='neptun']").val(authenticate.neptun);
 });
 myApp.onPageInit('adategyeztetes', function (page) {
     $("#adategyeztetoForm").submit(function(event) {
@@ -119,25 +119,16 @@ myApp.onPageInit('adategyeztetes', function (page) {
         var data = $("#adategyeztetoForm").serialize();
         var $form = $( this ),
             url = $form.attr( 'action' );
-        var posting = $.post( url, data );
+        var posting = $.post( url+"&token="+authenticate.auth_token, data );
 
         posting.done(function( data ) {
             if(data.code==0){
-                $('#loginButton').removeAttr('disabled');
-                myApp.alert(data.modal.text, data.modal.title);
+                myApp.alert(data.message,"Sikertelen");
+                logout();
+                mainView.router.loadPage('login.html');
             }else{
-                window.localStorage.setItem("auth_token", data.auth_token);
-                window.localStorage.setItem("neptun", data.neptun);
-                window.localStorage.setItem("szektor", data.szektor);
-                window.localStorage.setItem("utca", data.utca);
-                window.localStorage.setItem("felev", data.felev);
-                loadAuthentication();
-                if(data.code==1) {
-                    console.log("Siker");
-                }else if(data.code==2){
-                    myApp.alert(data.modal.text, data.modal.title);
-                    mainView.router.loadPage('adategyeztetes.html');
-                }
+                myApp.alert(data.message,"Siker!");
+                mainView.router.loadPage('logged.html');
             }
         });
     });
@@ -177,18 +168,14 @@ function loaded(){
                 felev: authenticate.felev
             }
             );
-        console.log("Post");
         checking.done(function( data ) {
-            console.log(data);
             if(data.code==0){
-                console.log("Logout");
                 logout();
                 mainView.router.loadPage('login.html');
             }else{
                 if(data.code==1) {
-                    console.log("Siker");
+                    mainView.router.loadPage('logged.html');
                 }else if(data.code==2){
-                    console.log("Adategyeztetes");
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
                 }
