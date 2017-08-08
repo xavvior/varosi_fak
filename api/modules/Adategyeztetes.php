@@ -10,10 +10,22 @@ class Adategyeztetes extends BaseModule
         $email = $_POST["email"];
         $token = $_GET["token"];
         $neptun = strtoupper(@$_POST["neptun"]);
-        $data["name"] = $name;
-        $data["email"] = $email;
-        $data["token"] = $token;
-        $data["neptun"] = $neptun;
+
+        $sindb = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=?", array($token, $neptun));
+        if(count($sindb)==0){
+            $data["code"] = 0;
+            $data["message"] = "A hitelesítés nem sikerült, jelentkezzen be újra!";
+        }else{
+            $tdb = Database::$db;
+            $bps = $tdb->prepare("UPDATE `users` SET nev = :nev, email = :email WHERE neptun=:neptun");
+            $bps->bindParam(":nev", $name);
+            $bps->bindParam(":email", $email);
+            $bps->bindParam(":neptun", $neptun);
+            $bps->execute();
+
+            $data["code"] = 1;
+            $data["message"] = "Köszönjük az adategyeztetést, jó munkát kívánunk!";
+        }
         print json_encode($data, JSON_PRETTY_PRINT);
         return;
     }
