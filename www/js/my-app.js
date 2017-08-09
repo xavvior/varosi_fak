@@ -1,5 +1,11 @@
-var version = '0.1';
+var client_version = '0.1';
 
+var server = {
+    version: null,
+    maintenance: null
+};
+
+var jqueryLoaded = false;
 
 var myApp = new Framework7({
     swipePanel: 'left',
@@ -26,19 +32,9 @@ var mainView = myApp.addView('.view-main', {
     dynamicNavbar: true
 });
 
-$(document).ready(function(){
-    loadingTextLabel.html("jQuery betöltve");
-    myApp = new Framework7();
-    loadingTextLabel.html("Framework elkészítve");
-    ready++;
-    if(ready == 2){
-        loaded();
-    }
-    document.addEventListener("backbutton", onBackKeyDown, false);
-});
 window.onload = function(){
     document.addEventListener("deviceready", onDeviceReady, false);
-}
+};
 
 function onBackKeyDown() {
     back();
@@ -57,12 +53,19 @@ function back(close){
     mainView.router.back();
 }
 
+$(document).ready(function(){
+    jqueryLoaded = true;
+    loadingTextLabel.html("jQuery betöltve");
+});
+
 function onDeviceReady() {
-    loadingTextLabel.html("Használatra kész");
-    ready++;
-    if(ready == 2){
-        loaded();
+    loadingTextLabel.html("jQuery betöltése");
+    if(!jqueryLoaded){
+        setTimeout(function(){
+            onDeviceReady();
+        }, 500);
     }
+    loaded();
 }
 
 
@@ -168,14 +171,21 @@ function loadAuthentication(){
 }
 
 function loaded(){
-    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function( data ) {
-        var items = [];
-        items.push("<option selected disabled>Kérlek válassz</option>");
-        $.each( data, function( key, val ) {
-            items.push( "<option value='"+val.szektor_kod+"/"+val.utca_kod+"'>"+val.utca_nev+"</option>" );
+    loadingTextLabel.html("Framework előkészítése");
+    myApp = new Framework7();
+
+    loadingTextLabel.html("Szoftver verzióadatok lekérdezése...");
+    $.ajax( "example.php" )
+        .done(function() {
+            alert( "success" );
+        })
+        .fail(function() {
+            alert( "error" );
+        })
+        .always(function() {
+            alert( "complete" );
         });
-        $( "#szektorutca" ).html(items.join(""));
-    });
+
     loadingTextLabel.html("Felhasználó adatainak betöltése");
 
     loadAuthentication();

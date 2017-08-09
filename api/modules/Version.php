@@ -6,7 +6,8 @@ class Version extends BaseModule
     }
     public function entryPoint()
     {
-        $data = VERSION;
+        $data["version"] = VERSION;
+        $data["maintenance"] = MAINTENANCE;
         print json_encode($data, JSON_PRETTY_PRINT);
         return;
     }

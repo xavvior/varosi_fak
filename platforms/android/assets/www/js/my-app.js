@@ -1,3 +1,11 @@
+var client_version = '0.1';
+
+var server = {
+    version: null,
+    maintenance: null
+};
+
+
 var myApp = new Framework7({
     swipePanel: 'left',
     material: true
@@ -25,8 +33,6 @@ var mainView = myApp.addView('.view-main', {
 
 $(document).ready(function(){
     loadingTextLabel.html("jQuery betöltve");
-    myApp = new Framework7();
-    loadingTextLabel.html("Framework elkészítve");
     ready++;
     if(ready == 2){
         loaded();
@@ -165,8 +171,8 @@ function loadAuthentication(){
 }
 
 function loaded(){
-    loadingTextLabel.html("Adatbázis betöltése");
-    db = window.openDatabase("varosifak", "1.0", "Varosi Fak", 2*1024*1024);
+    loadingTextLabel.html("Framework előkészítése");
+    myApp = new Framework7();
     loadingTextLabel.html("Felhasználó adatainak betöltése");
 
     loadAuthentication();
