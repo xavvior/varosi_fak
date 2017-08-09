@@ -24,7 +24,6 @@ $(document).ready(function(){
         loaded();
     }
     document.addEventListener("backbutton", onBackKeyDown, false);
-    $("#mainmenu_navbar").append("<div class=\"right\"><a href=\"javascript:loaded()\" class=\"back link\"><span>Előre</span> </a> <i class=\"icon icon-forward\"></i></div>");
 });
 window.onload = function(){
     document.addEventListener("deviceready", onDeviceReady, false);

@@ -95,7 +95,7 @@ myApp.onPageInit('login', function (page) {
                 window.localStorage.setItem("felev", data.felev);
                 loadAuthentication();
                 if(data.code==1) {
-                    console.log("Siker");
+                    mainView.router.loadPage('logged.html');
                 }else if(data.code==2){
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
@@ -122,7 +122,14 @@ myApp.onPageInit('adategyeztetes', function (page) {
         var posting = $.post( url+"&token="+authenticate.auth_token, data );
 
         posting.done(function( data ) {
-            console.log(data);
+            if(data.code==0){
+                myApp.alert(data.message,"Sikertelen");
+                logout();
+                mainView.router.loadPage('login.html');
+            }else{
+                myApp.alert(data.message,"Siker!");
+                mainView.router.loadPage('logged.html');
+            }
         });
     });
 });
@@ -167,7 +174,7 @@ function loaded(){
                 mainView.router.loadPage('login.html');
             }else{
                 if(data.code==1) {
-                    console.log("Siker");
+                    mainView.router.loadPage('logged.html');
                 }else if(data.code==2){
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
