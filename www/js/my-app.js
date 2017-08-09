@@ -1,4 +1,4 @@
-var client_version = '0.1';
+var client_version = 0.1;
 
 var server = {
     version: null,
@@ -170,52 +170,60 @@ function loadAuthentication(){
     authenticate.felev = window.localStorage.getItem("felev");
 }
 
+function openPlay(){
+    myApp.alert("Ez a funkció jelenleg fejlesztés alatt áll. Kérlek  használd a Google áruházat!", "Fejlesztés alatt..", function(){back(true);});
+}
+
 function loaded(){
     loadingTextLabel.html("Framework előkészítése");
     myApp = new Framework7();
 
     loadingTextLabel.html("Szoftver verzióadatok lekérdezése...");
-    $.ajax( "example.php" )
-        .done(function() {
-            alert( "success" );
+    $.ajax( "https://irinyi.cloud/varosi_fak/api/?action=Version" )
+        .done(function(sversion) {
+            if(sversion.maintenance){
+                myApp.alert("A szerveren jelenleg karbantartást végzünk, ezért az alkalmazás nem elérhető. Szíves türelmét kérjük.","Karbantartás", function(){back(true)});
+                return;
+            }
+
+            if(sversion.version > client_version){
+                myApp.confirm("A szoftver frissítést igényel a további használatához. Frissíthetem a szoftvert?", "Frissítés", openPlay(), function(){back(true)});
+                return;
+            }
+
+            loadingTextLabel.html("Felhasználó adatainak betöltése");
+            loadAuthentication();
+            if(authenticate.auth_token != null && authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
+                var checking = $.post( "https://irinyi.cloud/varosi_fak/api/?action=CheckIn",
+                    {
+                        auth_token: authenticate.auth_token,
+                        neptun: authenticate.neptun,
+                        szektorutca: authenticate.szektor+"/"+authenticate.utca,
+                        felev: authenticate.felev
+                    }
+                );
+                checking.done(function( data ) {
+                    if(data.code==0){
+                        logout();
+                        mainView.router.loadPage('login.html');
+                    }else{
+                        user.name = data.name;
+                        user.email = data.email;
+                        if(data.code==1) {
+                            mainView.router.loadPage('nyitolap.html');
+                        }else if(data.code==2){
+                            myApp.alert(data.modal.text, data.modal.title);
+                            mainView.router.loadPage('adategyeztetes.html');
+                        }
+                    }
+                });
+            }else{
+                mainView.router.loadPage('login.html');
+            }
         })
         .fail(function() {
-            alert( "error" );
-        })
-        .always(function() {
-            alert( "complete" );
+            myApp.alert( "A szerver nem érhető el. Ez lehetséges egy esetleges nem tervezett karbantartás miatt vagy az internetkapcsolat hiánya miatt.", "Nincs kapcsolat", function(){back(true);});
         });
-
-    loadingTextLabel.html("Felhasználó adatainak betöltése");
-
-    loadAuthentication();
-    if(authenticate.auth_token != null && authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
-        var checking = $.post( "https://irinyi.cloud/varosi_fak/api/?action=CheckIn",
-            {
-                auth_token: authenticate.auth_token,
-                neptun: authenticate.neptun,
-                szektorutca: authenticate.szektor+"/"+authenticate.utca,
-                felev: authenticate.felev
-            }
-            );
-        checking.done(function( data ) {
-            if(data.code==0){
-                logout();
-                mainView.router.loadPage('login.html');
-            }else{
-                user.name = data.name;
-                user.email = data.email;
-                if(data.code==1) {
-                    mainView.router.loadPage('nyitolap.html');
-                }else if(data.code==2){
-                    myApp.alert(data.modal.text, data.modal.title);
-                    mainView.router.loadPage('adategyeztetes.html');
-                }
-            }
-        });
-    }else{
-        mainView.router.loadPage('login.html');
-    }
 }
 
 // Export selectors engine

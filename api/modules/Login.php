@@ -51,7 +51,7 @@ class Login extends BaseModule
             $data["name"] = $udata["nev"];
             $data["email"] = $udata["email"];
 
-            $data["auth_token"] = sha1($data["neptun"].$data["szektor"].$data["utca"].$data["felev"].$cat);
+            $data["auth_token"] = hash('sha256', $data["neptun"].$data["szektor"].$data["utca"].$data["felev"].$cat);
             Database::run("INSERT INTO `authentication` (`auth_token`, `neptun_kod`, `szektor_id`, `utca_id`, `felev`, `created_at`) VALUES ('".$data["auth_token"]."', '".$neptun."', '".$szektorutca[0]."', '".$szektorutca[1]."', '".$felev."', '".$cat."')");
 
             if(empty($udata["nev"]) || empty($udata["email"])){
