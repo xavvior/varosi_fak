@@ -141,6 +141,8 @@ myApp.onPageBeforeAnimation('loadingScreen', function(page){
 
 myApp.onPageBeforeInit('adategyeztetes', function(page){
     $("input[name='neptun']").val(authenticate.neptun);
+    $("input[name='name']").val(user.name);
+    $("input[name='email']").val(user.email);
 });
 myApp.onPageInit('adategyeztetes', function (page) {
     $("#adategyeztetoForm").submit(function(event) {
