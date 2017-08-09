@@ -42,6 +42,9 @@ class CheckIn extends BaseModule
             return;
         }else{
             $udata = Database::select("SELECT * FROM users WHERE UPPER(neptun)=UPPER(?)", array($neptun))[0];
+            $felevStatus = Database::select("SELECT active, informaciok FROM felevek WHERE felev=?", array($felev))[0];
+            $data["felevStatus"] = $felevStatus["active"]==1 ? true:false;
+            $data["felevInformaciok"] = $felevStatus["informaciok"];
 
             $data["neptun"] = $neptun;
             $data["szektor"] = $szektorutca[0];

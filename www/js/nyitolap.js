@@ -25,4 +25,6 @@ myApp.onPageBeforeAnimation('nyitolap', function(page){
     $("#felevAltalanos").html(authenticate.felev);
     $("#szektorAltalanos").html(authenticate.szektor);
     $("#utcaAltalanos").html(authenticate.utca);
+    $("#versionAltalanos").html(server.version);
+    $("#offlineAltalanos").html(server.offlinemode ? "Offline mód támogatott, internetkapcsolat nem szükséges csak a szinkronizáláshoz, amikor a változtatások felkerülnek a szerverre.":"Az offline mód nem engedélyezett, a szoftver használatához folyamatos, de minimális internetkapcsolat szükséges.");
 });

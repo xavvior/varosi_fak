@@ -2,7 +2,8 @@ var client_version = 0.1;
 
 var server = {
     version: null,
-    maintenance: null
+    maintenance: null,
+    offlinemode: false
 };
 
 var jqueryLoaded = false;
@@ -181,6 +182,8 @@ function loaded(){
     loadingTextLabel.html("Szoftver verzióadatok lekérdezése...");
     $.ajax( "https://irinyi.cloud/varosi_fak/api/?action=Version" )
         .done(function(sversion) {
+            server.version = sversion.version;
+            server.maintenance = sversion.maintenance;
             if(sversion.maintenance){
                 myApp.alert("A szerveren jelenleg karbantartást végzünk, ezért az alkalmazás nem elérhető. Szíves türelmét kérjük.","Karbantartás", function(){back(true)});
                 return;
