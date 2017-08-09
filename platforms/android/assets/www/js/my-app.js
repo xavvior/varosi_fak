@@ -92,6 +92,14 @@ myApp.onPageBeforeInit('login', function(page){
     });
 });
 myApp.onPageInit('login', function (page) {
+    var sidebar = '' +
+        '<div class="list-block">' +
+        '<ul>' +
+        '<li><span class="list-button"><i class="glyphicon glyphicon-user"></i> Jelentkezz be</span></li>'+
+        '</ul>' +
+        '';
+    $("#left-block").html(sidebar);
+
     $("#loginForm").submit(function(event) {
         $('#loginButton').attr('disabled','disabled');
         event.preventDefault();
