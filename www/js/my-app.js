@@ -1,3 +1,6 @@
+var version = '0.1';
+
+
 var myApp = new Framework7({
     swipePanel: 'left',
     material: true
@@ -105,7 +108,7 @@ myApp.onPageInit('login', function (page) {
                 user.email = data.email;
                 loadAuthentication();
                 if(data.code==1) {
-                    mainView.router.loadPage('logged.html');
+                    mainView.router.loadPage('nyitolap.html');
                 }else if(data.code==2){
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
@@ -139,7 +142,7 @@ myApp.onPageInit('adategyeztetes', function (page) {
             }else{
                 user.name = data.name;
                 user.email = data.email;
-                mainView.router.loadPage('logged.html');
+                mainView.router.loadPage('nyitolap.html');
             }
         });
     });
@@ -165,8 +168,14 @@ function loadAuthentication(){
 }
 
 function loaded(){
-    loadingTextLabel.html("Adatbázis betöltése");
-    db = window.openDatabase("varosifak", "1.0", "Varosi Fak", 2*1024*1024);
+    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function( data ) {
+        var items = [];
+        items.push("<option selected disabled>Kérlek válassz</option>");
+        $.each( data, function( key, val ) {
+            items.push( "<option value='"+val.szektor_kod+"/"+val.utca_kod+"'>"+val.utca_nev+"</option>" );
+        });
+        $( "#szektorutca" ).html(items.join(""));
+    });
     loadingTextLabel.html("Felhasználó adatainak betöltése");
 
     loadAuthentication();
@@ -187,7 +196,7 @@ function loaded(){
                 user.name = data.name;
                 user.email = data.email;
                 if(data.code==1) {
-                    mainView.router.loadPage('logged.html');
+                    mainView.router.loadPage('nyitolap.html');
                 }else if(data.code==2){
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
