@@ -25,6 +25,8 @@ class Adategyeztetes extends BaseModule
 
             $data["code"] = 1;
             $data["message"] = "Köszönjük az adategyeztetést, jó munkát kívánunk!";
+            $data["name"] = $name;
+            $data["email"] = $email;
         }
         print json_encode($data, JSON_PRETTY_PRINT);
         return;

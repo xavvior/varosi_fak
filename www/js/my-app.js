@@ -1,4 +1,7 @@
-var myApp = new Framework7();
+var myApp = new Framework7({
+    swipePanel: 'left',
+    material: true
+});
 var ready = 0;
 var db;
 var loadingTextLabel = $("#loadingText");
@@ -9,6 +12,11 @@ var authenticate = {
     szektor: null,
     utca: null,
     felev: null
+};
+
+var user = {
+    name: null,
+    email: null
 };
 
 var mainView = myApp.addView('.view-main', {
@@ -28,6 +36,7 @@ $(document).ready(function(){
 window.onload = function(){
     document.addEventListener("deviceready", onDeviceReady, false);
 }
+
 function onBackKeyDown() {
     back();
 }
@@ -92,6 +101,8 @@ myApp.onPageInit('login', function (page) {
                 window.localStorage.setItem("szektor", data.szektor);
                 window.localStorage.setItem("utca", data.utca);
                 window.localStorage.setItem("felev", data.felev);
+                user.name = data.name;
+                user.email = data.email;
                 loadAuthentication();
                 if(data.code==1) {
                     mainView.router.loadPage('logged.html');
@@ -126,7 +137,8 @@ myApp.onPageInit('adategyeztetes', function (page) {
                 logout();
                 mainView.router.loadPage('login.html');
             }else{
-                myApp.alert(data.message,"Siker!");
+                user.name = data.name;
+                user.email = data.email;
                 mainView.router.loadPage('logged.html');
             }
         });
@@ -172,6 +184,8 @@ function loaded(){
                 logout();
                 mainView.router.loadPage('login.html');
             }else{
+                user.name = data.name;
+                user.email = data.email;
                 if(data.code==1) {
                     mainView.router.loadPage('logged.html');
                 }else if(data.code==2){

@@ -48,7 +48,8 @@ class CheckIn extends BaseModule
             $data["utca"] = $szektorutca[1];
             $data["felev"] = $felev;
             $data["auth_token"] = $auth_token;
-
+            $data["name"] = $udata["nev"];
+            $data["email"] = $udata["email"];
             if(empty($udata["nev"]) || empty($udata["email"])){
                 $data["code"] = 2;
                 $data["modal"]["title"] = "Kedves Hallgató!";

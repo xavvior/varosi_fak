@@ -1,4 +1,7 @@
-var myApp = new Framework7();
+var myApp = new Framework7({
+    swipePanel: 'left',
+    material: true
+});
 var ready = 0;
 var db;
 var loadingTextLabel = $("#loadingText");
@@ -28,6 +31,7 @@ $(document).ready(function(){
 window.onload = function(){
     document.addEventListener("deviceready", onDeviceReady, false);
 }
+
 function onBackKeyDown() {
     back();
 }
