@@ -7,12 +7,12 @@ class Login extends BaseModule
     public function entryPoint()
     {
         if(isset($_GET["action2"]) && $_GET["action2"]=="logout"){
-            $auth = $_GET["auth"];
-            $neptun = $_GET["neptun"];
-            $felev = $_GET["felev"];
+            $auth = @$_GET["auth"];
+            $neptun = @$_GET["neptun"];
+            $felev = @$_GET["felev"];
             $tdb = Database::$db;
             $bps = $tdb->prepare("DELETE FROM authentication WHERE auth_token = :auth AND neptun_kod = :neptun AND felev = :felev");
-            $bps->bindParam(":auth_token", $auth);
+            $bps->bindParam(":auth", $auth);
             $bps->bindParam(":neptun", $neptun);
             $bps->bindParam(":felev", $felev);
             $bps->execute();

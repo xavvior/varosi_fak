@@ -199,7 +199,7 @@ function loaded(){
             }
 
             if(sversion.version > client_version){
-                myApp.confirm("A szoftver frissítést igényel a további használatához. Frissíthetem a szoftvert?", "Frissítés", openPlay(), function(){back(true)});
+                myApp.confirm("A szoftver frissítést igényel a további használatához. Frissíthetem a szoftvert?", "Frissítés", function(){openPlay()}, function(){back(true)});
                 return;
             }
 
