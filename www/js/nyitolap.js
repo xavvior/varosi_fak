@@ -10,12 +10,24 @@ myApp.onPageBeforeInit('nyitolap', function(page){
         '<hr>'+
         '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-globe"></i> Nyitólap</a></li>' +
         '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-cog"></i> Adategyeztetés</a></li>' +
-        '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-off"></i> Kijelentkezés</a></li>' +
+        '<li id="menuLogout"><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-off"></i> Kijelentkezés</a></li>' +
         '<hr>' +
         '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-envelope"></i> Kapcsolat</a></li>' +
         '</ul>' +
         '';
     $("#left-block").html(sidebar);
+
+    $("#menuLogout").on("click", function(){
+        myApp.confirm("Biztos szeretne kijelentkezni? A nem mentett adatok elvesznek!", "Kijelentkezés megerősítése", function(){
+            $.ajax( "https://irinyi.cloud/varosi_fak/api/?action=Login&action2=logout&auth="+authenticate.auth_token+"&neptun="+authenticate.neptun )
+                .done(function(replyLogout) {
+                    if(replyLogout.code==1){
+                        logout();
+                        mainView.router.loadPage('login.html');
+                    }
+                });
+        }, function(){});
+    });
 });
 
 myApp.onPageBeforeAnimation('nyitolap', function(page){
@@ -27,4 +39,6 @@ myApp.onPageBeforeAnimation('nyitolap', function(page){
     $("#utcaAltalanos").html(authenticate.utca);
     $("#versionAltalanos").html(server.version);
     $("#offlineAltalanos").html(server.offlinemode ? "Offline mód támogatott, internetkapcsolat nem szükséges csak a szinkronizáláshoz, amikor a változtatások felkerülnek a szerverre.":"Az offline mód nem engedélyezett, a szoftver használatához folyamatos, de minimális internetkapcsolat szükséges.");
+    $("#felevStatusAltalanos").html(authenticate.felevStatus ? "Aktív":"Archivum");
+    $("#felevInformaciokAltalanos").html(authenticate.felevInformaciok != "null" ? authenticate.felevInformaciok:"Jelenleg nincsenek kihirdetve információk a félévvel kapcsolatban.");
 });

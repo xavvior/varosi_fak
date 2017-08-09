@@ -21,7 +21,9 @@ var authenticate = {
     neptun: null,
     szektor: null,
     utca: null,
-    felev: null
+    felev: null,
+    felevStatus: false,
+    felevInformaciok: null
 };
 
 var user = {
@@ -108,6 +110,9 @@ myApp.onPageInit('login', function (page) {
                 window.localStorage.setItem("szektor", data.szektor);
                 window.localStorage.setItem("utca", data.utca);
                 window.localStorage.setItem("felev", data.felev);
+                window.localStorage.setItem("felevStatus", data.felevStatus);
+                window.localStorage.setItem("felevInformaciok", data.felevInformaciok);
+
                 user.name = data.name;
                 user.email = data.email;
                 loadAuthentication();
@@ -160,6 +165,8 @@ function logout(){
     window.localStorage.removeItem("szektor");
     window.localStorage.removeItem("utca");
     window.localStorage.removeItem("felev");
+    window.localStorage.removeItem("felevStatus");
+    window.localStorage.removeItem("felevInformaciok");
     loadAuthentication();
 }
 
@@ -169,6 +176,8 @@ function loadAuthentication(){
     authenticate.szektor = window.localStorage.getItem("szektor");
     authenticate.utca = window.localStorage.getItem("utca");
     authenticate.felev = window.localStorage.getItem("felev");
+    authenticate.felevStatus = window.localStorage.getItem("felevStatus");
+    authenticate.felevInformaciok = window.localStorage.getItem("felevInformaciok");
 }
 
 function openPlay(){
@@ -212,6 +221,9 @@ function loaded(){
                     }else{
                         user.name = data.name;
                         user.email = data.email;
+                        window.localStorage.setItem("felevStatus", data.felevStatus);
+                        window.localStorage.setItem("felevInformaciok", data.felevInformaciok);
+                        loadAuthentication();
                         if(data.code==1) {
                             mainView.router.loadPage('nyitolap.html');
                         }else if(data.code==2){
