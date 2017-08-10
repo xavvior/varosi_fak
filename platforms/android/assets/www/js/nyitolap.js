@@ -41,7 +41,7 @@ myApp.onPageBeforeAnimation('nyitolap', function(page){
     $("#szektorAltalanos").html(authenticate.szektor);
     $("#utcaAltalanos").html(authenticate.utca);
     $("#versionAltalanos").html(server.version);
-    $("#offlineAltalanos").html(server.offlinemode ? "Offline mód támogatott, internetkapcsolat nem szükséges csak a szinkronizáláshoz, amikor a változtatások felkerülnek a szerverre.":"Az offline mód nem engedélyezett, a szoftver használatához folyamatos, de minimális internetkapcsolat szükséges.");
+    $("#offlineAltalanos").html(server.offlinemode ? "Offline mód támogatott, internetkapcsolat nem szükséges csak a szinkronizáláshoz, amikor a változtatások felkerülnek a szerverre.":"Az offline mód jelenleg nem engedélyezett, a szoftver használatához folyamatos, de minimális internetkapcsolat szükséges.");
     $("#felevStatusAltalanos").html(authenticate.felevStatus ? "Aktív":"Archivum");
     $("#felevInformaciokAltalanos").html(authenticate.felevInformaciok != "null" ? authenticate.felevInformaciok:"Jelenleg nincsenek kihirdetve információk a félévvel kapcsolatban.");
 });
