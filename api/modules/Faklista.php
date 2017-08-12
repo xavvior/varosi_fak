@@ -6,7 +6,7 @@ class Faklista extends BaseModule
     }
     public function entryPoint()
     {
-        $list = Database::select("SELECT * FROM fa_fajok ORDER BY kategoria ASC, id ASC");
+        $list = Database::select("SELECT * FROM fa_kategoriak fakat ORDER BY fakat.id ASC");
         print json_encode($list, JSON_PRETTY_PRINT);
         return;
     }
