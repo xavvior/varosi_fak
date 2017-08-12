@@ -6,8 +6,13 @@ class Faklista extends BaseModule
     }
     public function entryPoint()
     {
-        $list = Database::select("SELECT * FROM fa_kategoriak fakat ORDER BY fakat.id ASC");
-        print json_encode($list, JSON_PRETTY_PRINT);
+        $dataset = array();
+        $list = Database::select("SELECT kategoria FROM fa_kategoriak ORDER BY id ASC");
+        for($i=0;$i<count($list);$i++){
+            $dataset[$i]["kategoria"] = $list[$i]["kategoria"];
+            $dataset[$i]["fajok"] = Database::select("SELECT * FROM fa_fajok WHERE kategoria=? ORDER BY magyar ASC", array($dataset[$i]["kategoria"]));
+        }
+        print json_encode($dataset, JSON_PRETTY_PRINT);
         return;
     }
 }
