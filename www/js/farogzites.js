@@ -1,5 +1,14 @@
 var fak = new Array();
 var currentSelected = null;
+myApp.onPageBeforeAnimation('farogzites', function(page){
+    var post = {
+        authenticate: authenticate
+    };
+    $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&step=1", post ).done(function( data ) {
+        console.log(data);
+    });
+
+});
 myApp.onPageBeforeInit('farogzites', function(page){
     $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=Faklista", function( data ) {
         var items = [];
@@ -18,13 +27,6 @@ myApp.onPageBeforeInit('farogzites', function(page){
             items.push("</optgroup>");
         });
         $( "#neve" ).html(items.join(""));
-    });
-
-    console.log("BINIT");
-
-    $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&step=1", { name: "John", time: "2pm" } );
-    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&step=1", function( data ) {
-
     });
 
     $$('#kepekAFarol').on('click', function () {

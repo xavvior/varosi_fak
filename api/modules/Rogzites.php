@@ -8,6 +8,8 @@ class Rogzites extends BaseModule
     {
         if($_GET["step"]==0){
             $data = array();
+            print json_encode($_POST);
+            return;
             $numb = Database::select("SELECT * FROM fa_rogzitesek WHERE neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $data);
         }
         /*$dataset = array();
