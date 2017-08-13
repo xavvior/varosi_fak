@@ -10,9 +10,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="page-content">
-                    <div class="content-block-title">Általános adatok megadása</div>
-                    <form id="loginForm" action="https://irinyi.cloud/varosi_fak/api/?action=Rogzites" method="post">
+                <form id="loginForm" action="https://irinyi.cloud/varosi_fak/api/?action=Rogzites" method="post">
+                    <div class="page-content" id="step_1">
+                        <div class="content-block-title">1. lépés:</div>
                         <div class="list-block">
                             <ul>
                                 <li>
@@ -43,16 +43,33 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="content-block">
+                        <div class="content-block" id="nextButton" style="display: none;">
                             <div class="row">
                                 <div class="col-100">
-                                    <input type="submit" value="Tovább" id="nextSlideButton" class="button button-big button-fill color-green"/>
+                                    <a href="#" id="nextSlideButton_1" class="button button-big button-fill color-green">Tovább</a>
                                 </div>
                             </div>
                         </div>
-                    </form>
+                    </div>
 
-                </div>
+                    <div class="page-content" id="step_2" style="display: none;">
+                        <div class="content-block-title">2. lépés:</div>
+                        <div class="list-block">
+                            <ul>
+                                <li>
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title label">Utca</div>
+                                            <div class="item-input">
+                                                <input type="text" name="utca" placeholder="Írd be a Neptun kódod"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

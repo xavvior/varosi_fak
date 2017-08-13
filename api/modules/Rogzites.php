@@ -7,10 +7,17 @@ class Rogzites extends BaseModule
     public function entryPoint()
     {
         if($_GET["step"]==0){
-
-            print json_encode($_POST);
+            $authData = array($_POST["auth_token"], $_POST["neptun"], $_POST["szektor"], $_POST["utca"], $_POST["felev"]);
+            $checkAuth = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $authData);
+            if(count($checkAuth)==0){
+                $data["status"] = 0;
+            }else{
+                $utcadata = array($_POST["szektor"], $_POST["utca"]);
+                $data["status"] = 1;
+                $data["utcanev"] = Database::select("SELECT utca_nev FROM utcak WHERE szektor_kod=? AND utca_kod=?", $utcadata)[0]["utca_nev"];
+            }
+            print json_encode($data);
             return;
-            $numb = Database::select("SELECT * FROM fa_rogzitesek WHERE neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $data);
         }
         /*$dataset = array();
         $tdb = Database::$db;

@@ -1,13 +1,16 @@
 var fak = new Array();
 var currentSelected = null;
+
+var fa = {
+    'auth_token': authenticate.auth_token,
+    'neptun': authenticate.neptun,
+    'szektor': authenticate.szektor,
+    'utca': authenticate.utca,
+    'felev': authenticate.felev,
+    'fa_fajta': null
+};
+
 myApp.onPageBeforeAnimation('farogzites', function(page){
-    var post = {
-        'auth_token': authenticate.auth_token,
-        'neptun': authenticate.neptun,
-        'szektor': authenticate.szektor,
-        'utca': authenticate.utca,
-        'felev': authenticate.felev
-    };
     $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&step=0", post ).done(function( data ) {
         console.log(data);
     });
@@ -46,9 +49,10 @@ myApp.onPageBeforeInit('farogzites', function(page){
     });
 
     $( "#neve" ).change(function() {
+        $("#nextButton").show();
         var value = $( "#neve" ).val();
         currentSelected = value;
-
+        fa.fa_fajta = currentSelected;
         if(fak[value].kepek && fak[value].kepek.length>0) {
             $("#kepekAFarol").html("Képek erről: " + fak[value].magyar);
             $("#faKepek").show();
@@ -58,5 +62,12 @@ myApp.onPageBeforeInit('farogzites', function(page){
 
         $("#faLeiras").html(fak[value].megjegyzes != null && fak[value].megjegyzes.length>0 ? fak[value].megjegyzes : "Nincsenek");
         $("#treeInformation").show();
+
+        $("#nextSlideButton_1").on("click", function(){
+            $("#step_1").hide(function(){
+                $("#step_2").show();
+            });
+        });
+
     });
 });
