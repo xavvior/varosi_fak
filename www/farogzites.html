@@ -16,9 +16,9 @@
                         <div class="list-block">
                             <ul>
                                 <li>
-                                    <a href="#" class="item-link smart-select" data-searchbar="true" data-back-text="x"
+                                    <a href="#" class="item-link smart-select" data-searchbar="true" data-back-text=""
                                        data-searchbar-placeholder="Milyen fa ez?"
-                                       data-page-title="Fák listája">
+                                       data-page-title="Fák listája" data-back-on-select="true">
                                         <select name="neve" id="neve">
                                             <option>Kérlek válassz</option>
                                         </select>
@@ -29,24 +29,26 @@
                                         </div>
                                     </a>
                                 </li>
-                                <li>
-                                    <a href="#" class="item-link smart-select" data-page-title="Melyik félév adatbázisába szeretnél belépni?" data-back-text="x">
-                                        <select name="felev" id="felev">
-                                            <option>Kérlek válassz</option>
-                                        </select>
-                                        <div class="item-content">
-                                            <div class="item-inner">
-                                                <div class="item-title">Időszak</div>
-                                            </div>
-                                        </div>
-                                    </a>
-                                </li>
                             </ul>
                         </div>
                         <div class="content-block">
                             <div class="row">
+                                <div class="col-100" id="treeInformation" style="display: none;">
+                                    <div class="swiper-container swiper-init" data-swiper="{'speed':'400', 'spaceBetween':'40', 'pagination': '.swiper-pagination'}">
+                                        <div class="swiper-wrapper">
+                                            <div class="swiper-slide">Slide 1</div>
+                                            <div class="swiper-slide">Slide 2</div>
+                                            <div class="swiper-slide">Slide 3</div>
+                                        </div>
+                                        <div class="swiper-pagination"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-block">
+                            <div class="row">
                                 <div class="col-100">
-                                    <input type="submit" value="Bejelentkezés" id="loginButton" class="button button-big button-fill color-green"/>
+                                    <input type="submit" value="Tovább" id="nextSlideButton" class="button button-big button-fill color-green"/>
                                 </div>
                             </div>
                         </div>

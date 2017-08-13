@@ -4,7 +4,7 @@ myApp.onPageBeforeInit('nyitolap', function(page){
         '<ul>' +
         '<li><span class="list-button"><i class="glyphicon glyphicon-user"></i> '+user.name+'</span></li>'+
         '<hr>'+
-        '<li><a href="ujfarogzites.html" class="list-button item-link"><i class="glyphicon glyphicon-plus"></i> Új fa rögzítése</a></li>' +
+        '<li><a href="farogzites.html" class="list-button item-link"><i class="glyphicon glyphicon-plus"></i> Új fa rögzítése</a></li>' +
         '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-floppy-saved"></i> Rögzített fák</a></li>' +
         '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-floppy-remove"></i> Piszkozatok</a></li>' +
         '<hr>'+

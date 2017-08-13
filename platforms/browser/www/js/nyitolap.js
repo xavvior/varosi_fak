@@ -4,11 +4,12 @@ myApp.onPageBeforeInit('nyitolap', function(page){
         '<ul>' +
         '<li><span class="list-button"><i class="glyphicon glyphicon-user"></i> '+user.name+'</span></li>'+
         '<hr>'+
-        '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-plus"></i> Új fa rögzítése</a></li>' +
+        '<li><a href="farogzites.html" class="list-button item-link"><i class="glyphicon glyphicon-plus"></i> Új fa rögzítése</a></li>' +
         '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-floppy-saved"></i> Rögzített fák</a></li>' +
         '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-floppy-remove"></i> Piszkozatok</a></li>' +
         '<hr>'+
         '<li><a href="nyitolap.html" class="list-button item-link"><i class="glyphicon glyphicon-globe"></i> Nyitólap</a></li>' +
+        '<li><a href="segedletek.html" class="list-button item-link"><i class="glyphicon glyphicon-flash"></i> Segédletek</a></li>' +
         '<li><a href="adategyeztetes2.html" class="list-button item-link"><i class="glyphicon glyphicon-cog"></i> Adategyeztetés</a></li>' +
         '<li id="menuLogout"><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-off"></i> Kijelentkezés</a></li>' +
         '<hr>' +
@@ -41,7 +42,7 @@ myApp.onPageBeforeAnimation('nyitolap', function(page){
     $("#szektorAltalanos").html(authenticate.szektor);
     $("#utcaAltalanos").html(authenticate.utca);
     $("#versionAltalanos").html(server.version);
-    $("#offlineAltalanos").html(server.offlinemode ? "Offline mód támogatott, internetkapcsolat nem szükséges csak a szinkronizáláshoz, amikor a változtatások felkerülnek a szerverre.":"Az offline mód nem engedélyezett, a szoftver használatához folyamatos, de minimális internetkapcsolat szükséges.");
+    $("#offlineAltalanos").html(server.offlinemode ? "Offline mód támogatott, internetkapcsolat nem szükséges csak a szinkronizáláshoz, amikor a változtatások felkerülnek a szerverre.":"Az offline mód jelenleg nem engedélyezett, a szoftver használatához folyamatos, de minimális internetkapcsolat szükséges.");
     $("#felevStatusAltalanos").html(authenticate.felevStatus ? "Aktív":"Archivum");
     $("#felevInformaciokAltalanos").html(authenticate.felevInformaciok != "null" ? authenticate.felevInformaciok:"Jelenleg nincsenek kihirdetve információk a félévvel kapcsolatban.");
 });
