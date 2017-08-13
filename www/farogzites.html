@@ -12,7 +12,7 @@
                 </div>
                 <form id="loginForm" action="https://irinyi.cloud/varosi_fak/api/?action=Rogzites" method="post">
                     <div class="page-content" id="step_1">
-                        <div class="content-block-title">1. lépés:</div>
+                        <div class="content-block-title">1. lépés - Fa faj meghatározása</div>
                         <div class="list-block">
                             <ul>
                                 <li>
@@ -53,7 +53,7 @@
                     </div>
 
                     <div class="page-content" id="step_2" style="display: none;">
-                        <div class="content-block-title">2. lépés:</div>
+                        <div class="content-block-title">2. lépés - Pozíció</div>
                         <div class="list-block">
                             <ul>
                                 <li>
@@ -61,13 +61,24 @@
                                         <div class="item-inner">
                                             <div class="item-title label">Utca</div>
                                             <div class="item-input">
-                                                <input type="text" name="utca" placeholder="Írd be a Neptun kódod"/>
+                                                <input type="text" name="utcanev" placeholder="" readonly="readonly"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title label">Házszám</div>
+                                            <div class="item-input">
+                                                <input type="text" name="hazszam" placeholder="Házszám"/>
                                             </div>
                                         </div>
                                     </div>
                                 </li>
                             </ul>
                         </div>
+                        <div id="terkep"></div>
                     </div>
                 </form>
             </div>

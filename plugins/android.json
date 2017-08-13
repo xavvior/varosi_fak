@@ -12,7 +12,14 @@
         },
         "cordova-plugin-statusbar": {
             "PACKAGE_NAME": "hu.uszeged.varosifak"
+        },
+        "cordova-plugin-geolocation": {
+            "PACKAGE_NAME": "hu.uszeged.varosifak"
         }
     },
-    "dependent_plugins": {}
+    "dependent_plugins": {
+        "cordova-plugin-compat": {
+            "PACKAGE_NAME": "hu.uszeged.varosifak"
+        }
+    }
 }

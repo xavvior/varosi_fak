@@ -224,23 +224,33 @@ function loaded(){
                         felev: authenticate.felev
                     }
                 );
+                myApp.alert("Test0");
                 checking.done(function( data ) {
+                    myApp.alert("Test1");
                     if(data.code==0){
+                        myApp.alert("Test2");
                         logout();
                         mainView.router.loadPage('login.html');
                     }else{
+                        myApp.alert("Test3");
                         user.name = data.name;
                         user.email = data.email;
                         window.localStorage.setItem("felevStatus", data.felevStatus);
                         window.localStorage.setItem("felevInformaciok", data.felevInformaciok);
                         loadAuthentication();
                         if(data.code==1) {
+                            myApp.alert("Test4");
                             mainView.router.loadPage('nyitolap.html');
                         }else if(data.code==2){
+                            myApp.alert("Test5");
                             myApp.alert(data.modal.text, data.modal.title);
                             mainView.router.loadPage('adategyeztetes.html');
                         }
                     }
+                });
+                checking.fail(function(data){
+                    myApp.alert("Fail");
+                    myApp.alert(JSON.stringify(data));
                 });
             }else{
                 mainView.router.loadPage('login.html');
