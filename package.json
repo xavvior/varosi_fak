@@ -1,5 +1,5 @@
 {
-    "name": "hu.uszeged.varosifak",
+    "name": "cloud.irinyi.varosifak",
     "displayName": "VarosiFak",
     "version": "1.0.0",
     "description": "A sample Apache Cordova application that responds to the deviceready event.",
@@ -20,8 +20,8 @@
     "cordova": {
         "plugins": {
             "cordova-plugin-whitelist": {},
-            "cordova-plugin-statusbar": {},
-            "cordova-plugin-geolocation": {}
+            "cordova-plugin-geolocation": {},
+            "cordova-plugin-statusbar": {}
         },
         "platforms": [
             "android",

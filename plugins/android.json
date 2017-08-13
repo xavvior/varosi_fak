@@ -8,18 +8,18 @@
     },
     "installed_plugins": {
         "cordova-plugin-whitelist": {
-            "PACKAGE_NAME": "hu.uszeged.varosifak"
-        },
-        "cordova-plugin-statusbar": {
-            "PACKAGE_NAME": "hu.uszeged.varosifak"
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
         },
         "cordova-plugin-geolocation": {
-            "PACKAGE_NAME": "hu.uszeged.varosifak"
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
+        },
+        "cordova-plugin-statusbar": {
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
         }
     },
     "dependent_plugins": {
         "cordova-plugin-compat": {
-            "PACKAGE_NAME": "hu.uszeged.varosifak"
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
         }
     }
 }

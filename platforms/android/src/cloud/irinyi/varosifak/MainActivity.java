@@ -17,7 +17,7 @@
        under the License.
  */
 
-package hu.uszeged.varosifak;
+package cloud.irinyi.varosifak;
 
 import android.os.Bundle;
 import org.apache.cordova.*;
