@@ -1,0 +1,87 @@
+<div class="views">
+    <div class="view">
+        <div class="pages navbar-fixed toolbar-fixed">
+            <div data-page="farogzites" class="page">
+                <div class="navbar">
+                    <div class="navbar-inner">
+                        <div class="center">Fa rögzítése</div>
+                        <div class="right">
+                            <a href="#" class="link icon-only open-panel"> <i class="icon icon-bars"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <form id="loginForm" action="https://irinyi.cloud/varosi_fak/api/?action=Rogzites" method="post">
+                    <div class="page-content" id="step_1">
+                        <div class="content-block-title">1. lépés - Fa faj meghatározása</div>
+                        <div class="list-block">
+                            <ul>
+                                <li>
+                                    <a href="#" class="item-link smart-select" data-searchbar="true" data-back-text=""
+                                       data-searchbar-placeholder="Milyen fa ez?"
+                                       data-page-title="Fák listája" data-back-on-select="true">
+                                        <select name="neve" id="neve">
+                                            <option>Kérlek válassz</option>
+                                        </select>
+                                        <div class="item-content">
+                                            <div class="item-inner">
+                                                <div class="item-title">Magyar név</div>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="content-block">
+                            <div class="row">
+                                <div class="col-100" id="treeInformation" style="display: none;">
+                                    <span id="faKepek" style="display: none;"><a href="#" class="button" id="kepekAFarol"></a></span>
+                                    <div class="content-block-title">Megjegyzések:</div>
+                                    <div class="content-block">
+                                        <span id="faLeiras"></span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="content-block" id="nextButton" style="display: none;">
+                            <div class="row">
+                                <div class="col-100">
+                                    <a href="#" id="nextSlideButton_1" class="button button-big button-fill color-green">Tovább</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="page-content" id="step_2" style="display: none;">
+                        <div class="content-block-title">2. lépés - Pozíció</div>
+                        <div class="list-block">
+                            <ul>
+                                <li>
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title label">Utca</div>
+                                            <div class="item-input">
+                                                <input type="text" name="utcanev" placeholder="" readonly="readonly"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title label">Házszám</div>
+                                            <div class="item-input">
+                                                <input type="text" name="hazszam" placeholder="Házszám"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div id="terkep"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
