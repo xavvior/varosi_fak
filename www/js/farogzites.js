@@ -2,9 +2,9 @@ var fak = new Array();
 var currentSelected = null;
 myApp.onPageBeforeAnimation('farogzites', function(page){
     var post = {
-        authenticate: authenticate
+        'authenticate': JSON.stringify(authenticate)
     };
-    $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&step=1", post ).done(function( data ) {
+    $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&step=0", post ).done(function( data ) {
         console.log(data);
     });
 
