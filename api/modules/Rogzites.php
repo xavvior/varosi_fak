@@ -7,8 +7,8 @@ class Rogzites extends BaseModule
     public function entryPoint()
     {
         if($_GET["step"]==0){
-            $data["auth"]  = json_decode(stripslashes($_POST['authenticate']));
-            print json_encode($data);
+
+            print json_encode($_POST);
             return;
             $numb = Database::select("SELECT * FROM fa_rogzitesek WHERE neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $data);
         }
