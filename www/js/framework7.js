@@ -11255,7 +11255,11 @@ return t7;
                 if (pb.params.type === 'page') {
                     $(document).once('page:beforeinit', pb.onPageBeforeInit);
                     $(document).once('page:beforeremove', pb.onPageBeforeRemove);
-                    if (!pb.params.view) pb.params.view = app.mainView;
+                    console.log(this);
+                    console.log(app);
+                    console.log(pb);
+                    if (!pb.params.view) pb.params.view = mainView;
+                    console.log(mainView);
                     pb.params.view.loadContent(htmlTemplate);
                     return;
                 }
