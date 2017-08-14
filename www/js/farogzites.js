@@ -1,6 +1,11 @@
 var fak = new Array();
 var currentSelected = null;
-
+var watchID;
+var currentPosition = {
+    lat: null,
+    lng: null,
+    acc: 9999999999999999
+};
 var fa = {
     'auth_token': authenticate.auth_token,
     'neptun': authenticate.neptun,
@@ -31,26 +36,107 @@ myApp.onPageBeforeAnimation('farogzites', function(page){
 
 });
 
-var GPSonSuccess = function(position) {
-    console.log('Latitude: '          + position.coords.latitude          + '\n' +
-        'Longitude: '         + position.coords.longitude         + '\n' +
-        'Altitude: '          + position.coords.altitude          + '\n' +
-        'Accuracy: '          + position.coords.accuracy          + '\n' +
-        'Altitude Accuracy: ' + position.coords.altitudeAccuracy  + '\n' +
-        'Heading: '           + position.coords.heading           + '\n' +
-        'Speed: '             + position.coords.speed             + '\n' +
-        'Timestamp: '         + position.timestamp                + '\n');
-};
+var map, marker, circle1, circle2;
+var pontos = false;
+function onSuccess(position)
+{
+    if( Math.round(position.coords.accuracy*100)/100 <= Math.round(currentPosition.acc*100)/100 ) {
+        if(Math.round(position.coords.accuracy*100)/100 <= 6){
+            pontos = true;
+            $("#GPSPontositStop").attr('class', 'button button-big button-fill color-green');
+            $("#GPSPontositStop").html("Pontos pozíció - Tovább");
+        }
+        currentPosition.lat= position.coords.latitude;
+        currentPosition.lng = position.coords.longitude;
+        currentPosition.acc = position.coords.accuracy;
 
-function GPSonError(error) {
-    console.log('code: '    + error.code    + '\n' +
-        'message: ' + error.message + '\n');
+        $("input[name='koordinatak']").val(currentPosition.lat+", "+currentPosition.lng);
+        $("input[name='pontossag']").val((Math.round(currentPosition.acc*100)/100)+" méter (Ajánlott: min. 6 méter)");
+
+        var pos = {lat: currentPosition.lat, lng: currentPosition.lng};
+
+        map.panTo(pos);
+        marker.setPosition(pos);
+        circle.setMap(null);
+        circle = new google.maps.Circle({
+            center: pos,
+            radius: currentPosition.acc,
+            map: map,
+            fillColor: '#FF0000',
+            fillOpacity: 0.2,
+            strokeColor: '#FF0000',
+            strokeOpacity: 0.7
+        });
+        map.fitBounds(circle.getBounds());
+    }
 }
 
+function onError(error)
+{
+    myApp.alert('code: ' + error.code + '\n' + error.message + '\n', "");
+}
+
+function gpsSpecify(){
+    watchID = navigator.geolocation.watchPosition(onSuccess, onError,
+        {
+            timeout: 3000,
+            enableHighAccuracy: true
+        });
+}
 
 function step2(){
-    $("#terkep").html("<iframe style='margin-bottom: 5px;margin-top:0px;margin-left:1%;margin-right:1%;width:98%;' height='50%'frameborder='0' style='border:0' src='https://www.google.com/maps/embed/v1/place?key=AIzaSyBt6MUOMu8M49IY1I9VSdu1rLNGniXbT3M&q=Dévaványa Sirály 16'></iframe>");
-    navigator.geolocation.getCurrentPosition(GPSonSuccess, GPSonError);
+    $("#map-canvas").height( $("body").height()/100*45 );
+    navigator.geolocation.getCurrentPosition(onSuccess, onerror, { enableHighAccuracy: true });
+    map = new google.maps.Map(document.getElementById('map-canvas'), {
+        zoom: 10,
+        center: {lat: 46.2500813, lng: 20.1449711}
+    });
+    marker = new google.maps.Marker({
+        position: {lat: 46.2500813, lng: 20.1449711},
+        map: map
+    });
+    circle = new google.maps.Circle({
+        center: {lat: 46.2500813, lng: 20.1449711},
+        radius: 30000,
+        map: map,
+        fillColor: '#FF0000',
+        fillOpacity: 0.2,
+        strokeColor: '#FF0000',
+        strokeOpacity: 0.7
+    });
+    map.fitBounds(circle.getBounds());
+
+    $("#GPSPontositStart").on("click", function(){
+        myApp.alert("Kérlek állj pontosan a bemérendő fa alá!", "Figyelem!", function(){
+            $("#GPSPontositStart").hide(function(){
+                $("#GPSPontositStop").show();
+                $("#GPSPontositStop").on("click", function(){
+                    if(pontos){
+                        navigator.geolocation.clearWatch(watchID);
+                        $("#step_2").hide(function(){
+                            $("#step_3").show(function(){
+                                step3();
+                            });
+                        });
+                    }else{
+                        myApp.confirm("A pozíció bemérésének pontossága még az ajánlott értéken kívül esik. Biztos, hogy elmented a jelenlegi pontossággal a fát?\nKésőbb is emlékezned kell rá, hogy hol van pontosan!", "Még nem teljesen pontos...", function(){
+                            navigator.geolocation.clearWatch(watchID);
+                            $("#step_2").hide(function(){
+                                $("#step_3").show(function(){
+                                    step3();
+                                });
+                            });
+                        }, function(){});
+                    }
+                });
+            });
+            gpsSpecify();
+        });
+    });
+}
+
+function step3(){
+
 }
 
 myApp.onPageBeforeInit('farogzites', function(page){

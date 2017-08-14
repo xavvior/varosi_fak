@@ -3,7 +3,8 @@ var client_version = 0.1;
 var server = {
     version: null,
     maintenance: null,
-    offlinemode: false
+    offlinemode: false,
+    map: false
 };
 
 var jqueryLoaded = false;
@@ -38,7 +39,9 @@ var mainView = myApp.addView('.view-main', {
 window.onload = function(){
     document.addEventListener("deviceready", onDeviceReady, false);
 };
-
+function initMap() {
+    server.map = true;
+}
 function onBackKeyDown() {
     back();
 }
@@ -194,6 +197,44 @@ function openPlay(){
     myApp.alert("Ez a funkció jelenleg fejlesztés alatt áll. Kérlek  használd a Google áruházat!", "Fejlesztés alatt..", function(){back(true);});
 }
 
+function initialization(){
+    loadingTextLabel.html("Felhasználó adatainak betöltése");
+    loadAuthentication();
+    if(authenticate.auth_token != null && authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
+        var checking = $.post( "https://irinyi.cloud/varosi_fak/api/?action=CheckIn",
+            {
+                auth_token: authenticate.auth_token,
+                neptun: authenticate.neptun,
+                szektorutca: authenticate.szektor+"/"+authenticate.utca,
+                felev: authenticate.felev
+            }
+        );
+        checking.done(function( data ) {
+            if(data.code==0){
+                logout();
+                mainView.router.loadPage('login.html');
+            }else{
+                user.name = data.name;
+                user.email = data.email;
+                window.localStorage.setItem("felevStatus", data.felevStatus);
+                window.localStorage.setItem("felevInformaciok", data.felevInformaciok);
+                loadAuthentication();
+                if(data.code==1) {
+                    mainView.router.loadPage('nyitolap.html');
+                }else if(data.code==2){
+                    myApp.alert(data.modal.text, data.modal.title);
+                    mainView.router.loadPage('adategyeztetes.html');
+                }
+            }
+        });
+        checking.fail(function(xhr, textStatus, errorThrown){
+            myApp.alert(JSON.stringify(xhr));
+        });
+    }else{
+        mainView.router.loadPage('login.html');
+    }
+}
+
 function loaded(){
     loadingTextLabel.html("Framework előkészítése");
     myApp = new Framework7();
@@ -212,42 +253,26 @@ function loaded(){
                 myApp.confirm("A szoftver frissítést igényel a további használatához. Frissíthetem a szoftvert?", "Frissítés", function(){openPlay()}, function(){back(true)});
                 return;
             }
-
-            loadingTextLabel.html("Felhasználó adatainak betöltése");
-            loadAuthentication();
-            if(authenticate.auth_token != null && authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
-                var checking = $.post( "https://irinyi.cloud/varosi_fak/api/?action=CheckIn",
-                    {
-                        auth_token: authenticate.auth_token,
-                        neptun: authenticate.neptun,
-                        szektorutca: authenticate.szektor+"/"+authenticate.utca,
-                        felev: authenticate.felev
-                    }
-                );
-                checking.done(function( data ) {
-                    if(data.code==0){
-                        logout();
-                        mainView.router.loadPage('login.html');
-                    }else{
-                        user.name = data.name;
-                        user.email = data.email;
-                        window.localStorage.setItem("felevStatus", data.felevStatus);
-                        window.localStorage.setItem("felevInformaciok", data.felevInformaciok);
-                        loadAuthentication();
-                        if(data.code==1) {
-                            mainView.router.loadPage('nyitolap.html');
-                        }else if(data.code==2){
-                            myApp.alert(data.modal.text, data.modal.title);
-                            mainView.router.loadPage('adategyeztetes.html');
-                        }
-                    }
-                });
-                checking.fail(function(xhr, textStatus, errorThrown){
-                    myApp.alert(JSON.stringify(xhr));
-                });
-            }else{
-                mainView.router.loadPage('login.html');
-            }
+            loadingTextLabel.html("GPS hozzáférés megadásának ellenőrzése...");
+            //initGPS();
+            cordova.plugins.diagnostic.requestLocationAuthorization(function(status){
+                switch(status){
+                    case cordova.plugins.diagnostic.permissionStatus.NOT_REQUESTED:
+                        initialization();
+                        break;
+                    case cordova.plugins.diagnostic.permissionStatus.GRANTED:
+                        initialization();
+                        break;
+                    case cordova.plugins.diagnostic.permissionStatus.DENIED:
+                        myApp.alert("Jogosultság megadása el lett utasítva, az alkalmazás enélkül nem képes futni.", "GPS hozzáférés megtagadva", function(){back(true);});
+                        break;
+                    case cordova.plugins.diagnostic.permissionStatus.DENIED_ALWAYS:
+                        myApp.alert("Jogosultság megadása véglegesen el lett utasítva, az alkalmazás enélkül nem képes futni. Az alkalmazás törlése majd újratelepítése után újra felkínálja a jogosultság engedélyezését!", "GPS hozzáférés megtagadva", function(){back(true);});
+                        break;
+                }
+            }, function(error){
+                myApp.alert(error);
+            });
         })
         .fail(function(xhr, textStatus, errorThrown) {
             alert(JSON.stringify(xhr));

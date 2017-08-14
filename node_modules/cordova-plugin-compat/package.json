@@ -1,28 +1,28 @@
 {
-  "_from": "cordova-plugin-compat@1.0.0",
-  "_id": "cordova-plugin-compat@1.0.0",
+  "_from": "cordova-plugin-compat@1.1.0",
+  "_id": "cordova-plugin-compat@1.1.0",
   "_inBundle": false,
-  "_integrity": "sha1-VLdz+mohL+jmCtSWustXqgHaQjI=",
+  "_integrity": "sha1-kr3xaf62EgUyPcyWo/+DSON+h/w=",
   "_location": "/cordova-plugin-compat",
   "_phantomChildren": {},
   "_requested": {
     "type": "version",
     "registry": true,
-    "raw": "cordova-plugin-compat@1.0.0",
+    "raw": "cordova-plugin-compat@1.1.0",
     "name": "cordova-plugin-compat",
     "escapedName": "cordova-plugin-compat",
-    "rawSpec": "1.0.0",
+    "rawSpec": "1.1.0",
     "saveSpec": null,
-    "fetchSpec": "1.0.0"
+    "fetchSpec": "1.1.0"
   },
   "_requiredBy": [
     "#USER",
     "/"
   ],
-  "_resolved": "https://registry.npmjs.org/cordova-plugin-compat/-/cordova-plugin-compat-1.0.0.tgz",
-  "_shasum": "54b773fa6a212fe8e60ad496bacb57aa01da4232",
-  "_spec": "cordova-plugin-compat@1.0.0",
-  "_where": "c:\\Users\\xavvi\\Desktop\\OneDrive\\varosifak2\\node_modules",
+  "_resolved": "https://registry.npmjs.org/cordova-plugin-compat/-/cordova-plugin-compat-1.1.0.tgz",
+  "_shasum": "92bdf169feb61205323dcc96a3ff8348e37e87fc",
+  "_spec": "cordova-plugin-compat@1.1.0",
+  "_where": "c:\\Users\\xavvi\\Desktop\\OneDrive\\varosifak\\node_modules",
   "author": {
     "name": "Apache Software Foundation"
   },
@@ -56,5 +56,5 @@
     "type": "git",
     "url": "git://github.com/apache/cordova-plugin-compat.git"
   },
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

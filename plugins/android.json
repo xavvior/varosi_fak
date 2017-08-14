@@ -15,11 +15,16 @@
         },
         "cordova-plugin-statusbar": {
             "PACKAGE_NAME": "cloud.irinyi.varosifak"
-        }
-    },
-    "dependent_plugins": {
+        },
+        "cordova.plugins.diagnostic": {
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
+        },
         "cordova-plugin-compat": {
             "PACKAGE_NAME": "cloud.irinyi.varosifak"
+        },
+        "cordova-plugin-camera": {
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
         }
-    }
+    },
+    "dependent_plugins": {}
 }

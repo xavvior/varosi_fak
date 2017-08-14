@@ -29,6 +29,24 @@
     align-items: center;
 }
 
+.photo {
+    background-color: #d0d0d0;
+    float: left;
+    width: 100%;
+    border: 2px solid #6c6c6c;
+    border-radius: 5px;
+    text-align: center;
+    height: 200px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.camicon{
+    font-size: 3.0em;
+}
+
 .glyphicon {
     position: relative;
     top: 1px;
