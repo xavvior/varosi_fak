@@ -75,53 +75,50 @@
                         </li>
                     </ul>
                 </div>
-                <div class="content-block-title">Pozíció</div>
-                <div class="content-block">
-                    <div class="row">
-                        <div class="col-100">
-                            <a href="#" id="GPSPontositStart" class="button button-big button-fill color-green">Pozíció pontosítása</a>
-                            <a href="#" id="GPSPontositStop" style="display: none;" class="button button-big button-fill color-red">Pontosítás megszakítása</a>
+                <div id="positionalas" style="display: none;">
+                    <div class="content-block-title">Pozíció</div>
+                    <div class="content-block">
+                        <div class="row">
+                            <div class="col-100">
+                                <a href="#" id="GPSPontositStart" class="button button-big button-fill color-green">Pozíció meghatározása</a>
+                                <a href="#" id="GPSPontositStop" style="display: none;" class="button button-big button-fill color-red">Pozícionálás megszakítása</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="geolocation">
+                        <div class="list-block">
+                            <ul>
+                                <li style="display: none;">
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title label">Koordináták</div>
+                                            <div class="item-input">
+                                                <input type="text" name="koordinatak" placeholder="..." readonly="readonly"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title label">Pontosság</div>
+                                            <div class="item-input">
+                                                <input type="text" name="pontossag" placeholder="..." readonly="readonly"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
-                <div id="geolocation">
-                    <div class="list-block">
-                        <ul>
-                            <li style="display: none;">
-                                <div class="item-content">
-                                    <div class="item-inner">
-                                        <div class="item-title label">Koordináták</div>
-                                        <div class="item-input">
-                                            <input type="text" name="koordinatak" placeholder="..." readonly="readonly"/>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                            <li>
-                                <div class="item-content">
-                                    <div class="item-inner">
-                                        <div class="item-title label">Pontosság</div>
-                                        <div class="item-input">
-                                            <input type="text" name="pontossag" placeholder="..." readonly="readonly"/>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-5"></div>
-                    <div class="col-90"><div id="map-canvas"></div></div>
-                    <div class="col-5"></div>
-                </div>
+                <div id="map-canvas"></div>
             </div>
             <div class="page-content" id="step_3" style="display: none;">
                 <div class="content-block-title">Fényképek a fáról</div>
                 <div class="content-block">
                     <div class="content-block-inner">
-                        Készíts a fáról 1, maximum 2 fényképet a telefonod kamerájával úgy, hogy az látható legyen, környezete alapján pedig beazonosítható.<br>
-                        A 2. képet csak indokolt esetben készítsd el, amennyiben úgy érzed, hogy fontos, hogy lássák.
+                        Készíts a fáról minimum 1, maximum 2 fényképet. A 2. fényképet csak indokolt esetben készítsd el!
                         <hr>
                         <div class="row">
                             <div class="col-5"></div>
@@ -132,7 +129,28 @@
                         <hr>
                         <div class="row">
                             <div class="col-100">
-                                <a href="#" id="nextSlideButton_3" class="button button-big button-fill color-green">Tovább</a>
+                                <a href="#" id="nextSlideButton_3" class="button button-big button-fill color-green" style="display: none;">Tovább</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-content" id="step_4" style="display: none;">
+                <div class="content-block-title">Fényképek a fáról</div>
+                <div class="content-block">
+                    <div class="content-block-inner">
+                        Készíts a fáról minimum 1, maximum 2 fényképet. A 2. fényképet csak indokolt esetben készítsd el!
+                        <hr>
+                        <div class="row">
+                            <div class="col-5"></div>
+                            <div class="col-45"><div class="photo" id="picture1"><span class="glyphicon glyphicon-camera camicon"></span></div></div>
+                            <div class="col-45"><div class="photo" id="picture2"><span class="glyphicon glyphicon-camera camicon"></span></div></div>
+                            <div class="col-5"></div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-100">
+                                <a href="#" id="nextSlideButton_3" class="button button-big button-fill color-green" style="display: none;">Tovább</a>
                             </div>
                         </div>
                     </div>

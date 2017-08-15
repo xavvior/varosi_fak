@@ -1,20 +1,25 @@
 var fak = new Array();
 var currentSelected = null;
 var watchID;
-var currentPosition = {
+var fa = {
+    auth_token: authenticate.auth_token,
+    neptun: authenticate.neptun,
+    szektor: authenticate.szektor,
+    utca: authenticate.utca,
+    felev: authenticate.felev,
+    utcanev: null,
+    fa_fajta: null,
     lat: null,
     lng: null,
-    acc: 9999999999999999
+    acc: null,
+    timestamp: null,
+    image1: null,
+    image2: null
 };
-var fa = {
-    'auth_token': authenticate.auth_token,
-    'neptun': authenticate.neptun,
-    'szektor': authenticate.szektor,
-    'utca': authenticate.utca,
-    'felev': authenticate.felev,
-    'utcanev': null,
-    'fa_fajta': null
-};
+var map;
+var marker;
+var circle;
+var pontos = false;
 
 myApp.onPageBeforeAnimation('farogzites', function(page){
     var post = {
@@ -36,38 +41,53 @@ myApp.onPageBeforeAnimation('farogzites', function(page){
 
 });
 
-var map, marker, circle1, circle2;
-var pontos = false;
 function onSuccess(position)
 {
-    if( Math.round(position.coords.accuracy*100)/100 <= Math.round(currentPosition.acc*100)/100 ) {
+    if( Math.round(position.coords.accuracy*100)/100 <= 6 && Math.round(position.coords.accuracy*100)/100 < Math.round(fa.acc*100)/100 ) {
+        fa.timestamp = position.timestamp;
+    }else{
+        if(fa.timestamp && (fa.timestamp+10000 < position.timestamp)){
+            navigator.geolocation.clearWatch(watchID);
+            $("#step_2").hide(function(){
+                $("#step_3").show(function(){
+                    step3();
+                });
+            });
+        }
+    }
+
+    if( Math.round(position.coords.accuracy*100)/100 <= Math.round(fa.acc*100)/100 ) {
         if(Math.round(position.coords.accuracy*100)/100 <= 6){
             pontos = true;
             $("#GPSPontositStop").attr('class', 'button button-big button-fill color-green');
-            $("#GPSPontositStop").html("Pontos pozíció - Tovább");
+            $("#GPSPontositStop").html("Már majdnem kész...Várj!");
+            $("#GPSPontositStop").prop('disabled', true);
         }
-        currentPosition.lat= position.coords.latitude;
-        currentPosition.lng = position.coords.longitude;
-        currentPosition.acc = position.coords.accuracy;
+        fa.lat = position.coords.latitude;
+        fa.lng = position.coords.longitude;
+        fa.acc = position.coords.accuracy;
 
-        $("input[name='koordinatak']").val(currentPosition.lat+", "+currentPosition.lng);
-        $("input[name='pontossag']").val((Math.round(currentPosition.acc*100)/100)+" méter (Ajánlott: min. 6 méter)");
+        $("input[name='koordinatak']").val(fa.lat+", "+fa.lng);
+        $("input[name='pontossag']").val((Math.round(fa.acc*100)/100)+" méter (Ajánlott: min. 6 méter)");
 
-        var pos = {lat: currentPosition.lat, lng: currentPosition.lng};
+        var pos = {lat: fa.lat, lng: fa.lng};
 
         map.panTo(pos);
+        //map.setCenter(pos);
+        map.setZoom(fa.acc>1000 ? 10 : (fa.acc>500 ? 12: fa.acc>100 ? 13 : fa.acc > 20 ? 15 : 17));
+
         marker.setPosition(pos);
         circle.setMap(null);
         circle = new google.maps.Circle({
             center: pos,
-            radius: currentPosition.acc,
+            radius: fa.acc,
             map: map,
             fillColor: '#FF0000',
             fillOpacity: 0.2,
             strokeColor: '#FF0000',
             strokeOpacity: 0.7
         });
-        map.fitBounds(circle.getBounds());
+
     }
 }
 
@@ -85,10 +105,16 @@ function gpsSpecify(){
 }
 
 function step2(){
-    $("#map-canvas").height( $("body").height()/100*45 );
-    navigator.geolocation.getCurrentPosition(onSuccess, onerror, { enableHighAccuracy: true });
+    $("input[name='hazszam']").on("change", function(){
+        var hazszamLength = $("input[name='hazszam']").val().length;
+        if(hazszamLength == 0){
+            $("#positionalas").hide();
+        }else{
+            $("#positionalas").show();
+        }
+    });
     map = new google.maps.Map(document.getElementById('map-canvas'), {
-        zoom: 10,
+        zoom: 8,
         center: {lat: 46.2500813, lng: 20.1449711}
     });
     marker = new google.maps.Marker({
@@ -97,7 +123,7 @@ function step2(){
     });
     circle = new google.maps.Circle({
         center: {lat: 46.2500813, lng: 20.1449711},
-        radius: 30000,
+        radius: 5000,
         map: map,
         fillColor: '#FF0000',
         fillOpacity: 0.2,
@@ -107,18 +133,11 @@ function step2(){
     map.fitBounds(circle.getBounds());
 
     $("#GPSPontositStart").on("click", function(){
-        myApp.alert("Kérlek állj pontosan a bemérendő fa alá!", "Figyelem!", function(){
+        myApp.alert("Állj a bemérendő fá torzséhez, majd nyomd meg az Ok gombot!", "Figyelem!", function(){
             $("#GPSPontositStart").hide(function(){
                 $("#GPSPontositStop").show();
                 $("#GPSPontositStop").on("click", function(){
-                    if(pontos){
-                        navigator.geolocation.clearWatch(watchID);
-                        $("#step_2").hide(function(){
-                            $("#step_3").show(function(){
-                                step3();
-                            });
-                        });
-                    }else{
+                    if(!pontos){
                         myApp.confirm("A pozíció bemérésének pontossága még az ajánlott értéken kívül esik. Biztos, hogy elmented a jelenlegi pontossággal a fát?\nKésőbb is emlékezned kell rá, hogy hol van pontosan!", "Még nem teljesen pontos...", function(){
                             navigator.geolocation.clearWatch(watchID);
                             $("#step_2").hide(function(){
@@ -135,11 +154,96 @@ function step2(){
     });
 }
 
+function step3_kepek(){
+    if(fa.image1){
+        $("#picture1").html("<IMG id='myImage1' height='100%' width='100%'>");
+        var image1 = document.getElementById('myImage1');
+        image1.src = fa.image1;
+    }else{
+        $("#picture1").html('<span class="glyphicon glyphicon-camera camicon"></span>');
+    }
+    if(fa.image2){
+        $("#picture2").html("<IMG id='myImage2' height='100%' width='100%'>");
+        var image2 = document.getElementById('myImage2');
+        image2.src = fa.image2;
+    }else{
+        $("#picture2").html('<span class="glyphicon glyphicon-camera camicon"></span>');
+    }
+    if(image1){
+        $("#nextSlideButton_3").show();
+    }else{
+        $("#nextSlideButton_3").hide();
+    }
+}
 function step3(){
+    var cameraOptions = {
+        quality: 50,
+        allowEdit: false,
+        targetWidth: 1080,
+        targetHeight: 1920,
+        cameraDirection: 0,
+        mediaType: 0,
+        correctOrientation: true,
+        destinationType: Camera.DestinationType.FILE_URI
+    };
+    $("#picture1").on("click", function(){
+        if(fa.image1) {
+            myApp.confirm("Itt már van egy elkészült kép. Biztos szeretnéd törölni?","Törlöd?", function(){
+                fa.image1 = null;
+                step3_kepek();
+            }, function(){});
+        }else{
+            navigator.camera.getPicture(function (imageURI) {
+                fa.image1 = imageURI;
+                step3_kepek();
+            }, function () {
+            }, cameraOptions);
+        }
+    });
 
+    $("#picture2").on("click", function(){
+        if(fa.image2) {
+            myApp.confirm("Itt már van egy elkészült kép. Biztos szeretnéd törölni?","Törlöd?", function(){
+                fa.image2 = null;
+                step3_kepek();
+            }, function(){});
+        }else{
+            navigator.camera.getPicture(function (imageURI) {
+                fa.image2 = imageURI;
+                step3_kepek();
+            }, function () {
+            }, cameraOptions);
+        }
+    });
 }
 
 myApp.onPageBeforeInit('farogzites', function(page){
+    $("#map-canvas").height( $("body").height()/100*50 );
+    $("#map-canvas").html("");
+    currentSelected = null;
+    watchID = null;
+    map = null;
+    marker = null;
+    circle = null;
+    pontos = false;
+    fa = {
+        auth_token: authenticate.auth_token,
+        neptun: authenticate.neptun,
+        szektor: authenticate.szektor,
+        utca: authenticate.utca,
+        felev: authenticate.felev,
+        utcanev: null,
+        fa_fajta: null,
+        lat: null,
+        lng: null,
+        acc: null,
+        timestamp: null,
+        image1: null,
+        image2: null
+    };
+
+
+    $("#neve").disabled(true);
     $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=Faklista", function( data ) {
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
@@ -157,6 +261,7 @@ myApp.onPageBeforeInit('farogzites', function(page){
             items.push("</optgroup>");
         });
         $( "#neve" ).html(items.join(""));
+        $("#neve").disabled(false);
     });
 
     $$('#kepekAFarol').on('click', function () {

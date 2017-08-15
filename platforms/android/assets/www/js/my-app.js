@@ -1,5 +1,4 @@
 var client_version = 0.1;
-
 var server = {
     version: null,
     maintenance: null,
@@ -10,7 +9,7 @@ var server = {
 var jqueryLoaded = false;
 
 var myApp = new Framework7({
-    swipePanel: 'left',
+    //swipePanel: 'left',
     material: true
 });
 var ready = 0;
@@ -43,7 +42,7 @@ function initMap() {
     server.map = true;
 }
 function onBackKeyDown() {
-    back();
+    back(false);
 }
 function back(close){
     close = close || false;
@@ -236,6 +235,8 @@ function initialization(){
 }
 
 function loaded(){
+    loadingTextLabel.html("BackButton esemény regisztrálása");
+    document.addEventListener("backbutton", onBackKeyDown, false);
     loadingTextLabel.html("Framework előkészítése");
     myApp = new Framework7();
 
@@ -253,26 +254,34 @@ function loaded(){
                 myApp.confirm("A szoftver frissítést igényel a további használatához. Frissíthetem a szoftvert?", "Frissítés", function(){openPlay()}, function(){back(true)});
                 return;
             }
-            loadingTextLabel.html("GPS hozzáférés megadásának ellenőrzése...");
-            //initGPS();
-            cordova.plugins.diagnostic.requestLocationAuthorization(function(status){
-                switch(status){
-                    case cordova.plugins.diagnostic.permissionStatus.NOT_REQUESTED:
-                        initialization();
-                        break;
-                    case cordova.plugins.diagnostic.permissionStatus.GRANTED:
-                        initialization();
-                        break;
-                    case cordova.plugins.diagnostic.permissionStatus.DENIED:
-                        myApp.alert("Jogosultság megadása el lett utasítva, az alkalmazás enélkül nem képes futni.", "GPS hozzáférés megtagadva", function(){back(true);});
-                        break;
-                    case cordova.plugins.diagnostic.permissionStatus.DENIED_ALWAYS:
-                        myApp.alert("Jogosultság megadása véglegesen el lett utasítva, az alkalmazás enélkül nem képes futni. Az alkalmazás törlése majd újratelepítése után újra felkínálja a jogosultság engedélyezését!", "GPS hozzáférés megtagadva", function(){back(true);});
-                        break;
-                }
-            }, function(error){
-                myApp.alert(error);
-            });
+            if(device.platform == "android") {
+                loadingTextLabel.html("GPS hozzáférés megadásának ellenőrzése...");
+                cordova.plugins.diagnostic.requestLocationAuthorization(function (status) {
+                    switch (status) {
+                        case cordova.plugins.diagnostic.permissionStatus.NOT_REQUESTED:
+                            initialization();
+                            break;
+                        case cordova.plugins.diagnostic.permissionStatus.GRANTED:
+                            initialization();
+                            break;
+                        case cordova.plugins.diagnostic.permissionStatus.DENIED:
+                            myApp.alert("Jogosultság megadása el lett utasítva, az alkalmazás enélkül nem képes futni.", "GPS hozzáférés megtagadva", function () {
+                                back(true);
+                            });
+                            break;
+                        case cordova.plugins.diagnostic.permissionStatus.DENIED_ALWAYS:
+                            myApp.alert("Jogosultság megadása véglegesen el lett utasítva, az alkalmazás enélkül nem képes futni. Az alkalmazás törlése majd újratelepítése után újra felkínálja a jogosultság engedélyezését!", "GPS hozzáférés megtagadva", function () {
+                                back(true);
+                            });
+                            break;
+                    }
+                }, function (error) {
+                    myApp.alert(error);
+                });
+            }else{
+                loadingTextLabel.html("Browser módban nem szükséges előzetes GPS jogosultság");
+                initialization();
+            }
         })
         .fail(function(xhr, textStatus, errorThrown) {
             alert(JSON.stringify(xhr));
