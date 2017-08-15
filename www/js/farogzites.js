@@ -135,8 +135,66 @@ function step2(){
     });
 }
 
+var kepek = {
+    kep1: null,
+    kep2: null
+};
+function step3_kepek(){
+    if(kepek.kep1){
+        $("#picture1").html("<IMG id='myImage1' height='100%' width='100%'>");
+        var image1 = document.getElementById('myImage1');
+        image1.src = kepek.kep1;
+    }else{
+        $("#picture1").html('<span class="glyphicon glyphicon-camera camicon"></span>');
+    }
+    if(kepek.kep2){
+        $("#picture2").html("<IMG id='myImage2' height='100%' width='100%'>");
+        var image2 = document.getElementById('myImage2');
+        image2.src = kepek.kep2;
+    }else{
+        $("#picture2").html('<span class="glyphicon glyphicon-camera camicon"></span>');
+    }
+}
 function step3(){
+    var cameraOptions = {
+        quality: 50,
+        allowEdit: false,
+        targetWidth: 1080,
+        targetHeight: 1920,
+        cameraDirection: 0,
+        mediaType: 0,
+        correctOrientation: true,
+        destinationType: Camera.DestinationType.FILE_URI
+    };
+    $("#picture1").on("click", function(){
+        if(kepek.kep1) {
+            myApp.confirm("Itt már van egy elkészült kép. Biztos szeretnéd törölni?","Törlöd?", function(){
+                kepek.kep1 = null;
+                step3_kepek();
+            }, function(){});
+        }else{
+            navigator.camera.getPicture(function (imageURI) {
+                kepek.kep1 = imageURI;
+                step3_kepek();
+            }, function () {
+            }, cameraOptions);
+        }
+    });
 
+    $("#picture2").on("click", function(){
+        if(kepek.kep2) {
+            myApp.confirm("Itt már van egy elkészült kép. Biztos szeretnéd törölni?","Törlöd?", function(){
+                kepek.kep2 = null;
+                step3_kepek();
+            }, function(){});
+        }else{
+            navigator.camera.getPicture(function (imageURI) {
+                kepek.kep2 = imageURI;
+                step3_kepek();
+            }, function () {
+            }, cameraOptions);
+        }
+    });
 }
 
 myApp.onPageBeforeInit('farogzites', function(page){
