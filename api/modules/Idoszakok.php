@@ -1,9 +1,12 @@
 <?php
+
 class Idoszakok extends BaseModule
 {
-    public function __construct(){
+    public function __construct()
+    {
         parent::__construct();
     }
+
     public function entryPoint()
     {
         $list = Database::select("SELECT * FROM felevek ORDER BY active DESC, felev DESC");

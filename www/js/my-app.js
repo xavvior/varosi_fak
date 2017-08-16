@@ -35,7 +35,7 @@ var mainView = myApp.addView('.view-main', {
     dynamicNavbar: true
 });
 
-window.onload = function(){
+window.onload = function () {
     document.addEventListener("deviceready", onDeviceReady, false);
 };
 function initMap() {
@@ -44,9 +44,9 @@ function initMap() {
 function onBackKeyDown() {
     back(false);
 }
-function back(close){
+function back(close) {
     close = close || false;
-    if(close) {
+    if (close) {
         if (navigator.app) {
             navigator.app.exitApp();
         } else if (navigator.device) {
@@ -58,15 +58,15 @@ function back(close){
     mainView.router.back();
 }
 
-$(document).ready(function(){
+$(document).ready(function () {
     jqueryLoaded = true;
     loadingTextLabel.html("jQuery betöltve");
 });
 
 function onDeviceReady() {
     loadingTextLabel.html("jQuery betöltése");
-    if(!jqueryLoaded){
-        setTimeout(function(){
+    if (!jqueryLoaded) {
+        setTimeout(function () {
             onDeviceReady();
         }, 500);
     }
@@ -74,47 +74,47 @@ function onDeviceReady() {
 }
 
 
-myApp.onPageBeforeInit('login', function(page){
-    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function( data ) {
+myApp.onPageBeforeInit('login', function (page) {
+    $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function (data) {
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
-        $.each( data, function( key, val ) {
-            items.push( "<option value='"+val.szektor_kod+"/"+val.utca_kod+"'>"+val.utca_nev+"</option>" );
+        $.each(data, function (key, val) {
+            items.push("<option value='" + val.szektor_kod + "/" + val.utca_kod + "'>" + val.utca_nev + "</option>");
         });
-        $( "#szektorutca" ).html(items.join(""));
+        $("#szektorutca").html(items.join(""));
     });
 
-    $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=Idoszakok", function( data ) {
+    $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=Idoszakok", function (data) {
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
-        $.each( data, function( key, val ) {
+        $.each(data, function (key, val) {
             items.push("<option value='" + val.felev + "'>" + val.felev + "</option>");
         });
-        $( "#felev" ).html(items.join(""));
+        $("#felev").html(items.join(""));
     });
 });
 myApp.onPageInit('login', function (page) {
     var sidebar = '' +
         '<div class="list-block">' +
         '<ul>' +
-        '<li><span class="list-button"><i class="glyphicon glyphicon-user"></i> Jelentkezz be</span></li>'+
+        '<li><span class="list-button"><i class="glyphicon glyphicon-user"></i> Jelentkezz be</span></li>' +
         '</ul>' +
         '';
     $("#left-block").html(sidebar);
 
-    $("#loginForm").submit(function(event) {
-        $('#loginButton').attr('disabled','disabled');
+    $("#loginForm").submit(function (event) {
+        $('#loginButton').attr('disabled', 'disabled');
         event.preventDefault();
         var data = $("#loginForm").serialize();
-        var $form = $( this ),
-            url = $form.attr( 'action' );
-        var posting = $.post( url, data );
+        var $form = $(this),
+            url = $form.attr('action');
+        var posting = $.post(url, data);
 
-        posting.done(function( data ) {
-            if(data.code==0){
+        posting.done(function (data) {
+            if (data.code == 0) {
                 $('#loginButton').removeAttr('disabled');
                 myApp.alert(data.modal.text, data.modal.title);
-            }else{
+            } else {
                 window.localStorage.setItem("auth_token", data.auth_token);
                 window.localStorage.setItem("neptun", data.neptun);
                 window.localStorage.setItem("szektor", data.szektor);
@@ -126,9 +126,9 @@ myApp.onPageInit('login', function (page) {
                 user.name = data.name;
                 user.email = data.email;
                 loadAuthentication();
-                if(data.code==1) {
+                if (data.code == 1) {
                     mainView.router.loadPage('nyitolap.html');
-                }else if(data.code==2){
+                } else if (data.code == 2) {
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
                 }
@@ -137,30 +137,30 @@ myApp.onPageInit('login', function (page) {
     });
 });
 
-myApp.onPageBeforeAnimation('loadingScreen', function(page){
+myApp.onPageBeforeAnimation('loadingScreen', function (page) {
     back(true);
 });
 
-myApp.onPageBeforeInit('adategyeztetes', function(page){
+myApp.onPageBeforeInit('adategyeztetes', function (page) {
     $("input[name='neptun']").val(authenticate.neptun);
     $("input[name='name']").val(user.name);
     $("input[name='email']").val(user.email);
 });
 myApp.onPageInit('adategyeztetes', function (page) {
-    $("#adategyeztetoForm").submit(function(event) {
-        $('#adategyeztetoButton').attr('disabled','disabled');
+    $("#adategyeztetoForm").submit(function (event) {
+        $('#adategyeztetoButton').attr('disabled', 'disabled');
         event.preventDefault();
         var data = $("#adategyeztetoForm").serialize();
-        var $form = $( this ),
-            url = $form.attr( 'action' );
-        var posting = $.post( url+"&token="+authenticate.auth_token, data );
+        var $form = $(this),
+            url = $form.attr('action');
+        var posting = $.post(url + "&token=" + authenticate.auth_token, data);
 
-        posting.done(function( data ) {
-            if(data.code==0){
-                myApp.alert(data.message,"Sikertelen");
+        posting.done(function (data) {
+            if (data.code == 0) {
+                myApp.alert(data.message, "Sikertelen");
                 logout();
                 mainView.router.loadPage('login.html');
-            }else{
+            } else {
                 user.name = data.name;
                 user.email = data.email;
                 mainView.router.loadPage('nyitolap.html');
@@ -170,8 +170,7 @@ myApp.onPageInit('adategyeztetes', function (page) {
 });
 
 
-
-function logout(){
+function logout() {
     window.localStorage.removeItem("auth_token");
     window.localStorage.removeItem("neptun");
     window.localStorage.removeItem("szektor");
@@ -182,7 +181,7 @@ function logout(){
     loadAuthentication();
 }
 
-function loadAuthentication(){
+function loadAuthentication() {
     authenticate.auth_token = window.localStorage.getItem("auth_token");
     authenticate.neptun = window.localStorage.getItem("neptun");
     authenticate.szektor = window.localStorage.getItem("szektor");
@@ -192,69 +191,77 @@ function loadAuthentication(){
     authenticate.felevInformaciok = window.localStorage.getItem("felevInformaciok");
 }
 
-function openPlay(){
-    myApp.alert("Ez a funkció jelenleg fejlesztés alatt áll. Kérlek  használd a Google áruházat!", "Fejlesztés alatt..", function(){back(true);});
+function openPlay() {
+    myApp.alert("Ez a funkció jelenleg fejlesztés alatt áll. Kérlek  használd a Google áruházat!", "Fejlesztés alatt..", function () {
+        back(true);
+    });
 }
 
-function initialization(){
+function initialization() {
     loadingTextLabel.html("Felhasználó adatainak betöltése");
     loadAuthentication();
-    if(authenticate.auth_token != null && authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null){
-        var checking = $.post( "https://irinyi.cloud/varosi_fak/api/?action=CheckIn",
+    if (authenticate.auth_token != null && authenticate.neptun != null && authenticate.szektor != null && authenticate.utca != null && authenticate.felev != null) {
+        var checking = $.post("https://irinyi.cloud/varosi_fak/api/?action=CheckIn",
             {
                 auth_token: authenticate.auth_token,
                 neptun: authenticate.neptun,
-                szektorutca: authenticate.szektor+"/"+authenticate.utca,
+                szektorutca: authenticate.szektor + "/" + authenticate.utca,
                 felev: authenticate.felev
             }
         );
-        checking.done(function( data ) {
-            if(data.code==0){
+        checking.done(function (data) {
+            if (data.code == 0) {
                 logout();
                 mainView.router.loadPage('login.html');
-            }else{
+            } else {
                 user.name = data.name;
                 user.email = data.email;
                 window.localStorage.setItem("felevStatus", data.felevStatus);
                 window.localStorage.setItem("felevInformaciok", data.felevInformaciok);
                 loadAuthentication();
-                if(data.code==1) {
+                if (data.code == 1) {
                     mainView.router.loadPage('nyitolap.html');
-                }else if(data.code==2){
+                } else if (data.code == 2) {
                     myApp.alert(data.modal.text, data.modal.title);
                     mainView.router.loadPage('adategyeztetes.html');
                 }
             }
         });
-        checking.fail(function(xhr, textStatus, errorThrown){
+        checking.fail(function (xhr, textStatus, errorThrown) {
             myApp.alert(JSON.stringify(xhr));
         });
-    }else{
+    } else {
         mainView.router.loadPage('login.html');
     }
 }
 
-function loaded(){
+function loaded() {
     loadingTextLabel.html("BackButton esemény regisztrálása");
     document.addEventListener("backbutton", onBackKeyDown, false);
     loadingTextLabel.html("Framework előkészítése");
     myApp = new Framework7();
 
     loadingTextLabel.html("Szoftver verzióadatok lekérdezése...");
-    $.ajax( "https://irinyi.cloud/varosi_fak/api/?action=Version" )
-        .done(function(sversion) {
+    $.ajax("https://irinyi.cloud/varosi_fak/api/?action=Version")
+        .done(function (sversion) {
             server.version = sversion.version;
             server.maintenance = sversion.maintenance;
-            if(sversion.maintenance){
-                myApp.alert("A szerveren jelenleg karbantartást végzünk, ezért az alkalmazás nem elérhető. Szíves türelmét kérjük.","Karbantartás", function(){back(true)});
+            if (sversion.maintenance) {
+                myApp.alert("A szerveren jelenleg karbantartást végzünk, ezért az alkalmazás nem elérhető. Szíves türelmét kérjük.", "Karbantartás", function () {
+                    back(true)
+                });
                 return;
             }
 
-            if(sversion.version > client_version){
-                myApp.confirm("A szoftver frissítést igényel a további használatához. Frissíthetem a szoftvert?", "Frissítés", function(){openPlay()}, function(){back(true)});
+            if (sversion.version > client_version) {
+                myApp.confirm("A szoftver frissítést igényel a további használatához. Frissíthetem a szoftvert?", "Frissítés", function () {
+                    openPlay()
+                }, function () {
+                    back(true)
+                });
                 return;
             }
-            if(device.platform == "android") {
+            if (device.platform == "android") {
                 loadingTextLabel.html("GPS hozzáférés megadásának ellenőrzése...");
                 cordova.plugins.diagnostic.requestLocationAuthorization(function (status) {
                     switch (status) {
@@ -278,14 +285,16 @@ function loaded(){
                 }, function (error) {
                     myApp.alert(error);
                 });
-            }else{
+            } else {
                 loadingTextLabel.html("Browser módban nem szükséges előzetes GPS jogosultság");
                 initialization();
             }
         })
-        .fail(function(xhr, textStatus, errorThrown) {
+        .fail(function (xhr, textStatus, errorThrown) {
             alert(JSON.stringify(xhr));
-            myApp.alert( "A szerver nem érhető el. Ez lehetséges egy esetleges nem tervezett karbantartás miatt vagy az internetkapcsolat hiánya miatt.", "Nincs kapcsolat", function(){back(true);});
+            myApp.alert("A szerver nem érhető el. Ez lehetséges egy esetleges nem tervezett karbantartás miatt vagy az internetkapcsolat hiánya miatt.", "Nincs kapcsolat", function () {
+                back(true);
+            });
         });
 }
 
@@ -295,7 +304,7 @@ var $$ = Dom7;
 // Generate dynamic page
 var dynamicPageIndex = 0;
 function createContentPage() {
-	mainView.router.loadContent(
+    mainView.router.loadContent(
         '<!-- Top Navbar-->' +
         '<div class="navbar">' +
         '  <div class="navbar-inner">' +
@@ -318,5 +327,5 @@ function createContentPage() {
         '  </div>' +
         '</div>'
     );
-	return;
+    return;
 }

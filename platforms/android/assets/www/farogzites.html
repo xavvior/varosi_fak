@@ -10,24 +10,91 @@
                 </div>
             </div>
             <div class="page-content" id="step_1">
-                <div class="content-block-title">Fa faj meghatározása</div>
+                <div class="content-block-title">Fa típusa</div>
                 <div class="list-block">
                     <ul>
                         <li>
-                            <a href="#" class="item-link smart-select" data-searchbar="true" data-back-text=""
-                               data-searchbar-placeholder="Milyen fa ez?"
-                               data-page-title="Fák listája" data-back-on-select="true">
-                                <select name="neve" id="neve">
-                                    <option>Kérlek válassz</option>
-                                </select>
-                                <div class="item-content">
-                                    <div class="item-inner">
-                                        <div class="item-title">Magyar név</div>
-                                    </div>
+                            <label class="label-radio item-content">
+                                <!-- Checked by default -->
+                                <input type="radio" name="tipus" value="1" checked="checked">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
                                 </div>
-                            </a>
+                                <div class="item-inner">
+                                    <div class="item-title">Parkfa</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <!-- Checked by default -->
+                                <input type="radio" name="tipus" value="2">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Tuskó</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <!-- Checked by default -->
+                                <input type="radio" name="tipus" value="3">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Üres fahely</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <!-- Checked by default -->
+                                <input type="radio" name="tipus" value="4">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Kiszáradt fa</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <!-- Checked by default -->
+                                <input type="radio" name="tipus" value="5">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Megszűnt fahely</div>
+                                </div>
+                            </label>
                         </li>
                     </ul>
+                </div>
+                <div id="faNev">
+                    <div class="content-block-title">Fa faj meghatározása</div>
+                    <div class="list-block">
+                        <ul>
+                            <li>
+                                <a href="#" class="item-link smart-select" data-searchbar="true" data-back-text=""
+                                   data-searchbar-placeholder="Milyen fa ez?"
+                                   data-page-title="Fák listája" data-back-on-select="true">
+                                    <select name="neve" id="neve">
+                                        <option>Kérlek válassz</option>
+                                    </select>
+                                    <div class="item-content">
+                                        <div class="item-inner">
+                                            <div class="item-title">Magyar név</div>
+                                        </div>
+                                    </div>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
                 <div class="content-block">
                     <div class="row">
@@ -130,6 +197,18 @@
                         <div class="row">
                             <div class="col-100">
                                 <a href="#" id="nextSlideButton_3" class="button button-big button-fill color-green" style="display: none;">Tovább</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-content" id="step_4" style="display: none;">
+                <div class="content-block-title">A fa típusa</div>
+                <div class="content-block">
+                    <div class="content-block-inner">
+                        <div class="row">
+                            <div class="col-100">
+                                <a href="#" id="nextSlideButton_4" class="button button-big button-fill color-green" style="display: none;">Tovább</a>
                             </div>
                         </div>
                     </div>

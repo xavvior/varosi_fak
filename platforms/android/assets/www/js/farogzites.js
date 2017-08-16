@@ -8,6 +8,7 @@ var fa = {
     utca: authenticate.utca,
     felev: authenticate.felev,
     utcanev: null,
+    tipus: null,
     fa_fajta: null,
     lat: null,
     lng: null,
@@ -93,7 +94,7 @@ function onSuccess(position)
 
 function onError(error)
 {
-    myApp.alert('code: ' + error.code + '\n' + error.message + '\n', "");
+    console.log('code: ' + error.code + '\n' + error.message + '\n', "");
 }
 
 function gpsSpecify(){
@@ -176,6 +177,12 @@ function step3_kepek(){
     }
 }
 function step3(){
+    $("#nextSlideButton_3").on("click", function(){
+        $("#step_3").hide(function(){
+            $("#step_4").show();
+            step4();
+        });
+    });
     var cameraOptions = {
         quality: 50,
         allowEdit: false,
@@ -217,6 +224,11 @@ function step3(){
     });
 }
 
+function step4(){
+
+    myApp.alert("STEP4");
+}
+
 myApp.onPageBeforeInit('farogzites', function(page){
     $("#map-canvas").height( $("body").height()/100*50 );
     $("#map-canvas").html("");
@@ -226,22 +238,23 @@ myApp.onPageBeforeInit('farogzites', function(page){
     marker = null;
     circle = null;
     pontos = false;
-    fa = {
-        auth_token: authenticate.auth_token,
-        neptun: authenticate.neptun,
-        szektor: authenticate.szektor,
-        utca: authenticate.utca,
-        felev: authenticate.felev,
-        utcanev: null,
-        fa_fajta: null,
-        lat: null,
-        lng: null,
-        acc: 9999999999,
-        timestamp: null,
-        image1: null,
-        image2: null
-    };
-
+    $('input[type=radio][name=tipus]').change(function() {
+        fa.tipus = $('input[name=tipus]:checked').val();
+        if(fa.tipus==1) {
+            $("#faNev").show();
+            if(fa.fa_fajta){
+                $("#treeInformation").show();
+                $("#nextButton").show();
+            }else{
+                $("#treeInformation").hide();
+                $("#nextButton").hide();
+            }
+        }else{
+            $("#faNev").hide();
+            $("#treeInformation").hide();
+            $("#nextButton").show();
+        }
+    });
 
     $("#neve").prop( "disabled", true );
     $.getJSON( "https://irinyi.cloud/varosi_fak/api/?action=Faklista", function( data ) {
