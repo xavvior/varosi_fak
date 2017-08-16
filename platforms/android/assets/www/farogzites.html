@@ -153,6 +153,8 @@
                                     meghatározása</a>
                                 <a href="#" id="GPSPontositStop" style="display: none;"
                                    class="button button-big button-fill color-red">Pozícionálás megszakítása</a>
+                                <a href="#" id="GPSPontositNext" style="display: none;"
+                                   class="button button-big button-fill color-blue">Következő lépés</a>
                             </div>
                         </div>
                     </div>
@@ -204,7 +206,7 @@
                             </div>
                             <div class="col-5"></div>
                         </div>
-                        <hr>
+                        <br>
                         <div class="row">
                             <div class="col-100">
                                 <a href="#" id="nextSlideButton_3" class="button button-big button-fill color-green"
@@ -215,12 +217,412 @@
                 </div>
             </div>
             <div class="page-content" id="step_4" style="display: none;">
-                <div class="content-block-title">A fa típusa</div>
+                <div class="content-block-title">Korona állapota</div>
+                <div class="list-block">
+                    <ul>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="korona_allapota" value="0">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Nincs, elhalt</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="korona_allapota" value="1">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Súlyosan sérült</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="korona_allapota" value="2">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Súlyosan sérült, menthető</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="korona_allapota" value="3">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Sérült</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="korona_allapota" value="4">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Enyhén sérült</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="korona_allapota" value="5">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Ép</div>
+                                </div>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="page-content" id="step_5" style="display: none;">
+                <div class="content-block-title">Korona formája</div>
+                <div class="list-block" id="koronaFormaEgyebDIV" style="display: none;">
+                    <ul>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">Korona formája</div>
+                                    <div class="item-input">
+                                        <input type="text" name="koronaforma_egyeb" placeholder="Milyen egyéb?">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="item-content">
+                                <a href="#" id="nextSlideButton_5" class="button button-big button-fill color-green"
+                                   style="display: none;">Tovább</a>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="list-block">
+                    <ul>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="1">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Ellipszoid</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="2">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Gömb</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="3">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Kúp</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="4">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Oszlopos</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="5">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Szabálytalan</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="6">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Ernyős</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="7">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Sátorozó</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="8">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Csüngő</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="9">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Légvezeték miatt szabálytalanra nyírt</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="10">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Űrszelvény miatt szabálytalanra nyírt</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-radio item-content">
+                                <input type="radio" name="koronaforma" value="11">
+                                <div class="item-media">
+                                    <i class="icon icon-form-radio"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Egyéb</div>
+                                </div>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="page-content" id="step_6" style="display: none;">
+                <div class="content-block-title">Koronával kapcsolatos adatok</div>
+                <div class="content-block">
+                    <div class="content-block-inner">Átmérő:
+                        <center>
+                            <img src="img/atmero.png">
+                        </center>
+                    </div>
+                </div>
+                <div class="list-block">
+                    <ul>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">Korona átmérője (m)</div>
+                                    <div class="item-input">
+                                        <input type="number" name="koronaatmero" placeholder="Korona átmérője">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
                 <div class="content-block">
                     <div class="content-block-inner">
                         <div class="row">
                             <div class="col-100">
-                                <a href="#" id="nextSlideButton_4" class="button button-big button-fill color-green"
+                                <a href="#" id="nextSlideButton_6" class="button button-big button-fill color-green"
+                                   style="display: none;">Tovább</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-content" id="step_7" style="display: none;">
+                <div class="content-block-title">A koronában található...</div>
+                <div class="list-block">
+                    <ul>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="koronaban" value="11">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Száraz ág</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="koronaban" value="12">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Száraz vázág</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="koronaban" value="13">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Lehasadt ág</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="koronaban" value="14">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Ághelyi korhadás</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="koronaban" value="15">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Kezeletlen ághely</div>
+                                </div>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <div class="content-block">
+                    <div class="content-block-inner">
+                        <div class="row">
+                            <div class="col-100">
+                                <a href="#" id="nextSlideButton_7" class="button button-big button-fill color-green">Tovább</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-content" id="step_8" style="display: none;">
+                <div class="content-block-title">A koronáalapban...</div>
+                <div class="list-block">
+                    <ul>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="koronaalapnal" value="21">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Korhadás</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="koronaalapnal" value="22">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Odú</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="koronaalapnal" value="23">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Sérülés</div>
+                                </div>
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+                <div class="content-block">
+                    <div class="content-block-inner">
+                        <div class="row">
+                            <div class="col-100">
+                                <a href="#" id="nextSlideButton_8" class="button button-big button-fill color-green">Tovább</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-content" id="step_20" style="display: none;">
+                <div class="content-block-title">Magasságokra vonatkozó kérdések</div>
+                <div class="list-block">
+                    <ul>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">Fa magassága becsülve, kerekítve (m)</div>
+                                    <div class="item-input">
+                                        <input type="number" name="magassag" placeholder="Fa magassága">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">Törzs magassága (m)</div>
+                                    <div class="item-input">
+                                        <input type="number" type="number" name="torzsmagassag"
+                                               placeholder="Törzs magassága">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div class="content-block">
+                    <div class="content-block-inner">
+                        <div class="row">
+                            <div class="col-100">
+                                <a href="#" id="nextSlideButton_20" class="button button-big button-fill color-green"
                                    style="display: none;">Tovább</a>
                             </div>
                         </div>

@@ -35,20 +35,21 @@ var kapcsolat = [
         desc: 'A kurzus végén a helyszíni, digitális térképi adatrögzítési folyamatot vezető személy.'
     }
 ];
-myApp.onPageBeforeInit('kapcsolat', function(page){
+myApp.onPageBeforeInit('kapcsolat', function (page) {
+    currentPage = "kapcsolat";
     var items = [];
-    $.each( kapcsolat, function( key, val ) {
+    $.each(kapcsolat, function (key, val) {
         items.push('<hr>');
-        items.push( '<li><div class="item-content"><b>'+val.pozicio+'</b></div></li>' );
-        items.push('<li><div class="item-content"> <div class="item-media"> <i class="glyphicon glyphicon-user"></i></div> <div class="item-inner"> <a href="#" class="button disabled" style="font-weight: 800;color: black;">'+val.name+'</a> </div> </div> </li>');
-        if(val.email != null && val.email.length > 0)
-            items.push('<li><div class="item-content"> <div class="item-media"> <i class="glyphicon glyphicon-envelope"></i></div> <div class="item-inner"> <a href="#" class="button disabled" style="font-weight: 800;color: black;">'+val.email+'</a> </div> </div> </li>');
-        if(val.web != null && val.web.length>0)
-            items.push('<li><div class="item-content"> <div class="item-media"> <i class="glyphicon glyphicon-globe"></i></div> <div class="item-inner"> <a href="#" onclick="window.open(\''+val.web+'\', \'_system\');" class="button button-fill button-raised">Weboldal megnyitása</a> </div> </div> </li>');
-        if(val.desc != null && val.desc.length>0)
-            items.push('<li><div class="item-content"><div class="item-media"></div><div class="item-inner">'+val.desc+'</div></div></li>');
+        items.push('<li><div class="item-content"><b>' + val.pozicio + '</b></div></li>');
+        items.push('<li><div class="item-content"> <div class="item-media"> <i class="glyphicon glyphicon-user"></i></div> <div class="item-inner"> <a href="#" class="button disabled" style="font-weight: 800;color: black;">' + val.name + '</a> </div> </div> </li>');
+        if (val.email != null && val.email.length > 0)
+            items.push('<li><div class="item-content"> <div class="item-media"> <i class="glyphicon glyphicon-envelope"></i></div> <div class="item-inner"> <a href="#" class="button disabled" style="font-weight: 800;color: black;">' + val.email + '</a> </div> </div> </li>');
+        if (val.web != null && val.web.length > 0)
+            items.push('<li><div class="item-content"> <div class="item-media"> <i class="glyphicon glyphicon-globe"></i></div> <div class="item-inner"> <a href="#" onclick="window.open(\'' + val.web + '\', \'_system\');" class="button button-fill button-raised">Weboldal megnyitása</a> </div> </div> </li>');
+        if (val.desc != null && val.desc.length > 0)
+            items.push('<li><div class="item-content"><div class="item-media"></div><div class="item-inner">' + val.desc + '</div></div></li>');
 
     });
-    $( "#kozremukodok" ).html(items.join(""));
+    $("#kozremukodok").html(items.join(""));
 
 });

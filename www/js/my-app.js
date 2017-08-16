@@ -57,17 +57,19 @@ function back(close) {
             window.close();
         }
     }
-    myApp.alert(currentPage);
+
     if (currentPage == "farogzites") {
-        if (currentStep == 1) {
+        var pop = farogzitVerem.pop();
+        if (pop == 1) {
             myApp.confirm("Az eddig beírt adatok, melyeket még nem küldtél be elvesznek! Biztos visszalépsz még egyet?", "Adatvesztés", function () {
                 mainView.router.back();
             }, function () {
+                farogzitVerem.push(1);
             });
-        }else{
-            $("#step_"+currentStep).hide(function(){
-                $("#step_"+(currentStep-1)).show();
-                eval("step" + (currentStep-1) + '()');
+        } else {
+            $("#step_" + pop).hide(function () {
+                $("#step_" + (farogzitVerem[farogzitVerem.length - 1])).show();
+                eval("step" + (farogzitVerem[farogzitVerem.length - 1]) + '()');
             });
         }
     } else {
@@ -90,9 +92,11 @@ function onDeviceReady() {
     loaded();
 }
 
-
-myApp.onPageBeforeInit('login', function (page) {
+myApp.onPageBeforeAnimation('login', function (page) {
     currentPage = "login";
+});
+
+myApp.onPageInit('login', function (page) {
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function (data) {
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
@@ -110,8 +114,6 @@ myApp.onPageBeforeInit('login', function (page) {
         });
         $("#felev").html(items.join(""));
     });
-});
-myApp.onPageInit('login', function (page) {
     var sidebar = '' +
         '<div class="list-block">' +
         '<ul>' +
@@ -159,7 +161,7 @@ myApp.onPageBeforeAnimation('loadingScreen', function (page) {
     back(true);
 });
 
-myApp.onPageBeforeInit('adategyeztetes', function (page) {
+myApp.onPageBeforeAnimation('adategyeztetes', function (page) {
     currentPage = "adategyeztetes";
     $("input[name='neptun']").val(authenticate.neptun);
     $("input[name='name']").val(user.name);
@@ -280,9 +282,10 @@ function loaded() {
                 });
                 return;
             }
-            if (device.platform == "android") {
+            if (device.platform.toLowerCase() == "android") {
                 loadingTextLabel.html("GPS hozzáférés megadásának ellenőrzése...");
                 cordova.plugins.diagnostic.requestLocationAuthorization(function (status) {
+                    var okay=false;
                     switch (status) {
                         case cordova.plugins.diagnostic.permissionStatus.NOT_REQUESTED:
                             initialization();
@@ -347,4 +350,25 @@ function createContentPage() {
         '</div>'
     );
     return;
+}
+
+function mask(masking) {
+    var number = 0;
+    while ((cmask = masking.pop()) !== undefined) {
+        number += Math.pow(2, cmask);
+    }
+    return number;
+}
+function unmask(number) {
+    var unmask = [];
+    var bazis = number;
+    var alap = Math.round(Math.log2(bazis));
+
+    for (i = alap; alap >= 0 && bazis > 0; alap--) {
+        if (bazis - Math.pow(2, alap) >= 0) {
+            bazis -= Math.pow(2, alap);
+            unmask.push(alap);
+        }
+    }
+    return unmask;
 }

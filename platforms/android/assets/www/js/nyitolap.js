@@ -1,5 +1,4 @@
-myApp.onPageBeforeInit('nyitolap', function (page) {
-    myApp.alert("nyitolap");
+myApp.onPageBeforeAnimation('nyitolap', function (page) {
     currentPage = "nyitolap";
     var sidebar = '' +
         '<div class="list-block">' +
@@ -18,10 +17,10 @@ myApp.onPageBeforeInit('nyitolap', function (page) {
         '</ul>' +
         '';
     $("#left-block").html(sidebar);
-    $("li").on("click", function () {
+    $("li").off('click').on("click", function () {
         myApp.closePanel();
     });
-    $("#menuLogout").on("click", function () {
+    $("#menuLogout").off('click').on("click", function () {
         myApp.confirm("Biztos szeretne kijelentkezni? A nem mentett adatok elvesznek!", "Kijelentkezés megerősítése", function () {
             $.ajax("https://irinyi.cloud/varosi_fak/api/?action=Login&action2=logout&auth=" + authenticate.auth_token + "&neptun=" + authenticate.neptun + "&felev=" + authenticate.felev)
                 .done(function (replyLogout) {
@@ -37,6 +36,14 @@ myApp.onPageBeforeInit('nyitolap', function (page) {
 });
 
 myApp.onPageBeforeAnimation('nyitolap', function (page) {
+    cordova.plugins.diagnostic.isGpsLocationEnabled(function (enabled) {
+        if (!enabled) {
+            myApp.alert("Kérlek engedélyezd a GPS-t a telefonodon. GPS nélkül az alkalmazás használhatatlan!","A GPS elengedhetetlen", function(){back(true);})
+        }
+    }, function (error) {
+        myApp.alert("The following error occurred: " + error, "Hiba");
+    });
+
     $("#nameAltalanos").html(user.name);
     $("#emailAltalanos").html(user.email);
     $("#neptunAltalanos").html(authenticate.neptun);
