@@ -24,6 +24,7 @@ var circle;
 var pontos = false;
 
 myApp.onPageBeforeAnimation('farogzites', function (page) {
+    currentPage = "farogzites";
     var post = {
         'auth_token': authenticate.auth_token,
         'neptun': authenticate.neptun,
@@ -235,6 +236,7 @@ function step3_kepek() {
     }
 }
 function step3() {
+    step3_kepek();
     currentStep = 3;
     $("#nextSlideButton_3").on("click", function () {
         $("#step_3").hide(function () {
@@ -298,6 +300,7 @@ myApp.onPageBeforeInit('farogzites', function (page) {
     map = null;
     marker = null;
     circle = null;
+    currentStep = 1;
     pontos = false;
     $("#neve").prop("disabled", true);
 
@@ -321,4 +324,7 @@ myApp.onPageBeforeInit('farogzites', function (page) {
         $("#neve").prop("disabled", false);
     });
     step1();
+    $(".backRogzites").on("click", function(){
+        myApp.alert("Back from page"+currentStep);
+    });
 });

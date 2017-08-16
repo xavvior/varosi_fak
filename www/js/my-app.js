@@ -5,6 +5,7 @@ var server = {
     offlinemode: false,
     map: false
 };
+var currentPage = null;
 
 var jqueryLoaded = false;
 
@@ -44,6 +45,7 @@ function initMap() {
 function onBackKeyDown() {
     back(false);
 }
+
 function back(close) {
     close = close || false;
     if (close) {
@@ -55,7 +57,22 @@ function back(close) {
             window.close();
         }
     }
-    mainView.router.back();
+    myApp.alert(currentPage);
+    if (currentPage == "farogzites") {
+        if (currentStep == 1) {
+            myApp.confirm("Az eddig beírt adatok, melyeket még nem küldtél be elvesznek! Biztos visszalépsz még egyet?", "Adatvesztés", function () {
+                mainView.router.back();
+            }, function () {
+            });
+        }else{
+            $("#step_"+currentStep).hide(function(){
+                $("#step_"+(currentStep-1)).show();
+                eval("step" + (currentStep-1) + '()');
+            });
+        }
+    } else {
+        mainView.router.back();
+    }
 }
 
 $(document).ready(function () {
@@ -75,6 +92,7 @@ function onDeviceReady() {
 
 
 myApp.onPageBeforeInit('login', function (page) {
+    currentPage = "login";
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function (data) {
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
@@ -142,6 +160,7 @@ myApp.onPageBeforeAnimation('loadingScreen', function (page) {
 });
 
 myApp.onPageBeforeInit('adategyeztetes', function (page) {
+    currentPage = "adategyeztetes";
     $("input[name='neptun']").val(authenticate.neptun);
     $("input[name='name']").val(user.name);
     $("input[name='email']").val(user.email);

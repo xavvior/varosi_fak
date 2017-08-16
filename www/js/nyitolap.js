@@ -1,4 +1,5 @@
 myApp.onPageBeforeInit('nyitolap', function (page) {
+    currentPage = "nyitolap";
     var sidebar = '' +
         '<div class="list-block">' +
         '<ul>' +

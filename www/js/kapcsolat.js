@@ -36,6 +36,7 @@ var kapcsolat = [
     }
 ];
 myApp.onPageBeforeInit('kapcsolat', function (page) {
+    currentPage = "kapcsolat";
     var items = [];
     $.each(kapcsolat, function (key, val) {
         items.push('<hr>');
