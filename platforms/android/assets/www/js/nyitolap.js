@@ -36,13 +36,17 @@ myApp.onPageBeforeAnimation('nyitolap', function (page) {
 });
 
 myApp.onPageBeforeAnimation('nyitolap', function (page) {
-    cordova.plugins.diagnostic.isGpsLocationEnabled(function (enabled) {
-        if (!enabled) {
-            myApp.alert("Kérlek engedélyezd a GPS-t a telefonodon. GPS nélkül az alkalmazás használhatatlan!","A GPS elengedhetetlen", function(){back(true);})
-        }
-    }, function (error) {
-        myApp.alert("The following error occurred: " + error, "Hiba");
-    });
+    if (device.platform.toLowerCase() == "android") {
+        cordova.plugins.diagnostic.isGpsLocationEnabled(function (enabled) {
+            if (!enabled) {
+                myApp.alert("Kérlek engedélyezd a GPS-t a telefonodon. GPS nélkül az alkalmazás használhatatlan!", "A GPS elengedhetetlen", function () {
+                    back(true);
+                })
+            }
+        }, function (error) {
+            myApp.alert("The following error occurred: " + error, "Hiba");
+        });
+    }
 
     $("#nameAltalanos").html(user.name);
     $("#emailAltalanos").html(user.email);

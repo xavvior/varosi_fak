@@ -22,6 +22,9 @@ var fa = {
     koronaAtmero: null,
     koronaban: null,
     koronaAlapnal: null,
+    koronaHiany: null,
+    koronaElhalt: null,
+    koronaFeny: null,
     torzsAllapota: null,
 };
 var map;
@@ -94,6 +97,10 @@ function gpsSpecify() {
 function step1() {
     farogzitVerem.push(1);
 
+    $("#step_1").hide(function () {
+        $("#step_6").show();
+        step6();
+    });
     $('input[type=radio][name=tipus]').change(function () {
         fa.tipus = $('input[name=tipus]:checked').val();
         if (fa.tipus == 1) {
@@ -346,15 +353,29 @@ function step5() {
 
 function step6() {
     farogzitVerem.push(6);
-    $('input[name=koronaatmero]').focus();
     $('input[name=koronaatmero]').off().on("change", function () {
         fa.koronaAtmero = $('input[name=koronaatmero]').val();
-        if (fa.koronaAtmero.length > 0) {
-            $("#nextSlideButton_6").show();
-        } else {
-            $("#nextSlideButton_6").hide();
+        if(fa.koronaAtmero.length > 0){
+            $("#miazazatmero").hide();
+        }else{
+            $("#miazazatmero").show();
         }
     });
+    $('input[name=koronaHiany]').on("change", function () {
+        fa.koronaHiany = $('input[name=koronaHiany]').val();
+        $("#hianyAKoronaban").html(fa.koronaHiany);
+    });
+
+    $('input[name=koronaElhalt]').on("change", function () {
+        fa.koronaElhalt = $('input[name=koronaElhalt]').val();
+        $("#elhaltAKoronaban").html(fa.koronaElhalt);
+    });
+
+    $('input[name=koronaFeny]').on("change", function () {
+        fa.koronaFeny = $('input[name=koronaFeny]').val();
+        $("#fenyAKoronaban").html(fa.koronaFeny);
+    });
+
     $("#nextSlideButton_6").off().on("click", function () {
         $("#step_6").hide(function () {
             $("#step_7").show();

@@ -439,13 +439,6 @@
             </div>
             <div class="page-content" id="step_6" style="display: none;">
                 <div class="content-block-title">Koronával kapcsolatos adatok</div>
-                <div class="content-block">
-                    <div class="content-block-inner">Átmérő:
-                        <center>
-                            <img src="img/atmero.png">
-                        </center>
-                    </div>
-                </div>
                 <div class="list-block">
                     <ul>
                         <li>
@@ -454,6 +447,53 @@
                                     <div class="item-title label">Korona átmérője (m)</div>
                                     <div class="item-input">
                                         <input type="number" name="koronaatmero" placeholder="Korona átmérője">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="item-content" id="miazazatmero">
+                                <div class="item-inner">
+                                    <div class="item-input">
+                                        <center>
+                                            <img src="img/atmero.png">
+                                        </center>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">Hiányzik a korona <b><span id="hianyAKoronaban">0</span>%</b>-a</div>
+                                    <div class="item-input">
+                                        <div class="range-slider">
+                                            <input type="range" name="koronaHiany" min="0" max="100" value="0" step="5">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">Elhalt a korona <b><span id="elhaltAKoronaban">0</span>%</b>-a</div>
+                                    <div class="item-input">
+                                        <div class="range-slider">
+                                            <input type="range" name="koronaElhalt" min="0" max="100" value="0" step="5">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">A koronát <b><span id="fenyAKoronaban">0</span></b> oldalról éri fény</div>
+                                    <div class="item-input">
+                                        <div class="range-slider">
+                                            <input type="range" name="koronaFeny" min="0" max="5" value="0" step="1">
+                                        </div>
                                     </div>
                                 </div>
                             </div>
