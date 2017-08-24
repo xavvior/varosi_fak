@@ -285,7 +285,7 @@ function loaded() {
             if (device.platform.toLowerCase() == "android") {
                 loadingTextLabel.html("GPS hozzáférés megadásának ellenőrzése...");
                 cordova.plugins.diagnostic.requestLocationAuthorization(function (status) {
-                    var okay=false;
+                    var okay = false;
                     switch (status) {
                         case cordova.plugins.diagnostic.permissionStatus.NOT_REQUESTED:
                             initialization();

@@ -26,12 +26,51 @@ var fa = {
     koronaElhalt: null,
     koronaFeny: null,
     torzsAllapota: null,
+    torzsSzama: null,
+    torzsAlul: null,
+    torzs1Kerulet: null,
+    torzs2Kerulet: null,
+    torzs3Kerulet: null,
+    torzsMagassag: null,
+    torzson: null,
+    gyokernyakon: null,
+    egyeb: null,
+    faHelyJellemzo: null,
+    faHelyJellemzoEgyeb: null,
+    faHelyMeret: null,
+    faHelyJellemzoFaveremracsAtmero: null,
+    /*Villamkérdések Step13*/
+    orokzold: null,
+    rendszeresNovenyvedelmetIgenyel: null,
+    kozeliEpulet: null,
+    favedelem: null,
+    favedelemEgyeb: null,
+    kozmuvek: null,
+    gyokerAllapota: null,
+    faAllapota: null
 };
 var map;
 var marker;
 var circle;
 var pontos = false;
-var farogzitVerem = [];
+var farogzitVerem = [1];
+
+function nextPage(nextPage) {
+    nextPage = typeof nextPage !== 'undefined' ? nextPage : null;
+    $("#step_" + farogzitVerem[farogzitVerem.length - 1]).hide(function () {
+        if (nextPage) {
+            farogzitVerem.push(nextPage);
+            $("#step_" + nextPage).show();
+            eval("step" + nextPage + "();");
+        } else {
+            farogzitVerem.push(farogzitVerem[farogzitVerem.length - 1] + 1);
+            $("#step_" + farogzitVerem[farogzitVerem.length - 1]).show();
+            eval("step" + farogzitVerem[farogzitVerem.length - 1] + "();");
+        }
+
+    });
+}
+
 
 function onSuccess(position) {
     if (Math.round(position.coords.accuracy * 100) / 100 <= 6 && Math.round(position.coords.accuracy * 100) / 100 < Math.round(fa.acc * 100) / 100) {
@@ -39,11 +78,7 @@ function onSuccess(position) {
     } else {
         if (fa.timestamp && (fa.timestamp + 10000 < position.timestamp)) {
             navigator.geolocation.clearWatch(watchID);
-            $("#step_2").hide(function () {
-                $("#step_3").show(function () {
-                    step3();
-                });
-            });
+            nextPage();
         }
     }
 
@@ -95,12 +130,7 @@ function gpsSpecify() {
 }
 
 function step1() {
-    farogzitVerem.push(1);
-
-    $("#step_1").hide(function () {
-        $("#step_6").show();
-        step6();
-    });
+    nextPage(14);
     $('input[type=radio][name=tipus]').change(function () {
         fa.tipus = $('input[name=tipus]:checked').val();
         if (fa.tipus == 1) {
@@ -147,17 +177,12 @@ function step1() {
     });
     $("#nextSlideButton_1").off('click').on("click", function () {
         if (fa.fa_fajta || fa.tipus != 1) {
-            $("#step_1").hide(function () {
-                $("#step_2").show(function () {
-                    step2();
-                });
-            });
+            nextPage();
         }
     });
 }
 
 function step2() {
-    farogzitVerem.push(2);
     $("input[name='hazszam']").focus();
     $("input[name='hazszam']").on("change", function () {
         var hazszamLength = $("input[name='hazszam']").val().length;
@@ -198,11 +223,7 @@ function step2() {
                     if (!pontos) {
                         myApp.confirm("A pozíció bemérésének pontossága még az ajánlott értéken kívül esik. Biztos, hogy elmented a jelenlegi pontossággal a fát?\nKésőbb is emlékezned kell rá, hogy hol van pontosan!", "Még nem teljesen pontos...", function () {
                             navigator.geolocation.clearWatch(watchID);
-                            $("#step_2").hide(function () {
-                                $("#step_3").show(function () {
-                                    step3();
-                                });
-                            });
+                            nextPage();
                         }, function () {
                         });
                     }
@@ -235,7 +256,6 @@ function step3_kepek() {
     }
 }
 function step3() {
-    farogzitVerem.push(3);
     step3_kepek();
 
 
@@ -247,17 +267,11 @@ function step3() {
     $("#GPSPontositStart").html("Újrapozícionálás");
     $("#GPSPontositNext").show();
     $("#GPSPontositNext").off('click').on("click", function () {
-        $("#step_2").hide(function () {
-            $("#step_3").show();
-            step3();
-        });
+        nextPage();
     });
 
     $("#nextSlideButton_3").off('click').on("click", function () {
-        $("#step_3").hide(function () {
-            $("#step_4").show();
-            step4();
-        });
+        nextPage();
     });
     var cameraOptions = {
         quality: 50,
@@ -306,13 +320,9 @@ function step3() {
  * Korona állapotának besorolása
  */
 function step4() {
-    farogzitVerem.push(4);
     $('input[type=radio][name=korona_allapota]').off().on("change", function () {
         fa.koronaAllapota = $('input[name=korona_allapota]:checked').val();
-        $("#step_4").hide(function () {
-            $("#step_5").show();
-            step5();
-        });
+        nextPage();
     });
 }
 
@@ -320,7 +330,6 @@ function step4() {
  * Korona forma meghatározása
  */
 function step5() {
-    farogzitVerem.push(5);
     $('input[type=radio][name=koronaforma]').off().on("change", function () {
         fa.koronaForma = $('input[name=koronaforma]:checked').val();
         if (fa.koronaForma == 11) {
@@ -337,29 +346,22 @@ function step5() {
             });
         } else {
             $("#koronaFormaEgyebDIV").hide();
-            $("#step_5").hide(function () {
-                $("#step_6").show();
-                step6();
-            });
+            nextPage();
         }
     });
     $("#nextSlideButton_5").off().on("click", function () {
-        $("#step_5").hide(function () {
-            $("#step_6").show();
-            step6();
-        });
+        nextPage();
     });
 }
 
 function step6() {
-    farogzitVerem.push(6);
     $('input[name=koronaatmero]').focus();
     $('input[name=koronaatmero]').off().on("change", function () {
         fa.koronaAtmero = $('input[name=koronaatmero]').val();
-        if(fa.koronaAtmero.length > 0){
+        if (fa.koronaAtmero.length > 0) {
             $("#miazazatmero").hide();
             $("#nextSlideButton_6").show();
-        }else{
+        } else {
             $("#miazazatmero").show();
             $("#nextSlideButton_6").hide();
         }
@@ -380,10 +382,7 @@ function step6() {
     });
 
     $("#nextSlideButton_6").off().on("click", function () {
-        $("#step_6").hide(function () {
-            $("#step_7").show();
-            step7();
-        });
+        nextPage();
     });
 }
 
@@ -391,7 +390,6 @@ function step6() {
  * Koronában...
  */
 function step7() {
-    farogzitVerem.push(7);
     $("#nextSlideButton_7").on("click", function () {
         var toMasking = [];
         $('input[name=koronaban]:checked').each(function () {
@@ -399,10 +397,7 @@ function step7() {
             toMasking.push(value);
         });
         fa.koronaban = mask(toMasking);
-        $("#step_7").hide(function () {
-            $("#step_8").show();
-            step8();
-        });
+        nextPage();
     });
 }
 
@@ -410,7 +405,6 @@ function step7() {
  * Koronáalapnál...
  */
 function step8() {
-    farogzitVerem.push(8);
     $("#nextSlideButton_8").on("click", function () {
         var toMasking = [];
         $('input[name=koronaalapnal]:checked').each(function () {
@@ -418,15 +412,302 @@ function step8() {
             toMasking.push(value);
         });
         fa.koronaAlapnal = mask(toMasking);
-        $("#step_8").hide(function () {
-            $("#step_20").show();
-            step20();
+        nextPage();
+    });
+}
+
+function step9() {
+    $('input[type=radio][name=torzs_allapota]').off().on("change", function () {
+        fa.torzsAllapota = $('input[name=torzs_allapota]:checked').val();
+        nextPage();
+    });
+}
+
+/**
+ * Törzs adatok
+ */
+function step10() {
+    function shadow_showNextbutton() {
+        var kitoltottek = (fa.torzs1Kerulet && fa.torzs1Kerulet.length > 0 ? 1 : 0) + (fa.torzs2Kerulet && fa.torzs2Kerulet.length > 0 ? 1 : 0) + (fa.torzs3Kerulet && fa.torzs3Kerulet.length > 0 ? 1 : 0);
+        if (kitoltottek >= fa.torzsSzama && fa.torzsAlul && fa.torzsAlul.length > 0 && fa.torzsMagassag && fa.torzsMagassag.length > 0) {
+            $("#nextSlideButton_9").show();
+        } else {
+            $("#nextSlideButton_9").hide();
+        }
+    }
+
+    $('input[type=radio][name=torzsSzama]').off().on("change", function () {
+        fa.torzsSzama = $('input[name=torzsSzama]:checked').val();
+        shadow_showNextbutton();
+        if (fa.torzsSzama == 1) {
+            $("#torzsAtmero1").show();
+            $("#torzsAtmero2").hide();
+            $("#torzsAtmero3").hide();
+        }
+        if (fa.torzsSzama == 2) {
+            $("#torzsAtmero1").show();
+            $("#torzsAtmero2").show();
+            $("#torzsAtmero3").hide();
+        }
+        if (fa.torzsSzama == 3) {
+            $("#torzsAtmero1").show();
+            $("#torzsAtmero2").show();
+            $("#torzsAtmero3").show();
+        }
+    });
+    $("input[name='torzsAlul']").off().on("change", function () {
+        fa.torzsAlul = $("input[name='torzsAlul']").val();
+        shadow_showNextbutton();
+    });
+    $("input[name='torzsMagassag']").off().on("change", function () {
+        fa.torzsMagassag = $("input[name='torzsMagassag']").val();
+        shadow_showNextbutton();
+    });
+    $("input[name='torzs1Kerulet']").off().on("change", function () {
+        fa.torzs1Kerulet = $("input[name='torzs1Kerulet']").val();
+        shadow_showNextbutton();
+    });
+    $("input[name='torzs2Kerulet']").off().on("change", function () {
+        fa.torzs2Kerulet = $("input[name='torzs2Kerulet']").val();
+        shadow_showNextbutton();
+    });
+    $("input[name='torzs3Kerulet']").off().on("change", function () {
+        fa.torzs3Kerulet = $("input[name='torzs3Kerulet']").val();
+        shadow_showNextbutton();
+    });
+    $("#nextSlideButton_9").off().on("click", function () {
+        nextPage();
+    });
+}
+
+function step11() {
+    $("#nextSlideButton_11").on("click", function () {
+        var toMasking = [];
+        $('input[name=torzson]:checked').each(function () {
+            var value = $(this).attr("value");
+            toMasking.push(value);
         });
+        fa.torzson = mask(toMasking);
+
+        var toMasking2 = [];
+        $('input[name=gyokernyakon]:checked').each(function () {
+            var value = $(this).attr("value");
+            toMasking2.push(value);
+        });
+        fa.gyokernyakon = mask(toMasking2);
+
+        nextPage();
+    });
+}
+
+function step12() {
+    $("#nextSlideButton_12").on("click", function () {
+        var toMasking = [];
+        $('input[name=egyeb]:checked').each(function () {
+            var value = $(this).attr("value");
+            toMasking.push(value);
+        });
+        fa.egyeb = mask(toMasking);
+        nextPage();
+    });
+}
+
+function step13() {
+    function villamkerdes1() {
+        myApp.modal({
+            title: 'Villámkérdések 1/3',
+            text: 'Kérdés: Ez egy örökzöld fa?',
+            verticalButtons: true,
+            buttons: [
+                {
+                    text: 'Igen',
+                    onClick: function () {
+                        fa.orokzold = true;
+                        villamkerdes2();
+                    }
+                },
+                {
+                    text: 'Nem',
+                    onClick: function () {
+                        fa.orokzold = false;
+                        villamkerdes2();
+                    }
+                }
+            ]
+        });
+    }
+
+    function villamkerdes2() {
+        myApp.modal({
+            title: 'Villámkérdések 2/3',
+            text: 'Kérdés: Igényel rendszeres növényvédelmet?',
+            verticalButtons: true,
+            buttons: [
+                {
+                    text: 'Igen',
+                    onClick: function () {
+                        fa.rendszeresNovenyvedelmetIgenyel = true;
+                        villamkerdes3();
+                    }
+                },
+                {
+                    text: 'Nem',
+                    onClick: function () {
+                        fa.rendszeresNovenyvedelmetIgenyel = false;
+                        villamkerdes3();
+                    }
+                }
+            ]
+        });
+    }
+
+    function villamkerdes3() {
+        myApp.modal({
+            title: 'Villámkérdések 3/3',
+            text: 'Kérdés: Van veszélyeztetett épület a fa közelében?',
+            verticalButtons: true,
+            buttons: [
+                {
+                    text: 'Igen',
+                    onClick: function () {
+                        fa.kozeliEpulet = true;
+                        nextPage();
+                    }
+                },
+                {
+                    text: 'Nem',
+                    onClick: function () {
+                        fa.kozeliEpulet = false;
+                        nextPage();
+                    }
+                }
+            ]
+        });
+    }
+
+    $("#nextSlideButton_13").off().on("click", function () {
+        villamkerdes1();
+    });
+    function checkIsStep14() {
+        if (fa.faHelyJellemzo == 6) {
+            if (fa.faHelyJellemzoEgyeb.length > 0 && fa.faHelyMeret.length > 0) {
+                $("#nextSlideButton_13").show();
+            } else {
+                $("#nextSlideButton_13").hide();
+            }
+        } else if (fa.faHelyJellemzo == 3) {
+            if (fa.faHelyJellemzoFaveremracsAtmero.length > 0 && fa.faHelyMeret.length > 0) {
+                $("#nextSlideButton_13").show();
+            } else {
+                $("#nextSlideButton_13").hide();
+            }
+        } else {
+            if (fa.faHelyMeret.length > 0) {
+                $("#nextSlideButton_13").show();
+            } else {
+                $("#nextSlideButton_13").hide();
+            }
+        }
+    }
+
+    $("input[name=faHelyJellemzoEgyeb], input[name=faHelyMeret], input[name=faHelyJellemzoFaveremracsAtmero]").off().on("change", function () {
+        fa.faHelyJellemzoEgyeb = $("input[name=faHelyJellemzoEgyeb]").val();
+        fa.faHelyMeret = $("input[name=faHelyMeret]").val();
+        fa.faHelyJellemzoFaveremracsAtmero = $("input[name=faHelyJellemzoFaveremracsAtmero").val();
+        checkIsStep14();
+    });
+    $('input[type=radio][name=faHelyJellemzo]').off().on("change", function () {
+        fa.faHelyJellemzo = $('input[name=faHelyJellemzo]:checked').val();
+        if (fa.faHelyJellemzo == 6) {
+            $("#faHelyJellemzoEgyebDiv").show();
+        } else {
+            $("#faHelyJellemzoEgyebDiv").hide();
+        }
+        if (fa.faHelyJellemzo == 3) {
+            $("#faHelyJellemzoFaveremracsDiv").show();
+        } else {
+            $("#faHelyJellemzoFaveremracsDiv").hide();
+        }
+        checkIsStep14();
+    });
+}
+
+function step14() {
+    $('input[type=radio][name=favedelem]').off().on("change", function () {
+        fa.favedelem = $('input[name=favedelem]:checked').val();
+        if (fa.favedelem == 1) {
+            myApp.modal({
+                title: 'Mennyi?',
+                text: 'Hány támrúd védi a fát?',
+                verticalButtons: true,
+                buttons: [
+                    {
+                        text: '1',
+                        onClick: function () {
+                            fa.favedelem = 1;
+                            nextPage();
+                        }
+                    },
+                    {
+                        text: '2',
+                        onClick: function () {
+                            fa.favedelem = 8;
+                            nextPage();
+                        }
+                    },
+                    {
+                        text: '4',
+                        onClick: function () {
+                            fa.favedelem = 9;
+                            nextPage();
+                        }
+                    }
+                ]
+            });
+        } else if (fa.favedelem == 12) {
+            myApp.prompt('Milyen egyéb védelemmel rendelkezik a fa?',
+                function (value) {
+                    fa.favedelemEgyeb = value;
+                    nextPage();
+                },
+                function (value) {
+                    $(this).prop('checked', false);
+                    myApp.alert("Az Egyéb opció bejelölése visszavonva!", "Figyelem");
+                }
+            );
+        } else {
+            nextPage();
+        }
+    });
+}
+
+function step15(){
+    $("#nextSlideButton_15").on("click", function () {
+        var toMasking = [];
+        $('input[name=kozmuvek]:checked').each(function () {
+            var value = $(this).attr("value");
+            toMasking.push(value);
+        });
+        fa.kozmuvek = mask(toMasking);
+        nextPage();
+    });
+}
+
+function step16(){
+    $('input[type=radio][name=gyoker_allapota]').off().on("change", function () {
+        fa.gyokerAllapota = $('input[name=gyoker_allapota]:checked').val();
+        nextPage();
+    });
+}
+
+function step17(){
+    $('input[type=radio][name=fa_allapota]').off().on("change", function () {
+        fa.faAllapota = $('input[name=fa_allapota]:checked').val();
+        nextPage();
     });
 }
 
 function step20() {
-    farogzitVerem.push(20);
     $("input[name='magassag']").focus();
     $("input[name='magassag'], input[name='torzsmagassag']").off().on("change", function () {
         var m = $("input[name='magassag']").val();
@@ -462,29 +743,6 @@ myApp.onPageBeforeInit('farogzites', function (page) {
         });
         $("#neve").html(items.join(""));
     });
-    fa = {
-        auth_token: authenticate.auth_token,
-        neptun: authenticate.neptun,
-        szektor: authenticate.szektor,
-        utca: authenticate.utca,
-        felev: authenticate.felev,
-        utcanev: null,
-        tipus: null,
-        fa_fajta: null,
-        lat: null,
-        lng: null,
-        acc: 9999999999,
-        timestamp: null,
-        image1: null,
-        image2: null,
-        koronaAllapota: null,
-        koronaForma: null,
-        koronaFormaEgyeb: null,
-        koronaAtmero: null,
-        koronaban: null,
-        koronaAlapnal: null,
-        torzsAllapota: null,
-    };
 });
 
 myApp.onPageBeforeAnimation('farogzites', function (page) {
