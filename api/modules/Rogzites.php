@@ -9,11 +9,10 @@ class Rogzites extends BaseModule
 
     public function entryPoint()
     {
-        //$input = json_decode(file_get_contents('php://input'), true);
+        $input = json_decode(file_get_contents('php://input'), true);
 
         $fp = fopen('DATA.json', 'w');
-        //fwrite($fp, json_encode(file_get_contents('php://input')));
-        fwrite($fp, json_encode($_POST));
+        fwrite($fp, json_encode($input));
         fclose($fp);
         //var_dump($_POST);
         //$input = json_decode(file_get_contents('php://input'), true);
