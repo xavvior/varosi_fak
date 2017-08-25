@@ -692,6 +692,9 @@ function step18() {
             success: function(data) {
                 console.log("Noreply");
                 console.log(data);
+            },
+            error: function(msg) {
+                alert('error'+msg);
             }
         });
     });

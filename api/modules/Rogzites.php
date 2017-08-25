@@ -15,8 +15,7 @@ class Rogzites extends BaseModule
         fwrite($fp, json_encode($input));
         fclose($fp);
 
-        $_POST = $input;
-        $authData = array(@$_POST["auth_token"], @$_POST["neptun"], @$_POST["szektor"], @$_POST["utca"], @$_POST["felev"]);
+        $authData = array(@$input["auth_token"], @$input["neptun"], @$input["szektor"], @$input["utca"], @$input["felev"]);
         $checkAuth = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $authData);
         if (count($checkAuth) == 0) {
             $data["status"] = 0;
@@ -25,15 +24,17 @@ class Rogzites extends BaseModule
             $ctime = time();
             if (isset($_GET["bekuld"])) {
                 $dataset = $_POST;
+
+                $darab = (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array($input["szektor"], $input["utca"], $input["felev"]))[0]["db"])+1;
                 $tdb = Database::$db;
                 $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json)");
-                $bps->bindParam(":neptun", @$_POST["neptun"]);
-                $bps->bindParam(":szektor", @$_POST["szektor"]);
-                $bps->bindParam(":utca", @$_POST["utca"]);
-                $bps->bindParam(":felev", @$_POST["felev"]);
+                $bps->bindParam(":neptun", $input["neptun"]);
+                $bps->bindParam(":szektor", $input["szektor"]);
+                $bps->bindParam(":utca", $input["utca"]);
+                $bps->bindParam(":felev", $input["felev"]);
                 $bps->bindParam(":created", $ctime);
-                $bps->bindParam(":fid", (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array(@$_POST["szektor"], @$_POST["utca"], @$_POST["felev"]))[0]["db"]) + 1);
-                $bps->bindParam(":json", json_encode($dataset));
+                $bps->bindParam(":fid", $darab);
+                $bps->bindParam(":json", json_encode($input, JSON_PRETTY_PRINT));
                 $bps->execute();
             }
         }
