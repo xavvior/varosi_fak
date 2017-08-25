@@ -25,7 +25,7 @@ class Rogzites extends BaseModule
                 $bps->bindParam(":utca", @$_POST["utca"]);
                 $bps->bindParam(":felev", @$_POST["felev"]);
                 $bps->bindParam(":created", $ctime);
-                $bps->bindParam(":fid", (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array($_POST["szektor"], $_POST["utca"], $_POST["felev"]))[0]["db"])+1);
+                $bps->bindParam(":fid", (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array(@$_POST["szektor"], @$_POST["utca"], @$_POST["felev"]))[0]["db"])+1);
                 $bps->bindParam(":json", json_encode($dataset));
                 $bps->execute();
             }
