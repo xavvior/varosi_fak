@@ -1,6 +1,7 @@
 <?php
 header('Content-Type: application/json');
 header('Access-Control-Allow-Origin: *');
+header("Access-Control-Allow-Headers: Origin, X-Requested-With, Content-Type, Accept");
 include "config.php";
 foreach ($_GET AS $key => $value)
     $_GET[$key] = @addslashes(@htmlspecialchars($value));
