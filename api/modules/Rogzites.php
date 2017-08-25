@@ -9,7 +9,7 @@ class Rogzites extends BaseModule
 
     public function entryPoint()
     {
-        $adathalmaz = $_POST["jsonData"];
+        $adathalmaz = $_POST;
         $data["adathalmaz"] = $adathalmaz;
         $authData = array(@$_POST["auth_token"], @$_POST["neptun"], @$_POST["szektor"], @$_POST["utca"], @$_POST["felev"]);
         $checkAuth = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $authData);
