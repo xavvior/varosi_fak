@@ -686,7 +686,7 @@ function step18() {
         $.ajax({
             type: "POST",
             url: "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld",
-            data: fa,
+            data: {"fa": fa},
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function(data) {
