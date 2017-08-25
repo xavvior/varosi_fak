@@ -728,7 +728,7 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
         szektor: authenticate.szektor,
         utca: authenticate.utca,
         felev: authenticate.felev,
-        utcanev: null,
+        utcanev: authenticate.utcanev,
         tipus: null,
         fa_fajta: null,
         lat: null,
