@@ -690,7 +690,6 @@ function step18() {
             contentType: "application/json; charset=utf-8",
             dataType: "json",
             success: function(data) {
-                console.log("Noreply");
                 console.log(data);
             },
             error: function(msg) {
