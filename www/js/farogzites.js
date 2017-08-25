@@ -683,9 +683,9 @@ function step18() {
         myApp.alert("Ez még sajnos nincs kész! :( ", "Piszkozat gomb");
     });
     $("#readyAndSend").on("click", function () {
-        console.log(fa);
         myApp.alert("Ez még sajnos nincs kész! :( ", "Beküldés gomb");
-        $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld", function( data ) {
+        console.log(JSON.stringify(fa));
+        $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld", fa, function( data ) {
             console.log(data);
         });
     });
@@ -772,21 +772,7 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
         ajanlott: null
     };
 
-    var post = {
-        'auth_token': authenticate.auth_token,
-        'neptun': authenticate.neptun,
-        'szektor': authenticate.szektor,
-        'utca': authenticate.utca,
-        'felev': authenticate.felev
-    };
-    $.post("https://irinyi.cloud/varosi_fak/api/?action=Rogzites&step=0", post).done(function (data) {
-        if (data.status == 0) {
-            logout();
-            mainView.router.loadPage('login.html');
-            myApp.closePanel();
-        }
-        fa.utcanev = data.utcanev;
-        $("input[name='utcanev']").val(fa.utcanev);
-    });
+    $("input[name='utcanev']").val(fa.utcanev);
     step1();
+    nextPage(18);
 });
