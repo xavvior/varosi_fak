@@ -9,22 +9,32 @@ class Rogzites extends BaseModule
 
     public function entryPoint()
     {
-        if ($_GET["step"] == 0) {
-            $authData = array($_POST["auth_token"], $_POST["neptun"], $_POST["szektor"], $_POST["utca"], $_POST["felev"]);
-            $checkAuth = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $authData);
-            if (count($checkAuth) == 0) {
-                $data["status"] = 0;
-            } else {
-                $utcadata = array($_POST["szektor"], $_POST["utca"]);
-                $data["status"] = 1;
-                $data["utcanev"] = Database::select("SELECT utca_nev FROM utcak WHERE szektor_kod=? AND utca_kod=?", $utcadata)[0]["utca_nev"];
+        $authData = array($_POST["auth_token"], $_POST["neptun"], $_POST["szektor"], $_POST["utca"], $_POST["felev"]);
+        $checkAuth = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $authData);
+        if (count($checkAuth) == 0) {
+            $data["status"] = 0;
+        } else {
+            $data["status"] = 1;
+            $ctime = time();
+            if(isset($_GET["bekuld"])){
+                $data = $_POST;
+                $tdb = Database::$db;
+                $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :created, :json)");
+                $bps->bindParam(":neptun", $_POST["neptun"]);
+                $bps->bindParam(":szektor", $_POST["szektor"]);
+                $bps->bindParam(":utca", $_POST["utca"]);
+                $bps->bindParam(":felev", $_POST["felev"]);
+                $bps->bindParam(":created", $ctime);
+                $bps->bindParam(":json", json_encode($data));
+                $bps->execute();
             }
-            print json_encode($data);
-            return;
         }
+
         if (isset($_GET["bekuld"])) {
             $dataset = $_POST;
-            print json_encode($dataset);
+
+            $json = json_encode($dataset);
+            print $json;
         }
 
         /*$dataset = array();

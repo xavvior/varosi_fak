@@ -686,7 +686,7 @@ function step18() {
         console.log(fa);
         myApp.alert("Ez még sajnos nincs kész! :( ", "Beküldés gomb");
         $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld", function( data ) {
-            $( ".result" ).html( data );
+            console.log(data);
         });
     });
 }
