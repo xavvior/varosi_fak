@@ -1487,8 +1487,23 @@
             </div>
 
             <div class="page-content" id="step_17" style="display: none;">
-                <div class="content-block-title">A fa összegzett állapota</div>
                 <div class="list-block">
+                    <ul>
+                        <li>
+                            <div class="item-content">
+                                <div class="item-inner">
+                                    <div class="item-title label">A fa magassága becsülve, kerekítve (m)</div>
+                                    <div class="item-input">
+                                        <input type="number" name="magassag" placeholder="Fa magassága">
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="content-block-title">A fa állapota</div>
+                <div class="list-block" id="faallapotaDiv" style="display: none;">
                     <ul>
                         <li>
                             <label class="label-radio item-content">
@@ -1549,40 +1564,97 @@
                 </div>
             </div>
 
-
-            <div class="page-content" id="step_20" style="display: none;">
-                <div class="content-block-title">Magasságokra vonatkozó kérdések</div>
-                <div class="list-block">
+            <div class="page-content" id="step_18" style="display: none;">
+                <div class="content-block-title">Javasolt munkák:</div>
+                <div class="list-block javmunka">
                     <ul>
                         <li>
-                            <div class="item-content">
-                                <div class="item-inner">
-                                    <div class="item-title label">Fa magassága becsülve, kerekítve (m)</div>
-                                    <div class="item-input">
-                                        <input type="number" name="magassag" placeholder="Fa magassága">
-                                    </div>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="javasolt" value="1">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
                                 </div>
-                            </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Gallyazás</div>
+                                </div>
+                            </label>
                         </li>
                         <li>
-                            <div class="item-content">
-                                <div class="item-inner">
-                                    <div class="item-title label">Törzs magassága (m)</div>
-                                    <div class="item-input">
-                                        <input type="number" type="number" name="torzsmagassag"
-                                               placeholder="Törzs magassága">
-                                    </div>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="javasolt" value="2">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
                                 </div>
-                            </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Ifjítás</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="javasolt" value="3">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Odúkezelés</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="javasolt" value="4">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Sebkezelés</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="javasolt" value="5">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Sarjazás</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="javasolt" value="6">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Kivágás</div>
+                                </div>
+                            </label>
+                        </li>
+                        <li>
+                            <label class="label-checkbox item-content">
+                                <input type="checkbox" name="javasolt" value="7">
+                                <div class="item-media">
+                                    <i class="icon icon-form-checkbox"></i>
+                                </div>
+                                <div class="item-inner">
+                                    <div class="item-title">Tuskóírtás</div>
+                                </div>
+                            </label>
                         </li>
                     </ul>
                 </div>
                 <div class="content-block">
                     <div class="content-block-inner">
                         <div class="row">
-                            <div class="col-100">
-                                <a href="#" id="nextSlideButton_20" class="button button-big button-fill color-green"
-                                   style="display: none;">Tovább</a>
+                            <div class="col-50">
+                                <a href="#" id="readyAndPiszkozat" class="button button-big button-fill color-orange">Piszkozathoz</a>
+                            </div>
+                            <div class="col-50">
+                                <a href="#" id="readyAndSend" class="button button-big button-fill color-green">Beküldés</a>
                             </div>
                         </div>
                     </div>

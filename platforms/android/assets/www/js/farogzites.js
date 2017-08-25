@@ -16,6 +16,7 @@ var fa = {
     timestamp: null,
     image1: null,
     image2: null,
+    magassag: null,
     koronaAllapota: null,
     koronaForma: null,
     koronaFormaEgyeb: null,
@@ -47,7 +48,8 @@ var fa = {
     favedelemEgyeb: null,
     kozmuvek: null,
     gyokerAllapota: null,
-    faAllapota: null
+    faAllapota: null,
+    ajanlott: null
 };
 var map;
 var marker;
@@ -130,7 +132,6 @@ function gpsSpecify() {
 }
 
 function step1() {
-    nextPage(14);
     $('input[type=radio][name=tipus]').change(function () {
         fa.tipus = $('input[name=tipus]:checked').val();
         if (fa.tipus == 1) {
@@ -429,7 +430,7 @@ function step9() {
 function step10() {
     function shadow_showNextbutton() {
         var kitoltottek = (fa.torzs1Kerulet && fa.torzs1Kerulet.length > 0 ? 1 : 0) + (fa.torzs2Kerulet && fa.torzs2Kerulet.length > 0 ? 1 : 0) + (fa.torzs3Kerulet && fa.torzs3Kerulet.length > 0 ? 1 : 0);
-        if (kitoltottek >= fa.torzsSzama && fa.torzsAlul && fa.torzsAlul.length > 0 && fa.torzsMagassag && fa.torzsMagassag.length > 0) {
+        if (fa.torzsSzama && fa.torzsSzama>0 && kitoltottek >= fa.torzsSzama && fa.torzsAlul && fa.torzsAlul.length > 0 && fa.torzsMagassag && fa.torzsMagassag.length > 0) {
             $("#nextSlideButton_9").show();
         } else {
             $("#nextSlideButton_9").hide();
@@ -590,19 +591,19 @@ function step13() {
     });
     function checkIsStep14() {
         if (fa.faHelyJellemzo == 6) {
-            if (fa.faHelyJellemzoEgyeb.length > 0 && fa.faHelyMeret.length > 0) {
+            if (fa.faHelyJellemzoEgyeb.length > 0 && (fa.faHelyMeret && fa.faHelyMeret.length > 0)) {
                 $("#nextSlideButton_13").show();
             } else {
                 $("#nextSlideButton_13").hide();
             }
         } else if (fa.faHelyJellemzo == 3) {
-            if (fa.faHelyJellemzoFaveremracsAtmero.length > 0 && fa.faHelyMeret.length > 0) {
+            if (fa.faHelyJellemzoFaveremracsAtmero.length > 0 && (fa.faHelyMeret && fa.faHelyMeret.length > 0)) {
                 $("#nextSlideButton_13").show();
             } else {
                 $("#nextSlideButton_13").hide();
             }
         } else {
-            if (fa.faHelyMeret.length > 0) {
+            if (fa.faHelyMeret && fa.faHelyMeret.length > 0) {
                 $("#nextSlideButton_13").show();
             } else {
                 $("#nextSlideButton_13").hide();
@@ -681,7 +682,7 @@ function step14() {
     });
 }
 
-function step15(){
+function step15() {
     $("#nextSlideButton_15").on("click", function () {
         var toMasking = [];
         $('input[name=kozmuvek]:checked').each(function () {
@@ -693,36 +694,49 @@ function step15(){
     });
 }
 
-function step16(){
+function step16() {
     $('input[type=radio][name=gyoker_allapota]').off().on("change", function () {
         fa.gyokerAllapota = $('input[name=gyoker_allapota]:checked').val();
         nextPage();
     });
 }
 
-function step17(){
+function step17() {
+    $("input[name='magassag']").focus();
+    $("input[name='magassag']").off().on("change", function () {
+        fa.magassag = $("input[name='magassag']").val();
+        if (fa.magassag.length > 0) {
+            $("#faallapotaDiv").show();
+        } else {
+            $("#faallapotaDiv").hide();
+        }
+    });
     $('input[type=radio][name=fa_allapota]').off().on("change", function () {
         fa.faAllapota = $('input[name=fa_allapota]:checked').val();
         nextPage();
     });
 }
 
-function step20() {
-    $("input[name='magassag']").focus();
-    $("input[name='magassag'], input[name='torzsmagassag']").off().on("change", function () {
-        var m = $("input[name='magassag']").val();
-        var tm = $("input[name='torzsmagassag']").val();
-        if (m.length != 0 && tm.length != 0) {
-            $("#nextSlideButton_20").show();
-        } else {
-            $("#nextSlideButton_20").hide();
-        }
+function step18() {
+    $(".javmunka").on("click", function () {
+        var toMasking = [];
+        $('input[name=kozmuvek]:checked').each(function () {
+            var value = $(this).attr("value");
+            toMasking.push(value);
+        });
+        fa.ajanlott = mask(toMasking);
     });
-    $("#nextSlideButton_20").on("click", function () {
-        myApp.alert("Ennyi van még.. A többi fejlesztés alatt áll", "Ennyi");
+
+    $("#readyAndPiszkozat").on("click", function () {
         console.log(fa);
+        myApp.alert("Ez még sajnos nincs kész! :( ", "Piszkozat gomb");
+    });
+    $("#readyAndSend").on("click", function () {
+        console.log(fa);
+        myApp.alert("Ez még sajnos nincs kész! :( ", "Beküldés gomb");
     });
 }
+
 
 myApp.onPageBeforeInit('farogzites', function (page) {
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=Faklista", function (data) {
