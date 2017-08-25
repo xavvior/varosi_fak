@@ -1,56 +1,7 @@
 var fak = new Array();
 var watchID;
 var currentStep = 1;
-var fa = {
-    auth_token: null,
-    neptun: null,
-    szektor: null,
-    utca: null,
-    felev: null,
-    utcanev: null,
-    tipus: null,
-    fa_fajta: null,
-    lat: null,
-    lng: null,
-    acc: 9999999999,
-    timestamp: null,
-    image1: null,
-    image2: null,
-    magassag: null,
-    koronaAllapota: null,
-    koronaForma: null,
-    koronaFormaEgyeb: null,
-    koronaAtmero: null,
-    koronaban: null,
-    koronaAlapnal: null,
-    koronaHiany: null,
-    koronaElhalt: null,
-    koronaFeny: null,
-    torzsAllapota: null,
-    torzsSzama: null,
-    torzsAlul: null,
-    torzs1Kerulet: null,
-    torzs2Kerulet: null,
-    torzs3Kerulet: null,
-    torzsMagassag: null,
-    torzson: null,
-    gyokernyakon: null,
-    egyeb: null,
-    faHelyJellemzo: null,
-    faHelyJellemzoEgyeb: null,
-    faHelyMeret: null,
-    faHelyJellemzoFaveremracsAtmero: null,
-    /*Villamkérdések Step13*/
-    orokzold: null,
-    rendszeresNovenyvedelmetIgenyel: null,
-    kozeliEpulet: null,
-    favedelem: null,
-    favedelemEgyeb: null,
-    kozmuvek: null,
-    gyokerAllapota: null,
-    faAllapota: null,
-    ajanlott: null
-};
+var fa;
 var map;
 var marker;
 var circle;
@@ -767,12 +718,56 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
     map = null;
     marker = null;
     circle = null;
-    currentStep = 1;
     pontos = false;
-
-    $(".backRogzites").off('click').on("click", function () {
-        myApp.alert("Back from page" + currentStep);
-    });
+    fa = {
+        auth_token: authenticate.auth_token,
+        neptun: authenticate.neptun,
+        szektor: authenticate.szektor,
+        utca: authenticate.utca,
+        felev: authenticate.felev,
+        utcanev: null,
+        tipus: null,
+        fa_fajta: null,
+        lat: null,
+        lng: null,
+        acc: 9999999999,
+        timestamp: null,
+        image1: null,
+        image2: null,
+        magassag: null,
+        koronaAllapota: null,
+        koronaForma: null,
+        koronaFormaEgyeb: null,
+        koronaAtmero: null,
+        koronaban: null,
+        koronaAlapnal: null,
+        koronaHiany: null,
+        koronaElhalt: null,
+        koronaFeny: null,
+        torzsAllapota: null,
+        torzsSzama: null,
+        torzsAlul: null,
+        torzs1Kerulet: null,
+        torzs2Kerulet: null,
+        torzs3Kerulet: null,
+        torzsMagassag: null,
+        torzson: null,
+        gyokernyakon: null,
+        egyeb: null,
+        faHelyJellemzo: null,
+        faHelyJellemzoEgyeb: null,
+        faHelyMeret: null,
+        faHelyJellemzoFaveremracsAtmero: null,
+        orokzold: null,
+        rendszeresNovenyvedelmetIgenyel: null,
+        kozeliEpulet: null,
+        favedelem: null,
+        favedelemEgyeb: null,
+        kozmuvek: null,
+        gyokerAllapota: null,
+        faAllapota: null,
+        ajanlott: null
+    };
 
     var post = {
         'auth_token': authenticate.auth_token,

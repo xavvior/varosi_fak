@@ -22,6 +22,11 @@ class Rogzites extends BaseModule
             print json_encode($data);
             return;
         }
+        if (isset($_GET["bekuld"])) {
+            $dataset = $_POST;
+            print json_encode($dataset);
+        }
+
         /*$dataset = array();
         $tdb = Database::$db;
         $bps = $tdb->prepare("UPDATE `users` SET nev = :nev, email = :email WHERE neptun=:neptun");
