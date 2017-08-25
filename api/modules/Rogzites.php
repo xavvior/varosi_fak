@@ -19,22 +19,35 @@ class Rogzites extends BaseModule
         $checkAuth = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $authData);
         if (count($checkAuth) == 0) {
             $data["status"] = 0;
+            $data["message"] = "A hitelesítés nem sikerült!";
         } else {
-            $data["status"] = 1;
-            $ctime = time();
-            if (isset($_GET["bekuld"])) {
-                $json = json_encode($input, JSON_PRETTY_PRINT);
-                $darab = (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array($input["szektor"], $input["utca"], $input["felev"]))[0]["db"])+1;
-                $tdb = Database::$db;
-                $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json)");
-                $bps->bindParam(":neptun", $input["neptun"]);
-                $bps->bindParam(":szektor", $input["szektor"]);
-                $bps->bindParam(":utca", $input["utca"]);
-                $bps->bindParam(":felev", $input["felev"]);
-                $bps->bindParam(":created", $ctime);
-                $bps->bindParam(":fid", $darab);
-                $bps->bindParam(":json", $json);
-                $bps->execute();
+            $sfelev = Database::select("SELECT * FROM felevek WHERE felev = ?", array($input["felev"]))[0];
+            if ($sfelev["active"] == 0) {
+                $data["status"] = 2;
+                $data["message"] = "A kiválasztott félév ".$sfelev["felev"]." inaktív állapotban van, így adatot rá felvinni, módosítani nem lehet!";
+            } else {
+                $data["status"] = 1;
+                $ctime = time();
+                if (isset($_GET["bekuld"])) {
+                    $json = json_encode($input, JSON_PRETTY_PRINT);
+                    $darab = (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array($input["szektor"], $input["utca"], $input["felev"]))[0]["db"]) + 1;
+                    if($darab<10){
+                        $darab = "00".$darab;
+                    }else if($darab<100){
+                        $darab = "0".$darab;
+                    }
+                    $tdb = Database::$db;
+                    $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json)");
+                    $bps->bindParam(":neptun", $input["neptun"]);
+                    $bps->bindParam(":szektor", $input["szektor"]);
+                    $bps->bindParam(":utca", $input["utca"]);
+                    $bps->bindParam(":felev", $input["felev"]);
+                    $bps->bindParam(":created", $ctime);
+                    $bps->bindParam(":fid", $darab);
+                    $bps->bindParam(":json", $json);
+                    $bps->execute();
+                    $data["sorszam"] = $input["szektor"].$input["utca"].$darab;
+                }
             }
         }
         print json_encode($data);
