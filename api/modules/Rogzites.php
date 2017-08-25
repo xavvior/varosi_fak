@@ -12,7 +12,7 @@ class Rogzites extends BaseModule
         //$input = json_decode(file_get_contents('php://input'), true);
 
         $fp = fopen('DATA.json', 'w');
-        fwrite($fp, print_r($_POST));
+        fwrite($fp, print_r($_REQUEST));
         fclose($fp);
         //var_dump($_POST);
         //$input = json_decode(file_get_contents('php://input'), true);
