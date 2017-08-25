@@ -30,13 +30,7 @@ class Rogzites extends BaseModule
                 $bps->execute();
             }
         }
-
-        if (isset($_GET["bekuld"])) {
-            $dataset = $_POST;
-
-            $json = json_encode($dataset);
-            print $json;
-        }
+        print json_encode($data);
 
         /*$dataset = array();
         $tdb = Database::$db;
