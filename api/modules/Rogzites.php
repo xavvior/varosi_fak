@@ -9,8 +9,7 @@ class Rogzites extends BaseModule
 
     public function entryPoint()
     {
-        $adathalmaz = json_decode($_POST);
-        print json_encode($adathalmaz);
+        print json_encode($_POST["auth_token"]);
         die;
 
         $data["adathalmaz"] = $adathalmaz;
