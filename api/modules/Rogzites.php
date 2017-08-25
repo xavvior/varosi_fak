@@ -10,7 +10,7 @@ class Rogzites extends BaseModule
     public function entryPoint()
     {
         $adathalmaz = json_decode($_POST["jsonData"]);
-        $data["unparsed"] = $_POST["jsonData"];
+        $data["unparsed"] = json_decode($_POST["jsonData"]);
         $data["adathalmaz"] = $adathalmaz;
         $authData = array(@$_POST["auth_token"], @$_POST["neptun"], @$_POST["szektor"], @$_POST["utca"], @$_POST["felev"]);
         $checkAuth = Database::select("SELECT * FROM authentication WHERE auth_token=? AND neptun_kod=? AND szektor_id=? AND utca_id=? AND felev=?", $authData);
@@ -19,7 +19,7 @@ class Rogzites extends BaseModule
         } else {
             $data["status"] = 1;
             $ctime = time();
-            if(isset($_GET["bekuld"])){
+            if (isset($_GET["bekuld"])) {
                 $dataset = $_POST;
                 $tdb = Database::$db;
                 $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json)");
@@ -28,7 +28,7 @@ class Rogzites extends BaseModule
                 $bps->bindParam(":utca", @$_POST["utca"]);
                 $bps->bindParam(":felev", @$_POST["felev"]);
                 $bps->bindParam(":created", $ctime);
-                $bps->bindParam(":fid", (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array(@$_POST["szektor"], @$_POST["utca"], @$_POST["felev"]))[0]["db"])+1);
+                $bps->bindParam(":fid", (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array(@$_POST["szektor"], @$_POST["utca"], @$_POST["felev"]))[0]["db"]) + 1);
                 $bps->bindParam(":json", json_encode($dataset));
                 $bps->execute();
             }
