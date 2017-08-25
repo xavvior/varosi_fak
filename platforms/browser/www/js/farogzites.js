@@ -683,6 +683,7 @@ function step18() {
         myApp.alert("Ez még sajnos nincs kész! :( ", "Piszkozat gomb");
     });
     $("#readyAndSend").on("click", function () {
+        console.log(JSON.stringify(fa));
         $.post( "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld", { jsonData: fa}, function( data ) {
             console.log(data);
         });
