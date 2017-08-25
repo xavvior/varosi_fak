@@ -19,12 +19,13 @@ class Rogzites extends BaseModule
             if(isset($_GET["bekuld"])){
                 $data = $_POST;
                 $tdb = Database::$db;
-                $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :created, :json)");
+                $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json)");
                 $bps->bindParam(":neptun", $_POST["neptun"]);
                 $bps->bindParam(":szektor", $_POST["szektor"]);
                 $bps->bindParam(":utca", $_POST["utca"]);
                 $bps->bindParam(":felev", $_POST["felev"]);
                 $bps->bindParam(":created", $ctime);
+                $bps->bindParam(":fid", (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array($_POST["szektor"], $_POST["utca"], $_POST["felev"]))[0]["db"])+1);
                 $bps->bindParam(":json", json_encode($data));
                 $bps->execute();
             }
