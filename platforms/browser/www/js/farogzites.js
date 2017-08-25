@@ -689,7 +689,7 @@ function step18() {
             data: fa,
             contentType: "application/json; charset=utf-8",
             dataType: "json",
-            success: function(msg) {
+            success: function(data) {
                 console.log(data);
             }
         });
