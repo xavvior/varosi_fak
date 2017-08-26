@@ -811,7 +811,9 @@ function initFaFelvitel() {
     $("input[name='utcanev']").val(fa.utcanev);
 }
 myApp.onPageBeforeInit('farogzites', function (page) {
+    myApp.showPreloader('Fák listájának letöltése...');
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=Faklista", function (data) {
+        myApp.hidePreloader();
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
         items.push("<option value='0'>Nem tudom eldönteni</option>");

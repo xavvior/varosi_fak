@@ -98,7 +98,9 @@ myApp.onPageBeforeAnimation('login', function (page) {
 });
 var utcanevek = new Array();
 myApp.onPageInit('login', function (page) {
+    myApp.showPreloader('Utcák betöltése...');
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function (data) {
+        myApp.hidePreloader();
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
         $.each(data, function (key, val) {
