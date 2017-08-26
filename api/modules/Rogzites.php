@@ -29,7 +29,7 @@ class Rogzites extends BaseModule
                 $data["status"] = 1;
                 $ctime = time();
                 if (isset($_GET["bekuld"])) {
-
+                    if($_GET["bekuld"]=="piszkozat")
                     $image1B64 = $input["image1b64"];
                     $image2B64 = $input["image2b64"];
                     unset($input["image1b64"]);
@@ -43,7 +43,7 @@ class Rogzites extends BaseModule
                         $darab = "0" . $darab;
                     }
                     $tdb = Database::$db;
-                    $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`, `image1`, `image2`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json, :image1, :image2)");
+                    $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json)");
                     $bps->bindParam(":neptun", $input["neptun"]);
                     $bps->bindParam(":szektor", $input["szektor"]);
                     $bps->bindParam(":utca", $input["utca"]);
@@ -51,39 +51,40 @@ class Rogzites extends BaseModule
                     $bps->bindParam(":created", $ctime);
                     $bps->bindParam(":fid", $darab);
                     $bps->bindParam(":json", $json);
-                    $bps->bindParam(":image1", $image1B64);
-                    $bps->bindParam(":image2", $image2B64);
                     $bps->execute();
                     $data["sorszam"] = $input["szektor"] . $input["utca"] . $darab;
 
-                    $this->base64_to_jpeg($data["sorszam"], 1, $image1B64);
-                    $this->base64_to_jpeg($data["sorszam"], 2, $image2B64);
+                    $k1 = $this->base64_to_jpeg($data["sorszam"], 1, $input["felev"], $image1B64);
+                    $k2 = $this->base64_to_jpeg($data["sorszam"], 2, $input["felev"], $image2B64);
+
+                    $tdb = Database::$db;
+                    $bps = $tdb->prepare("UPDATE `fa_rogzitesek` SET image1 = :image1, image2 = :image2 WHERE szektor_id=:szektor_id AND utca_id=:utca_id AND felev=:felev AND fa_egyedi_id=:fid");
+                    $bps->bindParam(":szektor_id", $input["szektor"]);
+                    $bps->bindParam(":utca_id", $input["utca"]);
+                    $bps->bindParam(":fid", $darab);
+                    $bps->bindParam(":image1", $k1 != false ? $k1 : null);
+                    $bps->bindParam(":image2", $k2 != false ? $k2 : null);
+                    $bps->execute();
                 }
             }
         }
         print json_encode($data);
-        /*$dataset = array();
-        $tdb = Database::$db;
-        $bps = $tdb->prepare("UPDATE `users` SET nev = :nev, email = :email WHERE neptun=:neptun");
-        $bps->bindParam(":nev", $name);
-        $bps->bindParam(":email", $email);
-        $bps->bindParam(":neptun", $neptun);
-        $bps->execute();
-
-        //INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_fajta`) VALUES ('K7R960', '21', '002', '2017-2018/1', '123')
-        print json_encode($dataset, JSON_PRETTY_PRINT);
-        return;
-        */
     }
 
-    private function base64_to_jpeg($sorszam, $iid, $base64_string) {
-        $fname = "images/".$sorszam."_".$iid.".jpeg";
+    private function base64_to_jpeg($sorszam, $iid, $felev, $base64_string)
+    {
+        if (!is_dir('images/'.$felev)) {
+            mkdir('images/'.$felev, 0777, true);
+        }
+        $fname = "images/".$felev."/" . $sorszam . "_" . $iid . ".jpg";
         @unlink($fname);
-        if(!empty($base64_string) && $base64_string != null) {
+        if (!empty($base64_string) && $base64_string != null) {
             $ifp = fopen($fname, 'wb');
             $data = explode(',', $base64_string);
             fwrite($ifp, base64_decode($data[1]));
             fclose($ifp);
+            return $fname;
         }
+        return false;
     }
 }

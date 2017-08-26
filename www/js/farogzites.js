@@ -710,12 +710,44 @@ function step18() {
     });
 
     $("#readyAndPiszkozat").on("click", function () {
-        console.log(fa);
-        myApp.alert("Ez még sajnos nincs kész! :( ", "Piszkozat gomb");
+        myApp.showPreloader('Fa adatlap+képek feltöltése és mentés piszkozatként... Kérlek várj!');
+        $.ajax({
+            type: "POST",
+            url: "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld=piszkozat",
+            data: JSON.stringify(fa),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function (data1) {
+                //data1.status, data1.sorszam
+                myApp.hidePreloader();
+                if (data1.status == 1) {
+                    myApp.hidePreloader();
+                    myApp.alert("A fa piszkozatja sikeresen elkészült. A fa azonosítója " + data1.sorszam + " lesz majd!", "Sikeres művelet!", function () {
+                        mainView.router.loadPage('nyitolap.html');
+                        myApp.showPreloader('Töltés...');
+                        setTimeout(function(){
+                            mainView.router.reloadPage("farogzites.html");
+                            myApp.hidePreloader();
+                        }, 1000);
+                    });
+                } else if (data1.status == 2) {
+                    myApp.alert(data1.message, "Sikertelen művelet");
+                } else {
+                    myApp.alert(data1.message, "Authentikációs hiba!", function () {
+                        logout();
+                    });
+                }
+            },
+            error: function (msg) {
+                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!'+JSON.stringify(msg), 'Váratlan hiba');
+                myApp.hidePreloader();
+            },
+            always: function () {
+            }
+        });
     });
     $("#readyAndSend").on("click", function () {
         myApp.showPreloader('Fa adatlap+képek feltöltése... Kérlek várj!');
-
         $.ajax({
             type: "POST",
             url: "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld",
@@ -734,7 +766,7 @@ function step18() {
                     myApp.alert(data1.message, "Sikertelen művelet");
                 } else {
                     myApp.alert(data1.message, "Authentikációs hiba!", function () {
-                        logout()
+                        logout();
                     });
                 }
             },
