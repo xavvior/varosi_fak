@@ -70,6 +70,9 @@ function gpsSpecify() {
             enableHighAccuracy: true
         });
 }
+/**
+ * Fa típusa + faj meghatározása
+ */
 function step1() {
     $('input[type=radio][name=tipus]').change(function () {
         fa.tipus = $('input[name=tipus]:checked').val();
@@ -121,6 +124,9 @@ function step1() {
         }
     });
 }
+/**
+ * Geolokációs adatok meghatározása
+ */
 function step2() {
     $("input[name='hazszam']").focus();
     $("input[name='hazszam']").on("change", function () {
@@ -172,52 +178,55 @@ function step2() {
         });
     });
 }
-function toDataUrl(url, callback) {
-    var xhr = new XMLHttpRequest();
-    xhr.responseType = 'blob';
-    xhr.onload = function () {
-        var reader = new FileReader();
-        reader.onloadend = function () {
-            callback(reader.result);
-        };
-        reader.readAsDataURL(xhr.response);
-    };
-    xhr.open('GET', url);
-    xhr.send();
-}
-function step3_kepek() {
-    if (fa.image1) {
-        $("#picture1").html("<IMG id='myImage1' height='100%' width='100%'>");
-        var image1 = document.getElementById('myImage1');
-        image1.src = fa.image1;
-        toDataUrl(fa.image1, function (data) {
-            fa.image1b64 = data;
-        });
-    } else {
-        $("#picture1").html('<span class="glyphicon glyphicon-camera camicon"></span>');
-        fa.image1b64 = null;
-    }
-    if (fa.image2) {
-        $("#picture2").html("<IMG id='myImage2' height='100%' width='100%'>");
-        var image2 = document.getElementById('myImage2');
-        image2.src = fa.image2;
-        toDataUrl(fa.image1, function (data) {
-            fa.image2b64 = data;
-        });
-    } else {
-        $("#picture2").html('<span class="glyphicon glyphicon-camera camicon"></span>');
-        fa.image2b64 = null;
-    }
-    if (image1 || device.platform.toLowerCase() != "android") {
-        $("#nextSlideButton_3").show();
-    } else {
-        $("#nextSlideButton_3").hide();
-    }
-}
+/**
+ * Fényképek a fáról
+ */
 function step3() {
+    function toDataUrl(url, callback) {
+        var xhr = new XMLHttpRequest();
+        xhr.responseType = 'blob';
+        xhr.onload = function () {
+            var reader = new FileReader();
+            reader.onloadend = function () {
+                callback(reader.result);
+            };
+            reader.readAsDataURL(xhr.response);
+        };
+        xhr.open('GET', url);
+        xhr.send();
+    }
+
+    function step3_kepek() {
+        if (fa.image1) {
+            $("#picture1").html("<IMG id='myImage1' height='100%' width='100%'>");
+            var image1 = document.getElementById('myImage1');
+            image1.src = fa.image1;
+            toDataUrl(fa.image1, function (data) {
+                fa.image1b64 = data;
+            });
+        } else {
+            $("#picture1").html('<span class="glyphicon glyphicon-camera camicon"></span>');
+            fa.image1b64 = null;
+        }
+        if (fa.image2) {
+            $("#picture2").html("<IMG id='myImage2' height='100%' width='100%'>");
+            var image2 = document.getElementById('myImage2');
+            image2.src = fa.image2;
+            toDataUrl(fa.image1, function (data) {
+                fa.image2b64 = data;
+            });
+        } else {
+            $("#picture2").html('<span class="glyphicon glyphicon-camera camicon"></span>');
+            fa.image2b64 = null;
+        }
+        if (image1 || device.platform.toLowerCase() != "android") {
+            $("#nextSlideButton_3").show();
+        } else {
+            $("#nextSlideButton_3").hide();
+        }
+    }
+
     step3_kepek();
-
-
     $("#GPSPontositStop").attr('class', 'button button-big button-fill color-red');
     $("#GPSPontositStop").html("Pozícionálás megszakítása");
     $("#GPSPontositStop").prop('disabled', false);
@@ -233,7 +242,7 @@ function step3() {
         nextPage();
     });
     var cameraOptions = {
-        quality: 50,
+        quality: 80,
         allowEdit: false,
         targetWidth: 1080,
         targetHeight: 1920,
@@ -275,7 +284,7 @@ function step3() {
     });
 }
 /**
- * Korona állapotának besorolása
+ * Korona állapota (nincs, súlyosan sérült, menthető, sérült, enyhén sérült, ép)
  */
 function step4() {
     $('input[type=radio][name=korona_allapota]').off().on("change", function () {
@@ -284,7 +293,7 @@ function step4() {
     });
 }
 /**
- * Korona forma meghatározása
+ * Korona forma (Ellipszoid, gömb, kúp...)
  */
 function step5() {
     $('input[type=radio][name=koronaforma]').off().on("change", function () {
@@ -310,6 +319,9 @@ function step5() {
         nextPage();
     });
 }
+/**
+ * Koronával kapcsolatos adatok (átmérő, hiány, fény)
+ */
 function step6() {
     $('input[name=koronaatmero]').focus();
     $('input[name=koronaatmero]').off().on("change", function () {
@@ -342,7 +354,7 @@ function step6() {
     });
 }
 /**
- * Koronában...
+ * Koronában található (száraz ág, száraz vázág ...)
  */
 function step7() {
     $("#nextSlideButton_7").on("click", function () {
@@ -356,7 +368,7 @@ function step7() {
     });
 }
 /**
- * Koronáalapnál...
+ * Koronáalapban található (korhadás, odú, sérülés..)
  */
 function step8() {
     $("#nextSlideButton_8").on("click", function () {
@@ -369,6 +381,9 @@ function step8() {
         nextPage();
     });
 }
+/**
+ * Törzs állapota (nincs, súlyosan sérült, menthető, sérült, enyhén sérült, ép)
+ */
 function step9() {
     $('input[type=radio][name=torzs_allapota]').off().on("change", function () {
         fa.torzsAllapota = $('input[name=torzs_allapota]:checked').val();
@@ -376,7 +391,7 @@ function step9() {
     });
 }
 /**
- * Törzs adatok
+ * Törzsek száma, méretei, magassága, kerülete alul
  */
 function step10() {
     function shadow_showNextbutton() {
@@ -431,6 +446,9 @@ function step10() {
         nextPage();
     });
 }
+/**
+ * Törzsön (korhadás, odú, sérülés, sarj), Gyökérnyakon (Korhadás, Odú, Sérülés, Sarj)
+ */
 function step11() {
     $("#nextSlideButton_11").on("click", function () {
         var toMasking = [];
@@ -450,6 +468,9 @@ function step11() {
         nextPage();
     });
 }
+/**
+ * Fára jellemzőek (Ifjított, tőtőál ágas, alánőtt, külpontos, dőlt törzs, borostyán, fagyöngy, ránőtt
+ */
 function step12() {
     $("#nextSlideButton_12").on("click", function () {
         var toMasking = [];
@@ -461,6 +482,9 @@ function step12() {
         nextPage();
     });
 }
+/**
+ * Fa helyének anyaga, fa helyének mérete, örökzöld, rendszeres növényvédelem, veszélyeztetett épületek
+ */
 function step13() {
     function villamkerdes1() {
         myApp.modal({
@@ -580,6 +604,9 @@ function step13() {
         checkIsStep14();
     });
 }
+/**
+ * Favédelem (Nincs, Támrúd, Rács, Keret, Kerítés stb)
+ */
 function step14() {
     $('input[type=radio][name=favedelem]').off().on("change", function () {
         fa.favedelem = $('input[name=favedelem]:checked').val();
@@ -628,6 +655,9 @@ function step14() {
         }
     });
 }
+/**
+ * Közművek (Elektromos közvilágítás, szabad légvezeték, gaz, távközlés, Kresz stb)
+ */
 function step15() {
     $("#nextSlideButton_15").on("click", function () {
         var toMasking = [];
@@ -639,12 +669,18 @@ function step15() {
         nextPage();
     });
 }
+/**
+ * Gyökér állapota (nincs, súlyosan sérült stb)
+ */
 function step16() {
     $('input[type=radio][name=gyoker_allapota]').off().on("change", function () {
         fa.gyokerAllapota = $('input[name=gyoker_allapota]:checked').val();
         nextPage();
     });
 }
+/**
+ * Fa magassága, fa állapota (Elhanyagolt, Súlyos ápolási hiányosságok, ápolt)
+ */
 function step17() {
     $("input[name='magassag']").focus();
     $("input[name='magassag']").off().on("change", function () {
@@ -660,6 +696,9 @@ function step17() {
         nextPage();
     });
 }
+/**
+ * Javasolt munkák, piszkozat, beküldés
+ */
 function step18() {
     $(".javmunka").on("click", function () {
         var toMasking = [];
@@ -688,8 +727,8 @@ function step18() {
                 myApp.hidePreloader();
                 if (data1.status == 1) {
                     myApp.hidePreloader();
-                    myApp.alert("A fa adatlapja sikeresen elkészült. A fa azonosítója " + data.sorszam + " lett!", "Sikeres feltöltés!", function () {
-                        mainView.router.reloadPage();
+                    myApp.alert("A fa adatlapja sikeresen elkészült. A fa azonosítója " + data1.sorszam + " lett!", "Sikeres feltöltés!", function () {
+                        mainView.router.reloadPage("farogzites.html");
                     });
                 } else if (data1.status == 2) {
                     myApp.alert(data1.message, "Sikertelen művelet");
