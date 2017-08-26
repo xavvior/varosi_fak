@@ -3,13 +3,26 @@ var watchID, fa, map, marker, circle, pontos = false;
 var farogzitVerem = [1];
 function nextPage(nextPage) {
     nextPage = typeof nextPage !== 'undefined' ? nextPage : null;
-    $("#step_" + farogzitVerem[farogzitVerem.length - 1]).hide(function () {
+
+    var currentPage = farogzitVerem[farogzitVerem.length - 1];
+    if(fa.tipus == 2){
+        switch(currentPage){
+            case 3:
+                nextPage(10);
+                break;
+            case 10:
+                nextPage(17);
+                break;
+        }
+    }
+
+    $("#step_" + currentPage).hide(function () {
         if (nextPage) {
             farogzitVerem.push(nextPage);
             $("#step_" + nextPage).show();
             eval("step" + nextPage + "();");
         } else {
-            farogzitVerem.push(farogzitVerem[farogzitVerem.length - 1] + 1);
+            farogzitVerem.push(currentPage + 1);
             $("#step_" + farogzitVerem[farogzitVerem.length - 1]).show();
             eval("step" + farogzitVerem[farogzitVerem.length - 1] + "();");
         }
@@ -488,54 +501,6 @@ function step12() {
 function step13() {
     function villamkerdes1() {
         myApp.modal({
-            title: 'Villámkérdések 1/3',
-            text: 'Kérdés: Ez egy örökzöld fa?',
-            verticalButtons: true,
-            buttons: [
-                {
-                    text: 'Igen',
-                    onClick: function () {
-                        fa.orokzold = true;
-                        villamkerdes2();
-                    }
-                },
-                {
-                    text: 'Nem',
-                    onClick: function () {
-                        fa.orokzold = false;
-                        villamkerdes2();
-                    }
-                }
-            ]
-        });
-    }
-
-    function villamkerdes2() {
-        myApp.modal({
-            title: 'Villámkérdések 2/3',
-            text: 'Kérdés: Igényel rendszeres növényvédelmet?',
-            verticalButtons: true,
-            buttons: [
-                {
-                    text: 'Igen',
-                    onClick: function () {
-                        fa.rendszeresNovenyvedelmetIgenyel = true;
-                        villamkerdes3();
-                    }
-                },
-                {
-                    text: 'Nem',
-                    onClick: function () {
-                        fa.rendszeresNovenyvedelmetIgenyel = false;
-                        villamkerdes3();
-                    }
-                }
-            ]
-        });
-    }
-
-    function villamkerdes3() {
-        myApp.modal({
             title: 'Villámkérdések 3/3',
             text: 'Kérdés: Van veszélyeztetett épület a fa közelében?',
             verticalButtons: true,
@@ -670,18 +635,9 @@ function step15() {
     });
 }
 /**
- * Gyökér állapota (nincs, súlyosan sérült stb)
- */
-function step16() {
-    $('input[type=radio][name=gyoker_allapota]').off().on("change", function () {
-        fa.gyokerAllapota = $('input[name=gyoker_allapota]:checked').val();
-        nextPage();
-    });
-}
-/**
  * Fa magassága, fa állapota (Elhanyagolt, Súlyos ápolási hiányosságok, ápolt)
  */
-function step17() {
+function step16() {
     $("input[name='magassag']").focus();
     $("input[name='magassag']").off().on("change", function () {
         fa.magassag = $("input[name='magassag']").val();
@@ -699,7 +655,7 @@ function step17() {
 /**
  * Javasolt munkák, piszkozat, beküldés
  */
-function step18() {
+function step17() {
     $(".javmunka").on("click", function () {
         var toMasking = [];
         $('input[name=kozmuvek]:checked').each(function () {
@@ -833,13 +789,10 @@ function initFaFelvitel() {
         faHelyJellemzoEgyeb: null,
         faHelyMeret: null,
         faHelyJellemzoFaveremracsAtmero: null,
-        orokzold: null,
-        rendszeresNovenyvedelmetIgenyel: null,
         kozeliEpulet: null,
         favedelem: null,
         favedelemEgyeb: null,
         kozmuvek: null,
-        gyokerAllapota: null,
         faAllapota: null,
         ajanlott: null
     };
