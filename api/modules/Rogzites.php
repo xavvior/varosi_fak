@@ -51,8 +51,8 @@ class Rogzites extends BaseModule
                     $bps->bindParam(":created", $ctime);
                     $bps->bindParam(":fid", $darab);
                     $bps->bindParam(":json", $json);
-                    $bps->bindParam(":image1", $input["image1b64"]);
-                    $bps->bindParam(":image2", $input["image2b64"]);
+                    $bps->bindParam(":image1", $image1B64);
+                    $bps->bindParam(":image2", $image2B64);
                     $bps->execute();
                     $data["sorszam"] = $input["szektor"].$input["utca"].$darab;
                 }

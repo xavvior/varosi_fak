@@ -1,13 +1,6 @@
 var fak = new Array();
-var watchID;
-var currentStep = 1;
-var fa;
-var map;
-var marker;
-var circle;
-var pontos = false;
+var watchID, fa, map, marker, circle, pontos = false;
 var farogzitVerem = [1];
-
 function nextPage(nextPage) {
     nextPage = typeof nextPage !== 'undefined' ? nextPage : null;
     $("#step_" + farogzitVerem[farogzitVerem.length - 1]).hide(function () {
@@ -23,8 +16,6 @@ function nextPage(nextPage) {
 
     });
 }
-
-
 function onSuccess(position) {
     if (Math.round(position.coords.accuracy * 100) / 100 <= 6 && Math.round(position.coords.accuracy * 100) / 100 < Math.round(fa.acc * 100) / 100) {
         fa.timestamp = position.timestamp;
@@ -69,11 +60,9 @@ function onSuccess(position) {
 
     }
 }
-
 function onError(error) {
     console.log('code: ' + error.code + '\n' + error.message + '\n', "");
 }
-
 function gpsSpecify() {
     watchID = navigator.geolocation.watchPosition(onSuccess, onError,
         {
@@ -81,7 +70,6 @@ function gpsSpecify() {
             enableHighAccuracy: true
         });
 }
-
 function step1() {
     $('input[type=radio][name=tipus]').change(function () {
         fa.tipus = $('input[name=tipus]:checked').val();
@@ -133,7 +121,6 @@ function step1() {
         }
     });
 }
-
 function step2() {
     $("input[name='hazszam']").focus();
     $("input[name='hazszam']").on("change", function () {
@@ -185,14 +172,12 @@ function step2() {
         });
     });
 }
-
-
 function toDataUrl(url, callback) {
     var xhr = new XMLHttpRequest();
     xhr.responseType = 'blob';
-    xhr.onload = function() {
+    xhr.onload = function () {
         var reader = new FileReader();
-        reader.onloadend = function() {
+        reader.onloadend = function () {
             callback(reader.result);
         };
         reader.readAsDataURL(xhr.response);
@@ -200,14 +185,13 @@ function toDataUrl(url, callback) {
     xhr.open('GET', url);
     xhr.send();
 }
-
 function step3_kepek() {
     if (fa.image1) {
         $("#picture1").html("<IMG id='myImage1' height='100%' width='100%'>");
         var image1 = document.getElementById('myImage1');
         image1.src = fa.image1;
-        toDataUrl(fa.image1, function(data){
-           fa.image1b64 = data;
+        toDataUrl(fa.image1, function (data) {
+            fa.image1b64 = data;
         });
     } else {
         $("#picture1").html('<span class="glyphicon glyphicon-camera camicon"></span>');
@@ -217,7 +201,7 @@ function step3_kepek() {
         $("#picture2").html("<IMG id='myImage2' height='100%' width='100%'>");
         var image2 = document.getElementById('myImage2');
         image2.src = fa.image2;
-        toDataUrl(fa.image1, function(data){
+        toDataUrl(fa.image1, function (data) {
             fa.image2b64 = data;
         });
     } else {
@@ -290,7 +274,6 @@ function step3() {
         }
     });
 }
-
 /**
  * Korona állapotának besorolása
  */
@@ -300,7 +283,6 @@ function step4() {
         nextPage();
     });
 }
-
 /**
  * Korona forma meghatározása
  */
@@ -328,7 +310,6 @@ function step5() {
         nextPage();
     });
 }
-
 function step6() {
     $('input[name=koronaatmero]').focus();
     $('input[name=koronaatmero]').off().on("change", function () {
@@ -360,7 +341,6 @@ function step6() {
         nextPage();
     });
 }
-
 /**
  * Koronában...
  */
@@ -375,7 +355,6 @@ function step7() {
         nextPage();
     });
 }
-
 /**
  * Koronáalapnál...
  */
@@ -390,21 +369,19 @@ function step8() {
         nextPage();
     });
 }
-
 function step9() {
     $('input[type=radio][name=torzs_allapota]').off().on("change", function () {
         fa.torzsAllapota = $('input[name=torzs_allapota]:checked').val();
         nextPage();
     });
 }
-
 /**
  * Törzs adatok
  */
 function step10() {
     function shadow_showNextbutton() {
         var kitoltottek = (fa.torzs1Kerulet && fa.torzs1Kerulet.length > 0 ? 1 : 0) + (fa.torzs2Kerulet && fa.torzs2Kerulet.length > 0 ? 1 : 0) + (fa.torzs3Kerulet && fa.torzs3Kerulet.length > 0 ? 1 : 0);
-        if (fa.torzsSzama && fa.torzsSzama>0 && kitoltottek >= fa.torzsSzama && fa.torzsAlul && fa.torzsAlul.length > 0 && fa.torzsMagassag && fa.torzsMagassag.length > 0) {
+        if (fa.torzsSzama && fa.torzsSzama > 0 && kitoltottek >= fa.torzsSzama && fa.torzsAlul && fa.torzsAlul.length > 0 && fa.torzsMagassag && fa.torzsMagassag.length > 0) {
             $("#nextSlideButton_9").show();
         } else {
             $("#nextSlideButton_9").hide();
@@ -454,7 +431,6 @@ function step10() {
         nextPage();
     });
 }
-
 function step11() {
     $("#nextSlideButton_11").on("click", function () {
         var toMasking = [];
@@ -474,7 +450,6 @@ function step11() {
         nextPage();
     });
 }
-
 function step12() {
     $("#nextSlideButton_12").on("click", function () {
         var toMasking = [];
@@ -486,7 +461,6 @@ function step12() {
         nextPage();
     });
 }
-
 function step13() {
     function villamkerdes1() {
         myApp.modal({
@@ -606,7 +580,6 @@ function step13() {
         checkIsStep14();
     });
 }
-
 function step14() {
     $('input[type=radio][name=favedelem]').off().on("change", function () {
         fa.favedelem = $('input[name=favedelem]:checked').val();
@@ -655,7 +628,6 @@ function step14() {
         }
     });
 }
-
 function step15() {
     $("#nextSlideButton_15").on("click", function () {
         var toMasking = [];
@@ -667,14 +639,12 @@ function step15() {
         nextPage();
     });
 }
-
 function step16() {
     $('input[type=radio][name=gyoker_allapota]').off().on("change", function () {
         fa.gyokerAllapota = $('input[name=gyoker_allapota]:checked').val();
         nextPage();
     });
 }
-
 function step17() {
     $("input[name='magassag']").focus();
     $("input[name='magassag']").off().on("change", function () {
@@ -690,7 +660,6 @@ function step17() {
         nextPage();
     });
 }
-
 function step18() {
     $(".javmunka").on("click", function () {
         var toMasking = [];
@@ -706,7 +675,7 @@ function step18() {
         myApp.alert("Ez még sajnos nincs kész! :( ", "Piszkozat gomb");
     });
     $("#readyAndSend").on("click", function () {
-        myApp.showPreloader('Fa adatlap feltöltése...');
+        myApp.showPreloader('Fa adatlap+képek feltöltése... Kérlek várj!');
 
         $.ajax({
             type: "POST",
@@ -714,50 +683,32 @@ function step18() {
             data: JSON.stringify(fa),
             contentType: "application/json; charset=utf-8",
             dataType: "json",
-            success: function(data1) {
+            success: function (data1) {
                 //data1.status, data1.sorszam
                 myApp.hidePreloader();
-                if(data1.status == 1){
+                if (data1.status == 1) {
                     myApp.hidePreloader();
-                    myApp.alert(data1.message, "Sikeres feltöltés!");
-                }else if(data1.status == 2){
+                    myApp.alert("A fa adatlapja sikeresen elkészült. A fa azonosítója " + data.sorszam + " lett!", "Sikeres feltöltés!", function () {
+                        mainView.router.reloadPage();
+                    });
+                } else if (data1.status == 2) {
                     myApp.alert(data1.message, "Sikertelen művelet");
-                }else{
-                    myApp.alert(data1.message, "Authentikációs hiba!", function(){logout()});
+                } else {
+                    myApp.alert(data1.message, "Authentikációs hiba!", function () {
+                        logout()
+                    });
                 }
             },
-            error: function(msg) {
-                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!','Váratlan hiba');
+            error: function (msg) {
+                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!', 'Váratlan hiba');
                 myApp.hidePreloader();
             },
-            always: function(){
+            always: function () {
             }
         });
     });
 }
-
-myApp.onPageBeforeInit('farogzites', function (page) {
-    $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=Faklista", function (data) {
-        var items = [];
-        items.push("<option selected disabled>Kérlek válassz</option>");
-        items.push("<option value='0'>Nem tudom eldönteni</option>");
-        fak[0] = {
-            megjegyzes: "A faj meghatározásához segítséget kérsz. Minden más adatot tölts ki, illetve küldj be a fáról képeket is!\nA segítők a kitöltött fa-adatlap alapján meghatározzák majd a fa pontos faját és véglegesíteni fogják a felvitelt!\nNagyon fontos, hogy csak azzal foglalkoznak a segítők, amiknél már csak a faj meghatározása hiányzik!",
-            kepek: null
-        };
-        $.each(data, function (key, val) {
-            items.push("<optgroup label='" + val.kategoria + "'>");
-            $.each(val.fajok, function (key_faj, val_faj) {
-                fak[val_faj.id] = val_faj;
-                items.push("<option value='" + val_faj.id + "'>" + val_faj.magyar + " / " + val_faj.latin + "</option>");
-            });
-            items.push("</optgroup>");
-        });
-        $("#neve").html(items.join(""));
-    });
-});
-
-myApp.onPageBeforeAnimation('farogzites', function (page) {
+function initFaFelvitel() {
     currentPage = "farogzites";
     $("#map-canvas").height($("body").height() / 100 * 50);
     $("#map-canvas").html("");
@@ -779,7 +730,7 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
         lng: null,
         acc: 9999999999,
         timestamp: null,
-        image1: "img/hdpi.png",
+        image1: null,
         image2: null,
         image1b64: null,
         image2b64: null,
@@ -819,5 +770,28 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
     };
 
     $("input[name='utcanev']").val(fa.utcanev);
+}
+myApp.onPageBeforeInit('farogzites', function (page) {
+    $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=Faklista", function (data) {
+        var items = [];
+        items.push("<option selected disabled>Kérlek válassz</option>");
+        items.push("<option value='0'>Nem tudom eldönteni</option>");
+        fak[0] = {
+            megjegyzes: "A faj meghatározásához segítséget kérsz. Minden más adatot tölts ki, illetve küldj be a fáról képeket is!\nA segítők a kitöltött fa-adatlap alapján meghatározzák majd a fa pontos faját és véglegesíteni fogják a felvitelt!\nNagyon fontos, hogy csak azzal foglalkoznak a segítők, amiknél már csak a faj meghatározása hiányzik!",
+            kepek: null
+        };
+        $.each(data, function (key, val) {
+            items.push("<optgroup label='" + val.kategoria + "'>");
+            $.each(val.fajok, function (key_faj, val_faj) {
+                fak[val_faj.id] = val_faj;
+                items.push("<option value='" + val_faj.id + "'>" + val_faj.magyar + " / " + val_faj.latin + "</option>");
+            });
+            items.push("</optgroup>");
+        });
+        $("#neve").html(items.join(""));
+    });
+});
+myApp.onPageBeforeAnimation('farogzites', function (page) {
+    initFaFelvitel();
     step1();
 });
