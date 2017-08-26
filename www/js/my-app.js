@@ -123,8 +123,8 @@ myApp.onPageInit('login', function (page) {
         '</ul>' +
         '';
     $("#left-block").html(sidebar);
-
     $("#loginForm").submit(function (event) {
+        myApp.showPreloader('Bejelentkezés...');
         $('#loginButton').attr('disabled', 'disabled');
         event.preventDefault();
         var data = $("#loginForm").serialize();
@@ -133,6 +133,7 @@ myApp.onPageInit('login', function (page) {
         var posting = $.post(url, data);
 
         posting.done(function (data) {
+            myApp.hidePreloader();
             if (data.code == 0) {
                 $('#loginButton').removeAttr('disabled');
                 myApp.alert(data.modal.text, data.modal.title);

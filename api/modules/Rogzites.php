@@ -37,7 +37,7 @@ class Rogzites extends BaseModule
                         $darab = "0".$darab;
                     }
                     $tdb = Database::$db;
-                    $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json)");
+                    $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`, `image1`, `image2`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json, :image1, :image2)");
                     $bps->bindParam(":neptun", $input["neptun"]);
                     $bps->bindParam(":szektor", $input["szektor"]);
                     $bps->bindParam(":utca", $input["utca"]);
@@ -45,6 +45,8 @@ class Rogzites extends BaseModule
                     $bps->bindParam(":created", $ctime);
                     $bps->bindParam(":fid", $darab);
                     $bps->bindParam(":json", $json);
+                    $bps->bindParam(":image1", $input["image1b64"]);
+                    $bps->bindParam(":image2", $input["image2b64"]);
                     $bps->execute();
                     $data["sorszam"] = $input["szektor"].$input["utca"].$darab;
                 }

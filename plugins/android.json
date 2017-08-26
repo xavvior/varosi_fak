@@ -7,7 +7,13 @@
         "files": {}
     },
     "installed_plugins": {
-        "cordova-plugin-whitelist": {
+        "cordova-plugin-camera": {
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
+        },
+        "cordova-plugin-compat": {
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
+        },
+        "cordova-plugin-device": {
             "PACKAGE_NAME": "cloud.irinyi.varosifak"
         },
         "cordova-plugin-geolocation": {
@@ -16,16 +22,10 @@
         "cordova-plugin-statusbar": {
             "PACKAGE_NAME": "cloud.irinyi.varosifak"
         },
+        "cordova-plugin-whitelist": {
+            "PACKAGE_NAME": "cloud.irinyi.varosifak"
+        },
         "cordova.plugins.diagnostic": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
-        },
-        "cordova-plugin-compat": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
-        },
-        "cordova-plugin-camera": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
-        },
-        "cordova-plugin-device": {
             "PACKAGE_NAME": "cloud.irinyi.varosifak"
         }
     },

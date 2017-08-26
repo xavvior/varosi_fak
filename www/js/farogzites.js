@@ -186,20 +186,43 @@ function step2() {
     });
 }
 
+
+function toDataUrl(url, callback) {
+    var xhr = new XMLHttpRequest();
+    xhr.responseType = 'blob';
+    xhr.onload = function() {
+        var reader = new FileReader();
+        reader.onloadend = function() {
+            callback(reader.result);
+        };
+        reader.readAsDataURL(xhr.response);
+    };
+    xhr.open('GET', url);
+    xhr.send();
+}
+
 function step3_kepek() {
     if (fa.image1) {
         $("#picture1").html("<IMG id='myImage1' height='100%' width='100%'>");
         var image1 = document.getElementById('myImage1');
         image1.src = fa.image1;
+        toDataUrl(fa.image1, function(data){
+           fa.image1b64 = data;
+        });
     } else {
         $("#picture1").html('<span class="glyphicon glyphicon-camera camicon"></span>');
+        fa.image1b64 = null;
     }
     if (fa.image2) {
         $("#picture2").html("<IMG id='myImage2' height='100%' width='100%'>");
         var image2 = document.getElementById('myImage2');
         image2.src = fa.image2;
+        toDataUrl(fa.image1, function(data){
+            fa.image2b64 = data;
+        });
     } else {
         $("#picture2").html('<span class="glyphicon glyphicon-camera camicon"></span>');
+        fa.image2b64 = null;
     }
     if (image1 || device.platform.toLowerCase() != "android") {
         $("#nextSlideButton_3").show();
@@ -764,8 +787,10 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
         lng: null,
         acc: 9999999999,
         timestamp: null,
-        image1: null,
+        image1: "img/hdpi.png",
         image2: null,
+        image1b64: null,
+        image2b64: null,
         magassag: null,
         koronaAllapota: null,
         koronaForma: null,

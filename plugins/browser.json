@@ -7,26 +7,26 @@
         "files": {}
     },
     "installed_plugins": {
-        "cordova-plugin-whitelist": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
-        },
-        "cordova-plugin-geolocation": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
-        },
-        "cordova-plugin-statusbar": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
-        },
-        "cordova.plugins.diagnostic": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
+        "cordova-plugin-camera": {
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
         },
         "cordova-plugin-compat": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
-        },
-        "cordova-plugin-camera": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
         },
         "cordova-plugin-device": {
-            "PACKAGE_NAME": "cloud.irinyi.varosifak"
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
+        },
+        "cordova-plugin-geolocation": {
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
+        },
+        "cordova-plugin-statusbar": {
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
+        },
+        "cordova-plugin-whitelist": {
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
+        },
+        "cordova.plugins.diagnostic": {
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
         }
     },
     "dependent_plugins": {}
