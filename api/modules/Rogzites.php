@@ -49,7 +49,7 @@ class Rogzites extends BaseModule
                     $bps->bindParam(":szektor", $input["szektor"]);
                     $bps->bindParam(":utca", $input["utca"]);
                     $bps->bindParam(":felev", $input["felev"]);
-                    $bps->bindParam(":piszkozat", $bekuld == "piszkozat" ? 1:0);
+                    $bps->bindParam(":piszkozat", ($bekuld == "piszkozat" ? 1:0));
                     $bps->bindParam(":created", $ctime);
                     $bps->bindParam(":fid", $darab);
                     $bps->bindParam(":json", $json);
