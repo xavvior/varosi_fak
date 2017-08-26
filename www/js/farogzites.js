@@ -683,22 +683,43 @@ function step18() {
         myApp.alert("Ez még sajnos nincs kész! :( ", "Piszkozat gomb");
     });
     $("#readyAndSend").on("click", function () {
+        myApp.showPreloader('Fa adatlap feltöltése...');
+
         $.ajax({
             type: "POST",
             url: "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld",
             data: JSON.stringify(fa),
             contentType: "application/json; charset=utf-8",
             dataType: "json",
-            success: function(data) {
-                console.log(data);
+            success: function(data1) {
+                //data1.status, data1.sorszam
+                myApp.hidePreloader();
+                if(data1.status == 1){
+                    myApp.hidePreloader();
+                    nextPage();
+                }else if(data1.status == 2){
+                    myApp.alert(data1.message, "Sikertelen művelet");
+                }else{
+                    myApp.alert(data1.message, "Authentikációs hiba!", function(){logout()});
+                }
             },
             error: function(msg) {
-                alert('error'+msg);
+                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!','Váratlan hiba');
+                myApp.hidePreloader();
+            },
+            always: function(){
             }
         });
     });
 }
 
+function step19(){
+
+}
+
+function imageUploader(){
+
+}
 
 myApp.onPageBeforeInit('farogzites', function (page) {
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=Faklista", function (data) {
