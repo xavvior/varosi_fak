@@ -58,14 +58,16 @@ class Rogzites extends BaseModule
 
                     $k1 = $this->base64_to_jpeg($data["sorszam"], 1, $input["felev"], $image1B64);
                     $k2 = $this->base64_to_jpeg($data["sorszam"], 2, $input["felev"], $image2B64);
+                    $k1 = $k1 != false ? $k1 : null;
+                    $k2 = $k2 != false ? $k2 : null;
 
                     $tdb = Database::$db;
                     $bps = $tdb->prepare("UPDATE `fa_rogzitesek` SET image1 = :image1, image2 = :image2 WHERE szektor_id=:szektor_id AND utca_id=:utca_id AND felev=:felev AND fa_egyedi_id=:fid");
                     $bps->bindParam(":szektor_id", $input["szektor"]);
                     $bps->bindParam(":utca_id", $input["utca"]);
                     $bps->bindParam(":fid", $darab);
-                    $bps->bindParam(":image1", $k1 != false ? $k1 : null);
-                    $bps->bindParam(":image2", $k2 != false ? $k2 : null);
+                    $bps->bindParam(":image1", $k1);
+                    $bps->bindParam(":image2", $k2);
                     $bps->execute();
                 }
             }
