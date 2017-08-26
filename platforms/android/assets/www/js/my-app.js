@@ -22,6 +22,7 @@ var authenticate = {
     neptun: null,
     szektor: null,
     utca: null,
+    utcanev: null,
     felev: null,
     felevStatus: false,
     felevInformaciok: null
@@ -95,12 +96,13 @@ function onDeviceReady() {
 myApp.onPageBeforeAnimation('login', function (page) {
     currentPage = "login";
 });
-
+var utcanevek = new Array();
 myApp.onPageInit('login', function (page) {
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=SzektorUtca", function (data) {
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
         $.each(data, function (key, val) {
+            utcanevek[val.szektor_kod +""+ val.utca_kod] = val.utca_nev;
             items.push("<option value='" + val.szektor_kod + "/" + val.utca_kod + "'>" + val.utca_nev + "</option>");
         });
         $("#szektorutca").html(items.join(""));
@@ -139,6 +141,7 @@ myApp.onPageInit('login', function (page) {
                 window.localStorage.setItem("neptun", data.neptun);
                 window.localStorage.setItem("szektor", data.szektor);
                 window.localStorage.setItem("utca", data.utca);
+                window.localStorage.setItem("utcanev", utcanevek[data.szektor + "" + data.utca]);
                 window.localStorage.setItem("felev", data.felev);
                 window.localStorage.setItem("felevStatus", data.felevStatus);
                 window.localStorage.setItem("felevInformaciok", data.felevInformaciok);
@@ -196,6 +199,7 @@ function logout() {
     window.localStorage.removeItem("neptun");
     window.localStorage.removeItem("szektor");
     window.localStorage.removeItem("utca");
+    window.localStorage.removeItem("utcanev");
     window.localStorage.removeItem("felev");
     window.localStorage.removeItem("felevStatus");
     window.localStorage.removeItem("felevInformaciok");
@@ -207,6 +211,7 @@ function loadAuthentication() {
     authenticate.neptun = window.localStorage.getItem("neptun");
     authenticate.szektor = window.localStorage.getItem("szektor");
     authenticate.utca = window.localStorage.getItem("utca");
+    authenticate.utcanev = window.localStorage.getItem("utcanev");
     authenticate.felev = window.localStorage.getItem("felev");
     authenticate.felevStatus = window.localStorage.getItem("felevStatus");
     authenticate.felevInformaciok = window.localStorage.getItem("felevInformaciok");

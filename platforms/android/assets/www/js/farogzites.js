@@ -520,14 +520,14 @@ function step13() {
             verticalButtons: true,
             buttons: [
                 {
-                    text: 'Igen',
+                    text: 'Van',
                     onClick: function () {
                         fa.kozeliEpulet = true;
                         nextPage();
                     }
                 },
                 {
-                    text: 'Nem',
+                    text: 'Nincs',
                     onClick: function () {
                         fa.kozeliEpulet = false;
                         nextPage();
@@ -683,11 +683,43 @@ function step18() {
         myApp.alert("Ez még sajnos nincs kész! :( ", "Piszkozat gomb");
     });
     $("#readyAndSend").on("click", function () {
-        console.log(fa);
-        myApp.alert("Ez még sajnos nincs kész! :( ", "Beküldés gomb");
+        myApp.showPreloader('Fa adatlap feltöltése...');
+
+        $.ajax({
+            type: "POST",
+            url: "https://irinyi.cloud/varosi_fak/api/?action=Rogzites&bekuld",
+            data: JSON.stringify(fa),
+            contentType: "application/json; charset=utf-8",
+            dataType: "json",
+            success: function(data1) {
+                //data1.status, data1.sorszam
+                myApp.hidePreloader();
+                if(data1.status == 1){
+                    myApp.hidePreloader();
+                    nextPage();
+                }else if(data1.status == 2){
+                    myApp.alert(data1.message, "Sikertelen művelet");
+                }else{
+                    myApp.alert(data1.message, "Authentikációs hiba!", function(){logout()});
+                }
+            },
+            error: function(msg) {
+                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!','Váratlan hiba');
+                myApp.hidePreloader();
+            },
+            always: function(){
+            }
+        });
     });
 }
 
+function step19(){
+
+}
+
+function imageUploader(){
+
+}
 
 myApp.onPageBeforeInit('farogzites', function (page) {
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=Faklista", function (data) {
@@ -725,7 +757,7 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
         szektor: authenticate.szektor,
         utca: authenticate.utca,
         felev: authenticate.felev,
-        utcanev: null,
+        utcanev: authenticate.utcanev,
         tipus: null,
         fa_fajta: null,
         lat: null,
@@ -769,21 +801,7 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
         ajanlott: null
     };
 
-    var post = {
-        'auth_token': authenticate.auth_token,
-        'neptun': authenticate.neptun,
-        'szektor': authenticate.szektor,
-        'utca': authenticate.utca,
-        'felev': authenticate.felev
-    };
-    $.post("https://irinyi.cloud/varosi_fak/api/?action=Rogzites&step=0", post).done(function (data) {
-        if (data.status == 0) {
-            logout();
-            mainView.router.loadPage('login.html');
-            myApp.closePanel();
-        }
-        fa.utcanev = data.utcanev;
-        $("input[name='utcanev']").val(fa.utcanev);
-    });
+    $("input[name='utcanev']").val(fa.utcanev);
     step1();
+    nextPage(18);
 });
