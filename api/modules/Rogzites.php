@@ -42,14 +42,14 @@ class Rogzites extends BaseModule
                         $darab = "0" . $darab;
                     }
 
-                    $bekuld = $_GET["bekuld"];
+                    $bekuld = $_GET["bekuld"] == "piszkozat" ? 1:0;
                     $tdb = Database::$db;
                     $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `piszkozat`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :piszkozat,:created, :json)");
                     $bps->bindParam(":neptun", $input["neptun"]);
                     $bps->bindParam(":szektor", $input["szektor"]);
                     $bps->bindParam(":utca", $input["utca"]);
                     $bps->bindParam(":felev", $input["felev"]);
-                    $bps->bindParam(":piszkozat", ($bekuld == "piszkozat" ? 1:0));
+                    $bps->bindParam(":piszkozat", $bekuld);
                     $bps->bindParam(":created", $ctime);
                     $bps->bindParam(":fid", $darab);
                     $bps->bindParam(":json", $json);
