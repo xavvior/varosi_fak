@@ -77,9 +77,11 @@ class Rogzites extends BaseModule
     }
 
     private function base64_to_jpeg($sorszam, $iid, $base64_string) {
+        $fname = "images/".$sorszam."_".$iid.".jpeg";
+        unlink($fname);
         if(!empty($base64_string) && $base64_string != null) {
             // open the output file for writing
-            $ifp = fopen("images/".$sorszam."_".$iid.".jpeg", 'wb');
+            $ifp = fopen($fname, 'wb');
 
             // split the string on commas
             // $data[ 0 ] == "data:image/png;base64"
