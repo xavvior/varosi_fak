@@ -65,6 +65,7 @@ class Rogzites extends BaseModule
                     $bps = $tdb->prepare("UPDATE `fa_rogzitesek` SET image1 = :image1, image2 = :image2 WHERE szektor_id=:szektor_id AND utca_id=:utca_id AND felev=:felev AND fa_egyedi_id=:fid");
                     $bps->bindParam(":szektor_id", $input["szektor"]);
                     $bps->bindParam(":utca_id", $input["utca"]);
+                    $bps->bindParam(":felev", $input["felev"]);
                     $bps->bindParam(":fid", $darab);
                     $bps->bindParam(":image1", $k1);
                     $bps->bindParam(":image2", $k2);
