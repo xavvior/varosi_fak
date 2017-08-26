@@ -739,7 +739,7 @@ function step18() {
                 }
             },
             error: function (msg) {
-                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!', 'Váratlan hiba');
+                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!'+JSON.stringify(msg), 'Váratlan hiba');
                 myApp.hidePreloader();
             },
             always: function () {

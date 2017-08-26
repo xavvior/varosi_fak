@@ -56,7 +56,8 @@ class Rogzites extends BaseModule
                     $bps->execute();
                     $data["sorszam"] = $input["szektor"] . $input["utca"] . $darab;
 
-                    $this->saveImage(1, $input["image1"] ? true : false, $image1B64, $data["sorszam"]);
+                    $this->base64_to_jpeg($data["sorszam"], 1, $image1B64);
+                    $this->base64_to_jpeg($data["sorszam"], 2, $image2B64);
                 }
             }
         }
@@ -75,17 +76,21 @@ class Rogzites extends BaseModule
         */
     }
 
-    private function saveImage($number, $isExists, $encoded, $sorszam)
-    {
-        if ($isExists) {
-            $imageDataEncoded = $encoded;
-            $imageData = base64_decode($imageDataEncoded);
-            $source = imagecreatefromstring($imageData);
-            $angle = 90;
-            $rotate = imagerotate($source, $angle, 0); // if want to rotate the image
-            $imageName = "images/" . $sorszam . "_1.jpeg";
-            $imageSave = imagejpeg($rotate, $imageName, 100);
-            imagedestroy($source);
+    private function base64_to_jpeg($sorszam, $iid, $base64_string) {
+        if(!empty($base64_string) && $base64_string != null) {
+            // open the output file for writing
+            $ifp = fopen("images/".$sorszam."_".$iid.".jpeg", 'wb');
+
+            // split the string on commas
+            // $data[ 0 ] == "data:image/png;base64"
+            // $data[ 1 ] == <actual base64 string>
+            $data = explode(',', $base64_string);
+
+            // we could add validation here with ensuring count( $data ) > 1
+            fwrite($ifp, base64_decode($data[1]));
+
+            // clean up the file resource
+            fclose($ifp);
         }
     }
 }
