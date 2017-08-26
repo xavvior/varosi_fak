@@ -24,7 +24,7 @@ class Rogzites extends BaseModule
             $sfelev = Database::select("SELECT * FROM felevek WHERE felev = ?", array($input["felev"]))[0];
             if ($sfelev["active"] == 0) {
                 $data["status"] = 2;
-                $data["message"] = "A kiválasztott félév ".$sfelev["felev"]." inaktív állapotban van, így adatot rá felvinni, módosítani nem lehet!";
+                $data["message"] = "A kiválasztott félév " . $sfelev["felev"] . " inaktív állapotban van, így adatot rá felvinni, módosítani nem lehet!";
             } else {
                 $data["status"] = 1;
                 $ctime = time();
@@ -37,10 +37,10 @@ class Rogzites extends BaseModule
 
                     $json = json_encode($input, JSON_PRETTY_PRINT);
                     $darab = (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array($input["szektor"], $input["utca"], $input["felev"]))[0]["db"]) + 1;
-                    if($darab<10){
-                        $darab = "00".$darab;
-                    }else if($darab<100){
-                        $darab = "0".$darab;
+                    if ($darab < 10) {
+                        $darab = "00" . $darab;
+                    } else if ($darab < 100) {
+                        $darab = "0" . $darab;
                     }
                     $tdb = Database::$db;
                     $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`, `image1`, `image2`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json, :image1, :image2)");
@@ -54,12 +54,13 @@ class Rogzites extends BaseModule
                     $bps->bindParam(":image1", $image1B64);
                     $bps->bindParam(":image2", $image2B64);
                     $bps->execute();
-                    $data["sorszam"] = $input["szektor"].$input["utca"].$darab;
+                    $data["sorszam"] = $input["szektor"] . $input["utca"] . $darab;
+
+                    $this->saveImage(1, $input["image1"] ? true : false, $image1B64, $data["sorszam"]);
                 }
             }
         }
         print json_encode($data);
-
         /*$dataset = array();
         $tdb = Database::$db;
         $bps = $tdb->prepare("UPDATE `users` SET nev = :nev, email = :email WHERE neptun=:neptun");
@@ -72,5 +73,19 @@ class Rogzites extends BaseModule
         print json_encode($dataset, JSON_PRETTY_PRINT);
         return;
         */
+    }
+
+    private function saveImage($number, $isExists, $encoded, $sorszam)
+    {
+        if ($isExists) {
+            $imageDataEncoded = $encoded;
+            $imageData = base64_decode($imageDataEncoded);
+            $source = imagecreatefromstring($imageData);
+            $angle = 90;
+            $rotate = imagerotate($source, $angle, 0); // if want to rotate the image
+            $imageName = "images/" . $sorszam . "_1.jpeg";
+            $imageSave = imagejpeg($rotate, $imageName, 100);
+            imagedestroy($source);
+        }
     }
 }
