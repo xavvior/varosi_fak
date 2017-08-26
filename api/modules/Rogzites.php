@@ -29,6 +29,12 @@ class Rogzites extends BaseModule
                 $data["status"] = 1;
                 $ctime = time();
                 if (isset($_GET["bekuld"])) {
+
+                    $image1B64 = $input["image1b64"];
+                    $image2B64 = $input["image2b64"];
+                    unset($input["image1b64"]);
+                    unset($input["image2b64"]);
+
                     $json = json_encode($input, JSON_PRETTY_PRINT);
                     $darab = (Database::select("SELECT COUNT(*) AS db FROM fa_rogzitesek WHERE szektor_id=? AND utca_id=? AND felev=?", array($input["szektor"], $input["utca"], $input["felev"]))[0]["db"]) + 1;
                     if($darab<10){

@@ -719,7 +719,7 @@ function step18() {
                 myApp.hidePreloader();
                 if(data1.status == 1){
                     myApp.hidePreloader();
-                    nextPage();
+                    myApp.alert(data1.message, "Sikeres feltöltés!");
                 }else if(data1.status == 2){
                     myApp.alert(data1.message, "Sikertelen művelet");
                 }else{
@@ -734,14 +734,6 @@ function step18() {
             }
         });
     });
-}
-
-function step19(){
-
-}
-
-function imageUploader(){
-
 }
 
 myApp.onPageBeforeInit('farogzites', function (page) {
@@ -828,5 +820,4 @@ myApp.onPageBeforeAnimation('farogzites', function (page) {
 
     $("input[name='utcanev']").val(fa.utcanev);
     step1();
-    nextPage(18);
 });
