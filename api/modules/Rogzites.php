@@ -41,6 +41,8 @@ class Rogzites extends BaseModule
                     } else if ($darab < 100) {
                         $darab = "0" . $darab;
                     }
+
+                    $bekuld = $_GET["bekuld"];
                     $tdb = Database::$db;
                     $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `piszkozat`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :piszkozat,:created, :json)");
                     $bps->bindParam(":neptun", $input["neptun"]);
