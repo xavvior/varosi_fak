@@ -783,6 +783,10 @@ function initFaFelvitel() {
     currentPage = "farogzites";
     $("#map-canvas").height($("body").height() / 100 * 50);
     $("#map-canvas").html("");
+
+    fak = new Array();
+    farogzitVerem = [1];
+
     watchID = null;
     map = null;
     marker = null;
