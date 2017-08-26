@@ -75,6 +75,7 @@ class Rogzites extends BaseModule
 
     private function base64_to_jpeg($sorszam, $iid, $felev, $base64_string)
     {
+        $felev = str_replace("/", "-", $felev);
         if (!is_dir('images/'.$felev)) {
             mkdir('images/'.$felev, 0777, true);
         }
