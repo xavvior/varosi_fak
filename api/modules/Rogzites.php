@@ -29,7 +29,6 @@ class Rogzites extends BaseModule
                 $data["status"] = 1;
                 $ctime = time();
                 if (isset($_GET["bekuld"])) {
-                    if($_GET["bekuld"]=="piszkozat")
                     $image1B64 = $input["image1b64"];
                     $image2B64 = $input["image2b64"];
                     unset($input["image1b64"]);
@@ -43,11 +42,12 @@ class Rogzites extends BaseModule
                         $darab = "0" . $darab;
                     }
                     $tdb = Database::$db;
-                    $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :created, :json)");
+                    $bps = $tdb->prepare("INSERT INTO `fa_rogzitesek` (`neptun_kod`, `szektor_id`, `utca_id`, `felev`, `fa_egyedi_id`, `piszkozat`, `created_by`, `json`) VALUES (:neptun, :szektor, :utca, :felev, :fid, :piszkozat,:created, :json)");
                     $bps->bindParam(":neptun", $input["neptun"]);
                     $bps->bindParam(":szektor", $input["szektor"]);
                     $bps->bindParam(":utca", $input["utca"]);
                     $bps->bindParam(":felev", $input["felev"]);
+                    $bps->bindParam(":piszkozat", $_GET["bekuld"] == "piszkozat" ? 1:0);
                     $bps->bindParam(":created", $ctime);
                     $bps->bindParam(":fid", $darab);
                     $bps->bindParam(":json", $json);
