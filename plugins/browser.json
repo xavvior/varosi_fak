@@ -27,6 +27,12 @@
         },
         "cordova.plugins.diagnostic": {
             "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
+        },
+        "cordova-plugin-market": {
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
+        },
+        "cordova-plugin-app-version": {
+            "PACKAGE_NAME": "hu.u_szeged.geo.varosifak"
         }
     },
     "dependent_plugins": {}

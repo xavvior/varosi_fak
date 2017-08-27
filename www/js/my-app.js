@@ -1,4 +1,4 @@
-var client_version = 0.2;
+var client_version;
 var server = {
     version: null,
     maintenance: null,
@@ -39,6 +39,9 @@ var mainView = myApp.addView('.view-main', {
 
 window.onload = function () {
     document.addEventListener("deviceready", onDeviceReady, false);
+    cordova.getAppVersion.getVersionNumber(function (version) {
+        client_version = version;
+    });
 };
 function initMap() {
     server.map = true;
@@ -104,7 +107,7 @@ myApp.onPageInit('login', function (page) {
         var items = [];
         items.push("<option selected disabled>Kérlek válassz</option>");
         $.each(data, function (key, val) {
-            utcanevek[val.szektor_kod +""+ val.utca_kod] = val.utca_nev;
+            utcanevek[val.szektor_kod + "" + val.utca_kod] = val.utca_nev;
             items.push("<option value='" + val.szektor_kod + "/" + val.utca_kod + "'>" + val.utca_nev + "</option>");
         });
         $("#szektorutca").html(items.join(""));
@@ -220,13 +223,6 @@ function loadAuthentication() {
     authenticate.felevInformaciok = window.localStorage.getItem("felevInformaciok");
 }
 
-function openPlay() {
-    myApp.alert("Ez a funkció jelenleg fejlesztés alatt áll. Kérlek  használd a Google áruházat!", "Fejlesztés alatt..", function () {
-        back(true);
-    });
-    //https://play.google.com/store/apps/details?id=hu.u_szeged.geo.varosifak
-}
-
 function initialization() {
     loadingTextLabel.html("Felhasználó adatainak betöltése");
     loadAuthentication();
@@ -284,8 +280,8 @@ function loaded() {
             }
 
             if (sversion.version > client_version) {
-                myApp.confirm("A szoftver frissítést igényel a további használatához. Frissíthetem a szoftvert?", "Frissítés", function () {
-                    openPlay()
+                myApp.confirm("Új frissítés jelent meg, amit telepíteni kell az alkalmazás használatához.<br>Jelenlegi verzió: " + client_version + "<br>Elérhető verzió: " + sversion.version + "<br>Frissíted most az alkalmazást?", "Frissítés", function () {
+                    cordova.plugins.market.open('hu.u_szeged.geo.varosifak');
                 }, function () {
                     back(true)
                 });

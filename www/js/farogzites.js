@@ -340,6 +340,10 @@ function step4() {
 
     $('input[type=radio][name=korona_allapota]').off().on("change", function () {
         fa.koronaAllapota = $(this).val();
+        if(fa.koronaAllapota == 0){
+            nextPage(8);
+            return;
+        }
         nextButtonCheck();
         nextPage();
     });
@@ -438,7 +442,7 @@ function step8() {
  */
 function step9() {
     $('input[type=radio][name=torzs_allapota]').off().on("change", function () {
-        fa.torzsAllapota = $('input[name=torzs_allapota]:checked').val();
+        fa.torzsAllapota = $(this).val();
         nextPage();
     });
 }
@@ -495,6 +499,10 @@ function step10() {
         shadow_showNextbutton();
     });
     $("#nextSlideButton_9").off().on("click", function () {
+        if(fa.torzsAllapota == 0){
+            nextPage(12);
+            return;
+        }
         nextPage();
     });
 }
