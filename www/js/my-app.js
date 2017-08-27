@@ -1,4 +1,4 @@
-var client_version = 0.1;
+var client_version = 0.2;
 var server = {
     version: null,
     maintenance: null,
@@ -224,6 +224,7 @@ function openPlay() {
     myApp.alert("Ez a funkció jelenleg fejlesztés alatt áll. Kérlek  használd a Google áruházat!", "Fejlesztés alatt..", function () {
         back(true);
     });
+    //https://play.google.com/store/apps/details?id=hu.u_szeged.geo.varosifak
 }
 
 function initialization() {

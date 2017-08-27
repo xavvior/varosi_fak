@@ -1,26 +1,55 @@
 var fak = new Array();
 var watchID, fa, map, marker, circle, pontos = false;
 var farogzitVerem = [1];
-function nextPage(nextPage) {
-    nextPage = typeof nextPage !== 'undefined' ? nextPage : null;
-
+function nextPage(nextPageID) {
+    nextPageID = typeof nextPageID !== 'undefined' ? nextPageID : null;
     var currentPage = farogzitVerem[farogzitVerem.length - 1];
-    if(fa.tipus == 2){
-        switch(currentPage){
-            case 3:
-                nextPage(10);
+    if (!nextPageID) {
+        switch (fa.tipus) {
+            case '2':
+                switch (currentPage) {
+                    case 3:
+                        nextPage(10);
+                        return;
+                    case 10:
+                        nextPage(18);
+                        return;
+                }
                 break;
-            case 10:
-                nextPage(17);
+            case '3':
+                switch (currentPage) {
+                    case 3:
+                        nextPage(13);
+                        return;
+                    case 13:
+                        nextPage(17);
+                        return;
+                }
                 break;
+            case '4':
+                switch (currentPage) {
+                    case 3:
+                        nextPage(10);
+                        return;
+                    case 10:
+                        nextPage(13);
+                        return;
+                }
+                break;
+            case '5':
+                switch (currentPage) {
+                    case 3:
+                        nextPage(17);
+                        return;
+                }
         }
     }
 
     $("#step_" + currentPage).hide(function () {
-        if (nextPage) {
-            farogzitVerem.push(nextPage);
-            $("#step_" + nextPage).show();
-            eval("step" + nextPage + "();");
+        if (nextPageID) {
+            farogzitVerem.push(nextPageID);
+            $("#step_" + nextPageID).show();
+            eval("step" + nextPageID + "();");
         } else {
             farogzitVerem.push(currentPage + 1);
             $("#step_" + farogzitVerem[farogzitVerem.length - 1]).show();
@@ -87,24 +116,32 @@ function gpsSpecify() {
  * Fa típusa + faj meghatározása
  */
 function step1() {
-    $('input[type=radio][name=tipus]').change(function () {
-        fa.tipus = $('input[name=tipus]:checked').val();
+    function nextButtonCheck() {
+        $("#step_1 .next").off().on("click", function () {
+            if (fa.fa_fajta || fa.tipus != 1) {
+                nextPage();
+            }
+        });
         if (fa.tipus == 1) {
             $("#faNev").show();
             if (fa.fa_fajta) {
                 $("#treeInformation").show();
-                $("#nextButton").show();
+                $("#step_1 .nextButton").show();
             } else {
                 $("#treeInformation").hide();
-                $("#nextButton").hide();
+                $("#step_1 .nextButton").hide();
             }
         } else {
             $("#faNev").hide();
             $("#treeInformation").hide();
-            $("#nextButton").show();
+            $("#step_1 .nextButton").show();
         }
-    });
+    }
 
+    $('input[type=radio][name=tipus]').off().on("change", function () {
+        fa.tipus = $(this).val();
+        nextButtonCheck();
+    });
     $('#kepekAFarol').off().on('click', function () {
         myApp.photoBrowser({
             photos: fak[fa.fa_fajta].kepek,
@@ -116,9 +153,7 @@ function step1() {
             ofText: '/'
         }).open();
     });
-
-    $("#neve").change(function () {
-        $("#nextButton").show();
+    $("#neve").off().on("change", function () {
         var value = $("#neve").val();
         fa.fa_fajta = value;
         if (fak[value].kepek && fak[value].kepek.length > 0) {
@@ -130,11 +165,7 @@ function step1() {
 
         $("#faLeiras").html(fak[value].megjegyzes != null && fak[value].megjegyzes.length > 0 ? fak[value].megjegyzes : "Nincsenek");
         $("#treeInformation").show();
-    });
-    $("#nextSlideButton_1").off('click').on("click", function () {
-        if (fa.fa_fajta || fa.tipus != 1) {
-            nextPage();
-        }
+        nextButtonCheck();
     });
 }
 /**
@@ -225,7 +256,7 @@ function step3() {
             $("#picture2").html("<IMG id='myImage2' height='100%' width='100%'>");
             var image2 = document.getElementById('myImage2');
             image2.src = fa.image2;
-            toDataUrl(fa.image1, function (data) {
+            toDataUrl(fa.image2, function (data) {
                 fa.image2b64 = data;
             });
         } else {
@@ -255,7 +286,7 @@ function step3() {
         nextPage();
     });
     var cameraOptions = {
-        quality: 80,
+        quality: 40,
         allowEdit: false,
         targetWidth: 1080,
         targetHeight: 1920,
@@ -300,8 +331,16 @@ function step3() {
  * Korona állapota (nincs, súlyosan sérült, menthető, sérült, enyhén sérült, ép)
  */
 function step4() {
+    function nextButtonCheck() {
+        $("#step_4 .next").off().on("click", function () {
+            nextPage();
+        });
+        $("#step_4 .nextButton").show();
+    }
+
     $('input[type=radio][name=korona_allapota]').off().on("change", function () {
-        fa.koronaAllapota = $('input[name=korona_allapota]:checked').val();
+        fa.koronaAllapota = $(this).val();
+        nextButtonCheck();
         nextPage();
     });
 }
@@ -496,13 +535,17 @@ function step12() {
     });
 }
 /**
- * Fa helyének anyaga, fa helyének mérete, örökzöld, rendszeres növényvédelem, veszélyeztetett épületek
+ * Fa helyének anyaga, fa helyének mérete, veszélyeztetett épületek
  */
 function step13() {
     function villamkerdes1() {
+        if (fa.tipus == 3) {
+            nextPage();
+            return;
+        }
         myApp.modal({
-            title: 'Villámkérdések 3/3',
-            text: 'Kérdés: Van veszélyeztetett épület a fa közelében?',
+            title: 'Kérdés',
+            text: 'Van a fa által veszélyeztetett épület közelben?',
             verticalButtons: true,
             buttons: [
                 {
@@ -638,14 +681,39 @@ function step15() {
  * Fa magassága, fa állapota (Elhanyagolt, Súlyos ápolási hiányosságok, ápolt)
  */
 function step16() {
+    function faallapotadivopen() {
+        if (fa.magassag && fa.magassag.length > 0 && fa.holtmagassag && fa.holtmagassag.length > 0) {
+            if (fa.tipus == 4) {
+                $("#nextB16").show();
+                return;
+            }
+            $("#faallapotaDiv").show();
+        } else {
+            if (fa.tipus == 4) {
+                $("#nextB16").hide();
+                return;
+            }
+            $("#faallapotaDiv").hide();
+        }
+    }
+
+    function checkValidity() {
+        if (fa.holtmagassag.length > 0 && fa.magassag > fa.holtmagassag) {
+            myApp.alert("A fa holt magassága nem lehet alacsonyabb a fa élő magasságánál!", "Figyelem!");
+            $("#faallapotaDiv").hide();
+        }
+    }
+
     $("input[name='magassag']").focus();
     $("input[name='magassag']").off().on("change", function () {
         fa.magassag = $("input[name='magassag']").val();
-        if (fa.magassag.length > 0) {
-            $("#faallapotaDiv").show();
-        } else {
-            $("#faallapotaDiv").hide();
-        }
+        faallapotadivopen();
+        checkValidity();
+    });
+    $("input[name='holtmagassag']").off().on("change", function () {
+        fa.holtmagassag = $("input[name='holtmagassag']").val();
+        faallapotadivopen();
+        checkValidity();
     });
     $('input[type=radio][name=fa_allapota]').off().on("change", function () {
         fa.faAllapota = $('input[name=fa_allapota]:checked').val();
@@ -656,6 +724,11 @@ function step16() {
  * Javasolt munkák, piszkozat, beküldés
  */
 function step17() {
+    if (fa.tipus == 2 || fa.tipus == 3 || fa.tipus == 5) {
+        $("#javasoltDiv").hide();
+    } else {
+        $("#javasoltDiv").show();
+    }
     $(".javmunka").on("click", function () {
         var toMasking = [];
         $('input[name=kozmuvek]:checked').each(function () {
@@ -681,7 +754,7 @@ function step17() {
                     myApp.alert("A fa piszkozatja sikeresen elkészült. A fa azonosítója " + data1.sorszam + " lesz majd!", "Sikeres művelet!", function () {
                         mainView.router.loadPage('nyitolap.html');
                         myApp.showPreloader('Töltés...');
-                        setTimeout(function(){
+                        setTimeout(function () {
                             mainView.router.reloadPage("farogzites.html");
                             myApp.hidePreloader();
                         }, 1000);
@@ -695,7 +768,7 @@ function step17() {
                 }
             },
             error: function (msg) {
-                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!'+JSON.stringify(msg), 'Váratlan hiba');
+                myApp.alert('Hiba történt, a feltöltés nem sikerült, kérlek próbáld újra!' + JSON.stringify(msg), 'Váratlan hiba');
                 myApp.hidePreloader();
             },
             always: function () {
@@ -755,7 +828,7 @@ function initFaFelvitel() {
         utca: authenticate.utca,
         felev: authenticate.felev,
         utcanev: authenticate.utcanev,
-        tipus: null,
+        tipus: 1,
         fa_fajta: null,
         lat: null,
         lng: null,
@@ -766,6 +839,7 @@ function initFaFelvitel() {
         image1b64: null,
         image2b64: null,
         magassag: null,
+        holtmagassag: null,
         koronaAllapota: null,
         koronaForma: null,
         koronaFormaEgyeb: null,
@@ -800,6 +874,9 @@ function initFaFelvitel() {
     $("input[name='utcanev']").val(fa.utcanev);
 }
 myApp.onPageBeforeInit('farogzites', function (page) {
+    initFaFelvitel();
+});
+myApp.onPageBeforeAnimation('farogzites', function (page) {
     myApp.showPreloader('Fák listájának letöltése...');
     $.getJSON("https://irinyi.cloud/varosi_fak/api/?action=Faklista", function (data) {
         myApp.hidePreloader();
@@ -820,8 +897,5 @@ myApp.onPageBeforeInit('farogzites', function (page) {
         });
         $("#neve").html(items.join(""));
     });
-});
-myApp.onPageBeforeAnimation('farogzites', function (page) {
-    initFaFelvitel();
     step1();
 });

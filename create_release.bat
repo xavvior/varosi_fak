@@ -1,0 +1,1 @@
+del android.apk & cordova build --release android & jarsigner -verbose -sigalg SHA1withRSA -digestalg SHA1 -keystore varosifak.keystore platforms/android/build/outputs/apk/android-release-unsigned.apk alex & zipalign.exe -v 4 platforms/android/build/outputs/apk/android-release-unsigned.apk android.apk
