@@ -7,7 +7,7 @@ myApp.onPageBeforeAnimation('nyitolap', function (page) {
         '<hr>' +
         '<li><a href="farogzites.html" class="list-button item-link"><i class="glyphicon glyphicon-plus"></i> Új fa rögzítése</a></li>' +
         '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-floppy-saved"></i> Rögzített fák</a></li>' +
-        '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-floppy-remove"></i> Piszkozatok</a></li>' +
+        '<li><a href="#" class="list-button item-link"><i class="glyphicon glyphicon-floppy-remove"></i> Döntésre váró fák</a></li>' +
         '<hr>' +
         '<li><a href="nyitolap.html" class="list-button item-link"><i class="glyphicon glyphicon-globe"></i> Nyitólap</a></li>' +
         '<li><a href="adategyeztetes2.html" class="list-button item-link"><i class="glyphicon glyphicon-cog"></i> Adategyeztetés</a></li>' +
